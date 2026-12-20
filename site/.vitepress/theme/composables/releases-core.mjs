@@ -422,6 +422,15 @@ function makeFallbackRelease(version, publishedAt, sizes) {
 }
 
 export const FALLBACK_RELEASES = [
+  makeFallbackRelease('0.2.0', '2026-12-20T05:45:49Z', {
+    linuxX64: 70820833,
+    linuxArm64: 67021625,
+    winX64: 78758912,
+    macArm64: 24780568,
+    macX64: 26338382,
+    cudaLinux: 1035445749,
+    cudaWin: 670412982,
+  }),
   makeFallbackRelease('0.1.2', '2026-12-15T16:36:28Z', {
     linuxX64: 54300922,
     linuxArm64: 53124699,

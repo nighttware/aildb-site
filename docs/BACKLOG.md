@@ -101,3 +101,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   description, the page that says what aildb is, the guide of the
   MCP server and the structured data say that aildb is the retrieval
   of a local retrieval-augmented generation, in the three languages.
+- [x] The list of installers without the network has aildb-desktop
+  0.2.0 (2026-12-20), with the bytes that GitHub lists of its
+  release, which was published that day; a test holds that the first
+  of each list is the version the pages name.

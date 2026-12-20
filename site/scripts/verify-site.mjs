@@ -541,3 +541,12 @@ test('every picture of the window is shown in the palette of the page', () => {
   assert.equal(darks.length, 5)
   assert.deepEqual(lights, darks)
 })
+
+test('the releases a page has without the network are those the pages name', () => {
+  // a visitor whose browser does not reach GitHub is offered the first of
+  // each list, and the pages name the versions of `release-fixture.json`
+  const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'release-fixture.json'), 'utf8'))
+  assert.equal(FALLBACK_RELEASES[0].version, fixture.desktop)
+  assert.equal(FALLBACK_ENGINE_RELEASES[0].version, fixture.engine)
+  assert.equal(engineOfDesktop(FALLBACK_RELEASES[0].version), fixture.engine)
+})
