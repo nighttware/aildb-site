@@ -1,10 +1,10 @@
 # Motor de Embeddings, Modelos y GPU
 
-aildb compila `llama.cpp` desde el código fuente y lo enlaza directamente al ejecutable. Nunca inicia un servidor de inferencia ni realiza llamadas de red durante la indexación o búsqueda — todos los embeddings se calculan localmente a partir de un archivo **GGUF** en disco. Desde aildb 0.4.0 el mismo motor calcula embeddings de imágenes con un modelo que tiene proyector, y `whisper.cpp`, también compilado dentro, escucha lo que se dice en grabaciones y vídeos.
+aildb compila `llama.cpp` desde el código fuente y lo enlaza directamente al ejecutable. Nunca inicia un servidor de inferencia ni realiza llamadas de red durante la indexación o búsqueda — todos los embeddings se calculan localmente a partir de un archivo **GGUF** en disco. El mismo motor calcula embeddings de imágenes con un modelo que tiene proyector, y `whisper.cpp`, también compilado dentro, escucha lo que se dice en grabaciones y vídeos.
 
 ## Elegir un modelo GGUF
 
-Funciona cualquier modelo GGUF de embeddings soportado por `llama.cpp`. Desde aildb-desktop 0.1.2, `aildb-installer` ofrece un modelo según el dispositivo que calcula:
+Funciona cualquier modelo GGUF de embeddings soportado por `llama.cpp`. `aildb-installer` ofrece un modelo según el dispositivo que calcula:
 
 | Variante instalada | Modelo | Archivo | Tamaño | Dimensiones | Prefijo de documento | Prefijo de consulta |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ Ambos son Apache-2.0 y se verifican por SHA-256 (`d4e388894e09cf3816e8b0896d81d2
 
 ## Un modelo que calcula embeddings de imágenes
 
-Un modelo que calcula el embedding de una imagen además del de un texto son dos archivos GGUF: el modelo y su proyector, que convierte una imagen en tokens del modelo. Con `--projector ARCHIVO` (aildb 0.4.0) las imágenes PNG y JPEG de un directorio, y un fotograma de cada escena de sus vídeos, reciben un vector en el espacio en el que están los textos, de modo que las palabras encuentran una imagen por lo que muestra. Desde aildb-desktop 0.2.0, `aildb-installer` descarga uno cuando respondes que se indexarán imágenes y vídeos, en lugar del modelo de textos, ya que también calcula embeddings de textos:
+Un modelo que calcula el embedding de una imagen además del de un texto son dos archivos GGUF: el modelo y su proyector, que convierte una imagen en tokens del modelo. Con `--projector ARCHIVO` las imágenes PNG y JPEG de un directorio, y un fotograma de cada escena de sus vídeos, reciben un vector en el espacio en el que están los textos, de modo que las palabras encuentran una imagen por lo que muestra. `aildb-installer` descarga uno cuando respondes que se indexarán imágenes y vídeos, en lugar del modelo de textos, ya que también calcula embeddings de textos:
 
 | Modelo | Archivo | Tamaño | SHA-256 |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Ambos son una conversión a GGUF que gorse-io publica del modelo de Alibaba Clou
 
 ## Un modelo de voz
 
-Lo que se dice en una grabación o un vídeo lo escucha `whisper.cpp` a partir de un archivo de modelo en su formato `ggml`, indicado una sola vez con `--speech-model ARCHIVO` (aildb 0.4.0). Antes del modelo se consulta un detector de voz (Silero VAD, parte del ejecutable), de modo que el sonido sin voz no se le entrega. Lo que se escuchó se procesa como texto con el modelo de embeddings del índice. `aildb-installer` descarga uno, según la variante, cuando respondes que se indexará la voz:
+Lo que se dice en una grabación o un vídeo lo escucha `whisper.cpp` a partir de un archivo de modelo en su formato `ggml`, indicado una sola vez con `--speech-model ARCHIVO`. Antes del modelo se consulta un detector de voz (Silero VAD, parte del ejecutable), de modo que el sonido sin voz no se le entrega. Lo que se escuchó se procesa como texto con el modelo de embeddings del índice. `aildb-installer` descarga uno, según la variante, cuando respondes que se indexará la voz:
 
 | Variante instalada | Modelo | Archivo | Tamaño | SHA-256 |
 |---|---|---|---|---|

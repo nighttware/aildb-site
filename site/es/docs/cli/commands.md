@@ -54,7 +54,7 @@ Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`
 {"rank":1,"score":0.8731268,"name":"src/store/reader.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/reader.rs","start":41},"source":{"path":"src/store/reader.rs","format":"text","lines":[41,80]},"data":"..."}
 ```
 
-- `source` (aildb 0.4.0) solo se imprime para un registro de un índice de directorio: el archivo al que pertenece el registro, el formato con el que se leyó y su lugar en él. Consulta [el origen de un resultado](/es/docs/cli/directory-indexing#the-source-of-a-result).
+- `source` solo se imprime para un registro de un índice de directorio: el archivo al que pertenece el registro, el formato con el que se leyó y su lugar en él. Consulta [el origen de un resultado](/es/docs/cli/directory-indexing#the-source-of-a-result).
 - `data` solo aparece con `--data` (y es `null` si el índice no guarda texto o no es UTF-8). Una imagen y una escena de vídeo no tienen texto.
 - Las puntuaciones usan la representación decimal más corta que vuelve exactamente al mismo `binary32` IEEE-754.
 
@@ -64,7 +64,7 @@ Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`
 {"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"originals":198,"images_skipped":0,"speech_skipped":0,"transcribed_ms":0,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}],"skipped":[{"path":"books/2019.xlsx","reason":"it is encrypted with a password, or of the format of Office before 2007"}],"incomplete":[{"path":"films/visit.webm","track":"sound","reason":"its sound is of a codec that is not read: opus"}]}
 ```
 
-`partial` (aildb 0.3.2) lista los PDF del índice con páginas que no se pudieron leer, cada uno con su `path` y los números de esas `pages`; es una lista vacía cuando se leyeron todas las páginas. Desde aildb 0.4.0 la línea también tiene:
+`partial` lista los PDF del índice con páginas que no se pudieron leer, cada uno con su `path` y los números de esas `pages`; es una lista vacía cuando se leyeron todas las páginas. La línea también tiene:
 
 - `originals`: los archivos cuyos bytes guarda el índice.
 - `images_skipped`: las imágenes que quedaron fuera porque el modelo del índice no calcula embeddings de imágenes.
@@ -80,7 +80,7 @@ Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`
 ```
 
 - `tail` indica bytes posteriores a la última raíz válida dejados por una escritura interrumpida. No constituye un fallo; el siguiente escritor los recorta automáticamente.
-- `attachments` (aildb 0.4.0) cuenta los archivos cuyos bytes guarda un índice de directorio, `attached` sus bytes, y `detached` los bytes de los adjuntos que el índice ya no nombra, que `compact` libera.
+- `attachments` cuenta los archivos cuyos bytes guarda un índice de directorio, `attached` sus bytes, y `detached` los bytes de los adjuntos que el índice ya no nombra, que `compact` libera.
 
 ### `aildb compact`
 
@@ -94,7 +94,7 @@ Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`
 {"path":"books/2026.xlsx","bytes":48213,"sha256":"5f2c..."}
 ```
 
-`aildb original FILE PATH -o OUTPUT` (aildb 0.4.0) escribe en `OUTPUT` los bytes que un índice de directorio guarda del archivo `PATH`, tal como era el archivo cuando se crearon sus registros. `FILE` es el archivo `.aildb` o el directorio indexado, y `PATH` es la ruta tal como la tienen los registros. No hace falta que el directorio exista: los bytes salen del índice. Un índice creado con `--store off` no guarda ninguno, y el comando termina con el código `3`.
+`aildb original FILE PATH -o OUTPUT` escribe en `OUTPUT` los bytes que un índice de directorio guarda del archivo `PATH`, tal como era el archivo cuando se crearon sus registros. `FILE` es el archivo `.aildb` o el directorio indexado, y `PATH` es la ruta tal como la tienen los registros. No hace falta que el directorio exista: los bytes salen del índice. Un índice creado con `--store off` no guarda ninguno, y el comando termina con el código `3`.
 
 ### `aildb embed`
 

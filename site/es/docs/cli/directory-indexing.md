@@ -22,9 +22,9 @@ aildb index DIRECTORIO
 | Opción | Por defecto (índice nuevo) | Descripción |
 |---|---|---|
 | `-m, --model ARCHIVO` | Obligatorio la 1ª vez | Ruta al archivo de modelo GGUF. |
-| `--projector ARCHIVO` | Ninguno | Proyector (GGUF) de un modelo que calcula embeddings de imágenes: con él se indexan las imágenes del directorio y las escenas de sus vídeos (aildb 0.4.0). |
+| `--projector ARCHIVO` | Ninguno | Proyector (GGUF) de un modelo que calcula embeddings de imágenes: con él se indexan las imágenes del directorio y las escenas de sus vídeos. |
 | `--image-tokens N` | `576` | Máximo de tokens del modelo en que se convierte una imagen (`64..=4096`). |
-| `--speech-model ARCHIVO` | Ninguno | Modelo de voz de `whisper.cpp`: con él se indexa lo que se dice en grabaciones y vídeos (aildb 0.4.0). Un nombre vacío lo quita. |
+| `--speech-model ARCHIVO` | Ninguno | Modelo de voz de `whisper.cpp`: con él se indexa lo que se dice en grabaciones y vídeos. Un nombre vacío lo quita. |
 | `--document-prefix TEXTO` | `""` | Prefijo antepuesto a cada fragmento al indexar. |
 | `--query-prefix TEXTO` | `""` | Prefijo antepuesto a las consultas en `search --text`. |
 | `--lines N` | `40` | Máximo de líneas por fragmento (`>= 1`). |
@@ -49,18 +49,18 @@ aildb index DIRECTORIO
 - **Seguridad**: Nunca sigue enlaces simbólicos. Omite nombres no UTF-8. Normaliza rutas con `/` en todos los sistemas.
 - **Texto UTF-8**: Cualquier archivo de texto UTF-8 válido. Archivos mayores de **1 MiB (1,048,576 bytes)** se leen en streaming en bloques de 64 KiB manteniendo la memoria acotada.
 - **Documentos PDF**: Los archivos `.pdf` que empiezan por `%PDF-` se extraen página por página (`language="pdf"`, `start` y `end` con el número de página desde 1). Las páginas ilegibles o sin texto se omiten de forma segura.
-- **PDF parciales** (aildb 0.3.2): un PDF con una página que no se pudo leer aparece en `partial`, con los números de las páginas que quedaron fuera, en cada ejecución y en la herramienta MCP; sus otras páginas se indexan y se buscan.
-- **Libros de Excel y documentos de Word** (aildb 0.4.0): de un archivo `.xlsx` se leen las filas de sus hojas y de un archivo `.docx` sus títulos, párrafos y tablas, cortados en fragmentos. Cuál de los dos es un paquete lo dicen sus partes, no su nombre.
-- **Imágenes** (aildb 0.4.0): con `--projector`, un archivo PNG o JPEG es un registro cuyo vector es el que el modelo da de la imagen, en el mismo espacio que los textos, de modo que las palabras encuentran una imagen por lo que muestra. Un modelo de textos deja fuera las imágenes y la ejecución las cuenta (`images_skipped`).
-- **Grabaciones y vídeos** (aildb 0.4.0): un archivo WAV, MP3, FLAC, M4A, Ogg, MP4, MOV, MKV o WebM, por su nombre y sus primeros bytes.
+- **PDF parciales**: un PDF con una página que no se pudo leer aparece en `partial`, con los números de las páginas que quedaron fuera, en cada ejecución y en la herramienta MCP; sus otras páginas se indexan y se buscan.
+- **Libros de Excel y documentos de Word**: de un archivo `.xlsx` se leen las filas de sus hojas y de un archivo `.docx` sus títulos, párrafos y tablas, cortados en fragmentos. Cuál de los dos es un paquete lo dicen sus partes, no su nombre.
+- **Imágenes**: con `--projector`, un archivo PNG o JPEG es un registro cuyo vector es el que el modelo da de la imagen, en el mismo espacio que los textos, de modo que las palabras encuentran una imagen por lo que muestra. Un modelo de textos deja fuera las imágenes y la ejecución las cuenta (`images_skipped`).
+- **Grabaciones y vídeos**: un archivo WAV, MP3, FLAC, M4A, Ogg, MP4, MOV, MKV o WebM, por su nombre y sus primeros bytes.
   - Con `--speech-model`, `whisper.cpp` escucha su sonido tras un detector de voz, un minuto cada vez, y lo que se dice se convierte en fragmentos con sus intervalos. Se decodifican AAC, MP3, FLAC, Vorbis, ALAC y PCM; **Opus no**.
   - Con `--projector`, un vídeo se corta en escenas — en un corte, o tras dos segundos en los que cambió una parte de la imagen — y se calcula el embedding de un fotograma de cada escena, mostrado con el giro que indica el archivo. H.264 se decodifica con OpenH264 y VP9 con libvpx, ambos compilados dentro del ejecutable; VP8, HEVC y AV1 no se decodifican.
   - Un índice sin modelo de voz deja fuera las grabaciones y las cuenta (`speech_skipped`); una pista que no se leyó entera aparece en `incomplete`.
-- **Archivos que un lector no puede leer** (aildb 0.4.0), como un libro de Excel cifrado, aparecen en `skipped` con un motivo, y la ejecución continúa.
+- **Archivos que un lector no puede leer**, como un libro de Excel cifrado, aparecen en `skipped` con un motivo, y la ejecución continúa.
 
 ## Reglas de fragmentación y metadatos
 
-Cada fragmento respeta líneas completas hasta `--lines` (40) y `--bytes` (1500). Al superar la mitad de cualquiera de ambos límites, aildb prefiere cortar en la siguiente línea en blanco para no partir funciones o párrafos. Desde aildb 0.4.0 una línea en blanco no termina ningún fragmento de menos de 16 palabras, de modo que los títulos con los que empieza un texto se quedan con su primer párrafo.
+Cada fragmento respeta líneas completas hasta `--lines` (40) y `--bytes` (1500). Al superar la mitad de cualquiera de ambos límites, aildb prefiere cortar en la siguiente línea en blanco para no partir funciones o párrafos. Una línea en blanco no termina ningún fragmento de menos de 16 palabras, de modo que los títulos con los que empieza un texto se quedan con su primer párrafo.
 
 Cada fragmento de un texto o de un PDF produce un registro con:
 
@@ -82,7 +82,7 @@ Los registros de los demás formatos tienen los campos de su lugar en vez de lí
 
 ## El origen de un resultado {#the-source-of-a-result}
 
-Desde aildb 0.4.0 un resultado de `aildb search` y de la herramienta MCP tiene un objeto `source`, hecho con los campos del registro, de modo que un programa que muestra un resultado no necesita saber qué campos tiene cada formato:
+Un resultado de `aildb search` y de la herramienta MCP tiene un objeto `source`, hecho con los campos del registro, de modo que un programa que muestra un resultado no necesita saber qué campos tiene cada formato:
 
 | Formato | `source` |
 |---|---|
@@ -98,7 +98,7 @@ Un intervalo va en milisegundos desde donde el archivo empieza a reproducirse; `
 
 ## El original de un archivo
 
-Desde aildb 0.4.0 el índice guarda los bytes de cada archivo que tiene un registro en él, tal como eran cuando se crearon sus registros, como adjuntos dentro del mismo archivo `.aildb`. Un índice que se mueve, o cuyo directorio ya no existe, sigue teniendo la imagen, el libro de Excel o el documento al que pertenece un registro:
+El índice guarda los bytes de cada archivo que tiene un registro en él, tal como eran cuando se crearon sus registros, como adjuntos dentro del mismo archivo `.aildb`. Un índice que se mueve, o cuyo directorio ya no existe, sigue teniendo la imagen, el libro de Excel o el documento al que pertenece un registro:
 
 ```bash
 aildb original DIRECTORIO books/2026.xlsx -o /tmp/2026.xlsx
@@ -112,7 +112,7 @@ Con `--store off` el índice no guarda ni el texto de un fragmento ni el origina
 - **Publicación por lotes tolerante a fallos**: Ejecuciones largas publican un segmento cada ~**1,024 fragmentos**. Si interrumpes (`Ctrl+C` o **Stop**), lo publicado queda válido y la siguiente ejecución continúa con lo pendiente.
 - **Compactación automática**: Si el índice supera **16 segmentos**, tiene **más registros eliminados que vivos** o más de la mitad de él son originales que ya no nombra, `aildb index` lo compacta automáticamente a un único segmento optimizado.
 - **Cambios de configuración**: Cambiar los bytes del modelo (SHA-256) o los de su proyector, `--document-prefix`, `--lines`, `--bytes`, `--store`, o `--image-tokens` con un modelo que calcula embeddings de imágenes, reconstruye el índice (`"rebuilt":true`). Cambiar `--query-prefix`, `--groups`, `--int8` o mover el mismo modelo de ruta no requiere re-embedar. El modelo de voz es solo de las grabaciones: indicar otro vuelve a escuchar todas las grabaciones y no lee ningún otro archivo.
-- **Un índice de aildb 0.3.2** se lee tal cual (el formato de archivo sigue siendo la versión 1); la primera ejecución vuelve a leer, una sola vez, los archivos cuyo lector cambió.
+- **Un índice hecho por una versión anterior** se lee tal cual (el formato de archivo sigue siendo la versión 1); la primera ejecución vuelve a leer, una sola vez, los archivos cuyo lector cambió.
 
 ## Buscar en un directorio con palabras
 
@@ -123,4 +123,4 @@ aildb search DIRECTORIO --text "where is the file lock acquired?" -k 5 --data
 - Actualiza automáticamente el índice antes de buscar para incluir cambios aún sin commit.
 - Usa `--stale` para omitir la actualización y consultar el `.aildb` publicado tal cual.
 - Combina con [filtros de metadatos](/es/docs/cli/custom-indexes#filtros-de-metadatos--f), `-r / --recall`, `-p / --probes`, `--device` o `--threads`.
-- `--min-score PUNTUACIÓN` (aildb 0.3.2) imprime solo los registros con al menos esa puntuación, para índices de coseno o producto interno. Es opcional y no tiene valor por defecto: la puntuación es una similitud que compara resultados de un mismo modelo y una misma colección, no una probabilidad, y la evaluación del motor no encontró un umbral que separe una pregunta sin respuesta de una con respuesta.
+- `--min-score PUNTUACIÓN` imprime solo los registros con al menos esa puntuación, para índices de coseno o producto interno. Es opcional y no tiene valor por defecto: la puntuación es una similitud que compara resultados de un mismo modelo y una misma colección, no una probabilidad, y la evaluación del motor no encontró un umbral que separe una pregunta sin respuesta de una con respuesta.

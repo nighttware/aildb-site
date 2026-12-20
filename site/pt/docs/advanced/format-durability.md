@@ -22,7 +22,7 @@ Um índice aildb é um único **arquivo binário append-only alinhado a 8 bytes*
 +------------------------------------------------------------------+
 ```
 
-Desde o aildb 0.4.0 um arquivo também pode ter blocos de **anexo**: os bytes de cada arquivo que um índice de diretório guarda como original, cada um com seu CRC-32, nomeados por uma seção da raiz. O formato continua na versão `1`: um índice do aildb 0.3.x é lido como está.
+Um arquivo também pode ter blocos de **anexo**: os bytes de cada arquivo que um índice de diretório guarda como original, cada um com seu CRC-32, nomeados por uma seção da raiz. O formato continua na versão `1`: um índice gravado por uma versão anterior é lido como está.
 
 ### Cabeçalho e blocos
 

@@ -22,7 +22,7 @@ An aildb index is a single **append-only, 8-byte-aligned binary file** (format v
 +------------------------------------------------------------------+
 ```
 
-Since aildb 0.4.0 a file may also have **attachment** blocks: the bytes of each file that a directory index keeps as its original, each with its CRC-32, named by a section of the root. The format is still version `1`: an index of aildb 0.3.x is read as it is.
+A file may also have **attachment** blocks: the bytes of each file that a directory index keeps as its original, each with its CRC-32, named by a section of the root. The format is still version `1`: an index written by an earlier version is read as it is.
 
 ### Header & Block headers
 

@@ -22,9 +22,9 @@ aildb index DIRECTORY
 | Option | Default (new index) | Description |
 |---|---|---|
 | `-m, --model FILE` | Required once | Path to the GGUF embedding model file. |
-| `--projector FILE` | None | Projector (GGUF) of a model that embeds images: with it the pictures of the directory and the scenes of its videos are indexed (aildb 0.4.0). |
+| `--projector FILE` | None | Projector (GGUF) of a model that embeds images: with it the pictures of the directory and the scenes of its videos are indexed. |
 | `--image-tokens N` | `576` | Most tokens of the model that a picture is made (`64..=4096`). |
-| `--speech-model FILE` | None | `whisper.cpp` speech model: with it what is said in recordings and videos is indexed (aildb 0.4.0). An empty name removes it. |
+| `--speech-model FILE` | None | `whisper.cpp` speech model: with it what is said in recordings and videos is indexed. An empty name removes it. |
 | `--document-prefix TEXT` | `""` | Prefix prepended before each chunk when indexing. |
 | `--query-prefix TEXT` | `""` | Prefix prepended before query words during `search --text`. |
 | `--lines N` | `40` | Maximum lines per chunk (`>= 1`). |
@@ -49,18 +49,18 @@ aildb index DIRECTORY
 - **Safety**: Symbolic links are never followed or indexed. Non-UTF-8 filenames are skipped. Paths are normalized with `/` on every OS.
 - **Plain text**: Any valid UTF-8 text file (no control bytes below `0x20` except tab, LF, FF, CR, and no `0x7F`). Files larger than **1 MiB (1,048,576 bytes)** are streamed in 64 KiB parts so memory usage stays bounded regardless of file size.
 - **PDF documents**: Files ending in `.pdf` starting with `%PDF-` are extracted page by page (`language="pdf"`, `start` and `end` set to the 1-based page number). Unreadable or image-only pages are safely skipped without aborting the document.
-- **Partial PDF files** (aildb 0.3.2): a PDF file with a page that could not be read is reported under `partial`, with the numbers of the pages that were left out, in every run and by the MCP tool; its other pages are indexed and searched.
-- **Excel workbooks and Word documents** (aildb 0.4.0): a `.xlsx` file is read for the rows of its sheets and a `.docx` file for its headings, paragraphs and tables, each cut into chunks. Which of the two a package is, is what its parts say, not its name.
-- **Pictures** (aildb 0.4.0): with `--projector`, a PNG or JPEG file is one record whose vector is the one the model gives of the picture, in the same space as the texts, so words find a picture by what it shows. A model of texts leaves pictures out and the run counts them (`images_skipped`).
-- **Recordings and videos** (aildb 0.4.0): a file of WAV, MP3, FLAC, M4A, Ogg, MP4, MOV, MKV or WebM, by its name and its first bytes.
+- **Partial PDF files**: a PDF file with a page that could not be read is reported under `partial`, with the numbers of the pages that were left out, in every run and by the MCP tool; its other pages are indexed and searched.
+- **Excel workbooks and Word documents**: a `.xlsx` file is read for the rows of its sheets and a `.docx` file for its headings, paragraphs and tables, each cut into chunks. Which of the two a package is, is what its parts say, not its name.
+- **Pictures**: with `--projector`, a PNG or JPEG file is one record whose vector is the one the model gives of the picture, in the same space as the texts, so words find a picture by what it shows. A model of texts leaves pictures out and the run counts them (`images_skipped`).
+- **Recordings and videos**: a file of WAV, MP3, FLAC, M4A, Ogg, MP4, MOV, MKV or WebM, by its name and its first bytes.
   - With `--speech-model`, its sound is heard by `whisper.cpp` after a voice detector, a minute at a time, and what is said becomes chunks with their intervals. AAC, MP3, FLAC, Vorbis, ALAC and PCM are decoded; **Opus is not**.
   - With `--projector`, a video is cut into scenes — at a cut, or after two seconds in which a part of the picture changed — and one frame of each scene is embedded, shown as the file says it is turned. H.264 is decoded by OpenH264 and VP9 by libvpx, both compiled into the executable; VP8, HEVC and AV1 are not decoded.
   - An index without a speech model leaves recordings out and counts them (`speech_skipped`); a track that was not read whole is listed under `incomplete`.
-- **Files a reader cannot read** (aildb 0.4.0), such as an encrypted workbook, are listed under `skipped` with a reason, and the run goes on.
+- **Files a reader cannot read**, such as an encrypted workbook, are listed under `skipped` with a reason, and the run goes on.
 
 ## Chunking rules & metadata fields
 
-Chunks preserve whole lines up to `--lines` (default 40) and `--bytes` (default 1500). Once a chunk crosses half of either limit, aildb prefers ending at the next blank line so functions and paragraphs stay intact. Since aildb 0.4.0 a blank line ends no chunk of fewer than 16 words, so the headings a text begins with stay with its first paragraph. Blank-only chunks are discarded.
+Chunks preserve whole lines up to `--lines` (default 40) and `--bytes` (default 1500). Once a chunk crosses half of either limit, aildb prefers ending at the next blank line so functions and paragraphs stay intact. A blank line ends no chunk of fewer than 16 words, so the headings a text begins with stay with its first paragraph. Blank-only chunks are discarded.
 
 Every chunk of a text or a PDF file produces a record with:
 
@@ -82,7 +82,7 @@ The records of the other formats have the fields of their place instead of lines
 
 ## The source of a result
 
-Since aildb 0.4.0 a result of `aildb search` and of the MCP tool has an object `source`, made from the fields of the record, so a program that shows a result need not know which fields a format has:
+A result of `aildb search` and of the MCP tool has an object `source`, made from the fields of the record, so a program that shows a result need not know which fields a format has:
 
 | Format | `source` |
 |---|---|
@@ -98,7 +98,7 @@ An interval is in milliseconds from where the file begins to play; `end_ms` is t
 
 ## The original of a file
 
-Since aildb 0.4.0 the index keeps the bytes of each file that has a record in it, as they were when its records were made, as attachments inside the same `.aildb` file. An index that is moved, or whose directory is gone, still has the picture, the workbook or the document a record is of:
+The index keeps the bytes of each file that has a record in it, as they were when its records were made, as attachments inside the same `.aildb` file. An index that is moved, or whose directory is gone, still has the picture, the workbook or the document a record is of:
 
 ```bash
 aildb original DIRECTORY books/2026.xlsx -o /tmp/2026.xlsx
@@ -112,7 +112,7 @@ With `--store off` the index keeps neither the text of a chunk nor the original 
 - **Crash-safe batched publishing**: Large runs append and publish a new segment every ~**1,024 chunks**. If you interrupt a long indexing run (`Ctrl+C` or desktop **Stop**), everything published so far stays valid and the next run embeds only the remaining files.
 - **Automatic compaction**: Whenever an index exceeds **16 segments**, accumulates **more removed records than live records**, or is more than half originals it no longer names, `aildb index` automatically compacts it into a single optimized segment (building IVF groups if `--groups on` and records `>= 1024`).
 - **Configuration changes**: Changing the model bytes (by SHA-256) or those of its projector, `--document-prefix`, `--lines`, `--bytes`, `--store`, or `--image-tokens` with a model that embeds images, triggers an automatic full rebuild (`"rebuilt":true`). Changing `--query-prefix`, `--groups`, `--int8`, or moving the same model file to another path does not require re-embedding existing records. The speech model is of the recordings alone: naming another one hears every recording again and reads no other file.
-- **An index of aildb 0.3.2** is read as it is (the file format is still version 1); the first run reads again, once, the files whose reader changed.
+- **An index made by an earlier version** is read as it is (the file format is still version 1); the first run reads again, once, the files whose reader changed.
 
 ## Searching a directory in words
 
@@ -123,4 +123,4 @@ aildb search DIRECTORY --text "where is the file lock acquired?" -k 5 --data
 - Automatically refreshes the directory index before searching so newly edited, uncommitted files appear immediately.
 - Pass `--stale` to skip the refresh and query the currently published `.aildb` as-is (useful when another writer holds `.aildb.lock` or for read-only mounts).
 - Combine with any [metadata filter](/docs/cli/custom-indexes#metadata-filters), `-r / --recall`, `-p / --probes`, `--device`, or `--threads`.
-- `--min-score SCORE` (aildb 0.3.2) prints only the records of at least this score, for a cosine or dot-product index. It is opt-in and has no default: a score is a similarity that compares the results of one model and one collection, not a probability, and the engine's evaluation found no threshold that tells an unanswerable question from an answerable one.
+- `--min-score SCORE` prints only the records of at least this score, for a cosine or dot-product index. It is opt-in and has no default: a score is a similarity that compares the results of one model and one collection, not a probability, and the engine's evaluation found no threshold that tells an unanswerable question from an answerable one.

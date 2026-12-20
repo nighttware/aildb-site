@@ -54,7 +54,7 @@ Uma linha por resultado, do mais próximo ao mais distante (`rank` começa em `1
 {"rank":1,"score":0.8731268,"name":"src/store/reader.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/reader.rs","start":41},"source":{"path":"src/store/reader.rs","format":"text","lines":[41,80]},"data":"..."}
 ```
 
-- `source` (aildb 0.4.0) só é impresso para um registro de um índice de diretório: o arquivo de que o registro vem, o formato em que foi lido e o lugar dele no arquivo. Veja [a origem de um resultado](/pt/docs/cli/directory-indexing#the-source-of-a-result).
+- `source` só é impresso para um registro de um índice de diretório: o arquivo de que o registro vem, o formato em que foi lido e o lugar dele no arquivo. Veja [a origem de um resultado](/pt/docs/cli/directory-indexing#the-source-of-a-result).
 - `data` só é incluído com `--data` (e vale `null` se o índice não guardar texto ou o conteúdo não for UTF-8). Uma imagem e uma cena de vídeo não têm texto.
 - As pontuações usam a menor representação decimal que volta ao mesmo `binary32` IEEE-754.
 
@@ -64,7 +64,7 @@ Uma linha por resultado, do mais próximo ao mais distante (`rank` começa em `1
 {"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"originals":198,"images_skipped":0,"speech_skipped":0,"transcribed_ms":0,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}],"skipped":[{"path":"books/2019.xlsx","reason":"it is encrypted with a password, or of the format of Office before 2007"}],"incomplete":[{"path":"films/visit.webm","track":"sound","reason":"its sound is of a codec that is not read: opus"}]}
 ```
 
-`partial` (aildb 0.3.2) lista os PDFs do índice que têm páginas que não puderam ser lidas, cada um com seu `path` e os números dessas `pages`; é uma lista vazia quando todas as páginas foram lidas. Desde o aildb 0.4.0 a linha também tem:
+`partial` lista os PDFs do índice que têm páginas que não puderam ser lidas, cada um com seu `path` e os números dessas `pages`; é uma lista vazia quando todas as páginas foram lidas. A linha também tem:
 
 - `originals`: os arquivos cujos bytes o índice guarda.
 - `images_skipped`: as imagens deixadas de fora porque o modelo do índice não calcula embeddings de imagens.
@@ -80,7 +80,7 @@ Uma linha por resultado, do mais próximo ao mais distante (`rank` começa em `1
 ```
 
 - `tail` informa bytes residuais após a última raiz válida deixados por uma escrita interrompida. Não é erro; o próximo escritor remove automaticamente.
-- `attachments` (aildb 0.4.0) conta os arquivos cujos bytes um índice de diretório guarda, `attached` os bytes deles, e `detached` os bytes dos anexos que o índice não nomeia mais, que o `compact` libera.
+- `attachments` conta os arquivos cujos bytes um índice de diretório guarda, `attached` os bytes deles, e `detached` os bytes dos anexos que o índice não nomeia mais, que o `compact` libera.
 
 ### `aildb compact`
 
@@ -94,7 +94,7 @@ Uma linha por resultado, do mais próximo ao mais distante (`rank` começa em `1
 {"path":"books/2026.xlsx","bytes":48213,"sha256":"5f2c..."}
 ```
 
-`aildb original FILE PATH -o OUTPUT` (aildb 0.4.0) grava em `OUTPUT` os bytes que um índice de diretório guarda do arquivo `PATH`, como o arquivo estava quando seus registros foram feitos. `FILE` é o arquivo `.aildb` ou o diretório indexado, e `PATH` é o caminho como os registros o têm. O diretório não precisa existir: os bytes vêm do índice. Um índice feito com `--store off` não guarda nenhum, e o comando termina com status `3`.
+`aildb original FILE PATH -o OUTPUT` grava em `OUTPUT` os bytes que um índice de diretório guarda do arquivo `PATH`, como o arquivo estava quando seus registros foram feitos. `FILE` é o arquivo `.aildb` ou o diretório indexado, e `PATH` é o caminho como os registros o têm. O diretório não precisa existir: os bytes vêm do índice. Um índice feito com `--store off` não guarda nenhum, e o comando termina com status `3`.
 
 ### `aildb embed`
 
