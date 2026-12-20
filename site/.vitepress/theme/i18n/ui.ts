@@ -81,7 +81,7 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
     badge: 'Local · Portable · Apache-2.0',
     heroTitle: 'One portable file. Zero daemons. Local vector search.',
     heroSubtitle:
-      'aildb indexes folders of text, documents, pictures, recordings and videos, and your own vectors, into a single crash-safe .aildb file, for local semantic search and retrieval-augmented generation (RAG), with embeddings and speech recognition built right into the binary. It is available as a desktop app, a command-line tool, an MCP server, and a Rust library.',
+      'aildb indexes folders of text, documents, pictures, recordings and videos, and your own vectors, into a single crash-safe .aildb file, for local semantic search and retrieval-augmented generation (RAG), with embeddings and speech recognition built in. It is available as a desktop app, a command-line tool, an MCP server, and a Rust library.',
     downloadFor: 'Download for',
     downloadGeneric: 'Download Installer',
     readDocs: 'Read the Docs',
@@ -270,7 +270,7 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Um arquivo portátil. Zero daemons. Busca vetorial local.',
     heroSubtitle:
-      'O aildb indexa pastas contendo textos, documentos, imagens, gravações e vídeos, e também vetores personalizados, em um único arquivo .aildb resistente a falhas, para busca semântica local e RAG (geração aumentada por recuperação), com embeddings e reconhecimento de fala integrados diretamente ao binário. Está disponível como aplicativo desktop, linha de comando (CLI), servidor MCP e biblioteca Rust.',
+      'O aildb indexa pastas contendo textos, documentos, imagens, gravações e vídeos, e também vetores personalizados, em um único arquivo .aildb resistente a falhas, para busca semântica local e RAG (geração aumentada por recuperação), com embeddings e reconhecimento de fala integrados. Está disponível como aplicativo desktop, linha de comando (CLI), servidor MCP e biblioteca Rust.',
     downloadFor: 'Baixar para',
     downloadGeneric: 'Baixar Instalador',
     readDocs: 'Ler Documentação',
@@ -459,7 +459,7 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Un archivo portátil. Cero daemons. Búsqueda vectorial local.',
     heroSubtitle:
-      'aildb indexa carpetas con textos, documentos, imágenes, grabaciones y videos, y también vectores personalizados, en un solo archivo .aildb tolerante a fallos, para búsqueda semántica local y RAG (generación aumentada por recuperación), con embeddings y reconocimiento de voz integrados directamente en el binario. Está disponible como aplicación de escritorio, línea de comandos (CLI), servidor MCP y librería Rust.',
+      'aildb indexa carpetas con textos, documentos, imágenes, grabaciones y videos, y también vectores personalizados, en un solo archivo .aildb tolerante a fallos, para búsqueda semántica local y RAG (generación aumentada por recuperación), con embeddings y reconocimiento de voz integrados. Está disponible como aplicación de escritorio, línea de comandos (CLI), servidor MCP y librería Rust.',
     downloadFor: 'Descargar para',
     downloadGeneric: 'Descargar Instalador',
     readDocs: 'Leer Documentación',
