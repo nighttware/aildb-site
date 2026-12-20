@@ -23,7 +23,10 @@ The primary conversational search canvas.
   - **Least score**: Optional (0.1.2). When no result reaches it the turn says so, and **Show them anyway** lists the ranked results below it.
 - **What a result is worth** (0.1.2): under the last turn, a line names the model and explains the score — a similarity within one model and one collection, not a probability. A turn says when the index could not be refreshed because another writer held it, and a result from a PDF file with unread pages says which pages. The preview joins wrapped prose lines, scrolls code, and has **Copy** (the passage under its file and line or page range) and **Open file**.
 - **History** (0.1.2): each source keeps its own questions while the window is open; the feed follows a new result only when you are at its end; active options show as chips beside the composer with one **Clear**.
-- **Interactive results & preview**: Each query appends a turn to the feed with rank, score badge, metadata pills, and a two-line text snippet. Click any card to open or update the right-hand preview pane with the full record text.
+- **Interactive results & preview**: Each query appends a turn to the feed with rank, score badge, the file, its place and its language, and a text snippet. Click any card to open or update the right-hand preview pane.
+- **A preview for each format** (0.2.0): the place of a result is what the engine says of the record — the lines of a text, the page of a PDF file, the sheet and cells of a workbook, the heading and paragraphs or table rows of a Word document, the width and height of a picture. The preview draws it accordingly: a picture fitted to the pane, with **Zoom** and **Fit**; the rows of a sheet or of a table as a grid whose headings stay in view; a passage of a document under its heading. The card of a picture has it small at its left. They are read from the copy of the file that the index keeps, so an index moved away from its directory still shows them.
+- **Recordings and videos** (0.2.0): a result has an interval where another has lines — `speech, 0:01:05–0:01:20` with what was heard as its text, or `scene, 0:02:00–0:02:30` with `frame at 0:02:01`. The preview of a scene draws its frame as the video is shown. Every frame before it is decoded, so the frame of a late scene of a long video takes a while.
+- **What the index left out** (0.2.0): a turn says how many pictures were left out because the model has no projector, how many recordings and videos because the index has no speech model, the files a reader could not read, and the tracks that were not read whole.
 - **Re-run with updated options**: Submit an empty composer after modifying options to re-run your last query.
 
 ## 2. Index
@@ -37,13 +40,15 @@ Configure and run incremental directory indexing.
 />
 
 - **Embedding Model**: Enter or **Browse** for a GGUF model file, plus optional `Document prefix` and `Query prefix` (e.g. `search_document: ` and `search_query: ` for `nomic-embed-text`).
+- **Projector of a model of images** (0.2.0, optional): with it the pictures of the directory and the scenes of its videos are indexed, as `--projector` does.
+- **Model of speech of whisper.cpp** (0.2.0, optional): with it what is said in recordings and videos is indexed, as `--speech-model` does. While a recording is heard the progress line says how much was, as `1:02:05 heard`.
 - **Computed on** (0.1.2): the device that embeds, among those the engine finds (as `aildb devices` lists them), or the one llama.cpp chooses.
 - **A directory without an index** (0.1.2) opens on this view, pre-filled with the installer's model or the one used last, with a line saying which and why.
 - **Chunking & Storage**:
   - `Lines per chunk` (default `40`) and `Bytes per chunk` (default `1500`).
   - **Keep text** (`--store`), **Groups** (`--groups`), and **8-bit integers** (`--int8`).
 - **Live progress & resumable Stop**: Click **Index directory** to embed files with a live progress bar and file/chunk counters. Clicking **Stop** halts cleanly before the next 1,024-chunk batch; everything already published remains valid in `.aildb`, and the next run resumes from the remaining files.
-- **Run summary**: Once complete, the view says in sentences what the run did (0.1.2): the day of the run, the passages and files of the index and its size, what was new, changed and gone, what the model embedded, and the PDF files some of whose pages were not read.
+- **Run summary**: Once complete, the view says in sentences what the run did (0.1.2): the day of the run, the passages and files of the index and its size, what was new, changed and gone, what the model embedded, the PDF files some of whose pages were not read, and since 0.2.0 the files that could not be read with why, for how long the run heard, and the tracks of recordings and videos that were not read whole.
 
 ## 3. Browser
 
@@ -57,7 +62,7 @@ Verify file integrity and inspect every record inside an index.
 
 - Runs the exact same full-file validation as `aildb check`, displaying dimension, measure, active/removed records, segment count, groups, `int8` segments, sequence number, file bytes, tail bytes, and root section sizes.
 - Lists records **200 per page** with chevron navigation controls that page smoothly without re-running the integrity check.
-- Click any record to inspect its fields and stored text in the right-hand preview pane. Click **Check file** to re-verify on demand.
+- Click any record to inspect it in the right-hand preview pane, drawn as in **Search**: text, a picture, cells, a passage, or the frame of a scene. Click **Check file** to re-verify on demand.
 
 ## 4. Build
 

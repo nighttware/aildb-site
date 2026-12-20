@@ -48,13 +48,20 @@ Versiones de protocolo MCP soportadas: `2025-06-18`, `2025-03-26` y `2024-11-05`
         "path": "src/store/reader.rs",
         "start": 41
       },
-      "text": "..."
+      "text": "...",
+      "source": {
+        "path": "src/store/reader.rs",
+        "format": "text",
+        "lines": [41, 80]
+      }
     }
   ]
 }
 ```
 
-Desde aildb 0.3.2, cuando un resultado viene de un PDF con páginas que no se pudieron leer, `structuredContent` también trae `partial`, con cada archivo en esa situación y los números de las páginas (`{"path":"manuals/pump.pdf","pages":[2,17]}`), y el texto lo avisa: una respuesta sacada de ese archivo puede no tener lo que dicen esas páginas.
+Desde aildb 0.4.0 cada resultado de un directorio tiene `source`, el mismo objeto que imprime `aildb search`: el archivo, el formato con el que se leyó y el lugar en él ([el origen de un resultado](/es/docs/cli/directory-indexing#the-source-of-a-result)). El texto del resultado lo dice con palabras bajo el nombre del registro, por ejemplo `prices.xlsx (xlsx): sheet "Prices", cells A2:F40`. `text` es `null` para una imagen y para una escena de vídeo, que no tienen texto. Ningún byte de un archivo va en un resultado: la imagen, el libro de Excel o el documento está en el índice como su original, que `aildb original` escribe.
+
+Desde aildb 0.3.2, cuando un resultado viene de un PDF con páginas que no se pudieron leer, `structuredContent` también trae `partial`, con cada archivo en esa situación y los números de las páginas (`{"path":"manuals/pump.pdf","pages":[2,17]}`), y el texto lo avisa: una respuesta sacada de ese archivo puede no tener lo que dicen esas páginas. Del mismo modo, desde aildb 0.4.0, un resultado de una grabación o un vídeo del que una pista no se leyó entera viene con `incomplete`: el `path`, la `track` (`sound` o `pictures`) y el `reason` de cada archivo en esa situación.
 
 ## Conexión a clientes de IA
 

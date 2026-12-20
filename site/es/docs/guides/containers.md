@@ -85,9 +85,9 @@ Construye una imagen con CUDA usando la imagen base de desarrollo de NVIDIA:
 
 ```bash
 make image \
-  FEATURES=llama,cuda \
+  FEATURES=llama,whisper,video,cuda \
   BASE=docker.io/nvidia/cuda:13.3.1-devel-rockylinux8 \
-  TAG=localhost/aildb-cuda:0.3.2
+  TAG=localhost/aildb-cuda:0.4.0
 ```
 
 Ejecuta con acceso GPU mediante NVIDIA Container Toolkit (`--gpus all` en Docker o `--device nvidia.com/gpu=all` en Podman):

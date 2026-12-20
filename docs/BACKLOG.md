@@ -57,3 +57,18 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   (`releases-core.mjs`) have aildb 0.3.2 and aildb-desktop 0.1.2
   first (2026-12-15), with the bytes that GitHub lists for the
   files of each release, which were published that day.
+- [x] The pages for aildb 0.4.0 and aildb-desktop 0.2.0
+  (2026-12-20), in the three languages: workbooks of Excel,
+  documents of Word, pictures with a model that embeds images and
+  its projector, recordings and videos with a model of speech and
+  the scenes of a video; `--projector`, `--image-tokens` and
+  `--speech-model`; the object `source` of a result and the new
+  members of the line of a run and of `check`; `aildb original`
+  and the original of a file; the six steps of the installer with
+  the step of the models, `--picture-model` and `--speech-model`;
+  the preview of each format in the window; the features `whisper`
+  and `video` and what a program for 0.3.2 changes. The pictures of
+  the installer are those that `make shots` of aildb-desktop wrote
+  on 2026-12-19, with the step of the models added. The list of
+  the engine that is shown when GitHub does not answer has 0.4.0
+  first, with the bytes that GitHub lists for its files.

@@ -1,6 +1,6 @@
 # Directory Indexing & Semantic Search
 
-`aildb index DIRECTORY` creates and incrementally maintains a single-file semantic index at `DIRECTORY/.aildb` using the built-in `llama.cpp` embedding engine. Every piece of metadata — configuration, model path, prefixes, and tracked file manifest — is stored inside root sections of `.aildb`, so copying that file copies the entire index.
+`aildb index DIRECTORY` creates and incrementally maintains a single-file semantic index at `DIRECTORY/.aildb` using the built-in `llama.cpp` embedding engine. Every piece of metadata — configuration, model path, prefixes, and tracked file manifest — is stored inside root sections of `.aildb`, and so is a copy of each indexed file, so copying that file copies the entire index.
 
 ## Creating and refreshing an index
 
@@ -22,11 +22,14 @@ aildb index DIRECTORY
 | Option | Default (new index) | Description |
 |---|---|---|
 | `-m, --model FILE` | Required once | Path to the GGUF embedding model file. |
+| `--projector FILE` | None | Projector (GGUF) of a model that embeds images: with it the pictures of the directory and the scenes of its videos are indexed (aildb 0.4.0). |
+| `--image-tokens N` | `576` | Most tokens of the model that a picture is made (`64..=4096`). |
+| `--speech-model FILE` | None | `whisper.cpp` speech model: with it what is said in recordings and videos is indexed (aildb 0.4.0). An empty name removes it. |
 | `--document-prefix TEXT` | `""` | Prefix prepended before each chunk when indexing. |
 | `--query-prefix TEXT` | `""` | Prefix prepended before query words during `search --text`. |
 | `--lines N` | `40` | Maximum lines per chunk (`>= 1`). |
 | `--bytes N` | `1500` | Maximum UTF-8 bytes per chunk (`64..=65536`). |
-| `--store on\|off` | `on` | Store raw chunk text as record `data`. |
+| `--store on\|off` | `on` | Store raw chunk text as record `data`, and the bytes of each file as its original. |
 | `--groups on\|off` | `on` | Cluster segments of `>= 1024` records into IVF groups. |
 | `--int8 on\|off` | `off` | Store 8-bit quantized vectors alongside float32 for faster exact pruning. |
 | `-t, --threads N` | `0` (all cores) | CPU threads for embedding (not persisted in `.aildb`). |
@@ -36,10 +39,10 @@ aildb index DIRECTORY
 ### Output JSON summary
 
 ```json
-{"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}]}
+{"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"originals":198,"images_skipped":0,"speech_skipped":0,"transcribed_ms":0,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}],"skipped":[{"path":"books/2019.xlsx","reason":"it is encrypted with a password, or of the format of Office before 2007"}],"incomplete":[{"path":"films/visit.webm","track":"sound","reason":"its sound is of a codec that is not read: opus"}]}
 ```
 
-## File discovery, text, and PDF support
+## File discovery and formats
 
 - **Inside a Git work tree**: Uses `git ls-files --cached --others --exclude-standard`, indexing tracked files and untracked non-ignored files while respecting `.gitignore`.
 - **Outside Git**: Walks all files below `DIRECTORY` except `.git/`.
@@ -47,12 +50,19 @@ aildb index DIRECTORY
 - **Plain text**: Any valid UTF-8 text file (no control bytes below `0x20` except tab, LF, FF, CR, and no `0x7F`). Files larger than **1 MiB (1,048,576 bytes)** are streamed in 64 KiB parts so memory usage stays bounded regardless of file size.
 - **PDF documents**: Files ending in `.pdf` starting with `%PDF-` are extracted page by page (`language="pdf"`, `start` and `end` set to the 1-based page number). Unreadable or image-only pages are safely skipped without aborting the document.
 - **Partial PDF files** (aildb 0.3.2): a PDF file with a page that could not be read is reported under `partial`, with the numbers of the pages that were left out, in every run and by the MCP tool; its other pages are indexed and searched.
+- **Excel workbooks and Word documents** (aildb 0.4.0): a `.xlsx` file is read for the rows of its sheets and a `.docx` file for its headings, paragraphs and tables, each cut into chunks. Which of the two a package is, is what its parts say, not its name.
+- **Pictures** (aildb 0.4.0): with `--projector`, a PNG or JPEG file is one record whose vector is the one the model gives of the picture, in the same space as the texts, so words find a picture by what it shows. A model of texts leaves pictures out and the run counts them (`images_skipped`).
+- **Recordings and videos** (aildb 0.4.0): a file of WAV, MP3, FLAC, M4A, Ogg, MP4, MOV, MKV or WebM, by its name and its first bytes.
+  - With `--speech-model`, its sound is heard by `whisper.cpp` after a voice detector, a minute at a time, and what is said becomes chunks with their intervals. AAC, MP3, FLAC, Vorbis, ALAC and PCM are decoded; **Opus is not**.
+  - With `--projector`, a video is cut into scenes — at a cut, or after two seconds in which a part of the picture changed — and one frame of each scene is embedded, shown as the file says it is turned. H.264 is decoded by OpenH264 and VP9 by libvpx, both compiled into the executable; VP8, HEVC and AV1 are not decoded.
+  - An index without a speech model leaves recordings out and counts them (`speech_skipped`); a track that was not read whole is listed under `incomplete`.
+- **Files a reader cannot read** (aildb 0.4.0), such as an encrypted workbook, are listed under `skipped` with a reason, and the run goes on.
 
 ## Chunking rules & metadata fields
 
-Chunks preserve whole lines up to `--lines` (default 40) and `--bytes` (default 1500). Once a chunk crosses half of either limit, aildb prefers ending at the next blank line so functions and paragraphs stay intact. Blank-only chunks are discarded.
+Chunks preserve whole lines up to `--lines` (default 40) and `--bytes` (default 1500). Once a chunk crosses half of either limit, aildb prefers ending at the next blank line so functions and paragraphs stay intact. Since aildb 0.4.0 a blank line ends no chunk of fewer than 16 words, so the headings a text begins with stay with its first paragraph. Blank-only chunks are discarded.
 
-Every chunk produces a record with:
+Every chunk of a text or a PDF file produces a record with:
 
 | Field | Value |
 |---|---|
@@ -62,12 +72,47 @@ Every chunk produces a record with:
 | `language` | Detected from file extension (`rust`, `python`, `markdown`, `pdf`, or `text`) |
 | `data` | Raw chunk text (unless `--store off`) |
 
+The records of the other formats have the fields of their place instead of lines:
+
+| Record | Name | Fields besides `path` and `language` |
+|---|---|---|
+| A picture | `photos/sunset.png` | `width`, `height`; no `data` |
+| What is said | `talks/first.wav:speech:5000-7000` | `modality` = `speech`, `start_ms`, `end_ms`; `data` is what was said |
+| A video scene | `films/visit.mp4:visual:2000-4000` | `modality` = `visual`, `start_ms`, `end_ms`, `frame_ms`; no `data` |
+
+## The source of a result
+
+Since aildb 0.4.0 a result of `aildb search` and of the MCP tool has an object `source`, made from the fields of the record, so a program that shows a result need not know which fields a format has:
+
+| Format | `source` |
+|---|---|
+| A text | `{"path":"src/a.rs","format":"text","lines":[41,80]}` |
+| A PDF file | `{"path":"manual.pdf","format":"pdf","page":7}` |
+| A workbook | `{"path":"prices.xlsx","format":"xlsx","sheet":"Prices","cells":"A2:F40","rows":[2,40]}` |
+| A Word document | `{"path":"tools.docx","format":"docx","blocks":[3,7],"heading":"The tools"}`, and for the rows of a table `"table":{"number":1,"rows":[2,9]}` |
+| A picture | `{"path":"photos/sunset.png","format":"png","width":640,"height":480}` |
+| What is said | `{"path":"talks/a.mp3","format":"mp3","modality":"speech","start_ms":61250,"end_ms":75000}` |
+| A video scene | `{"path":"b.mp4","format":"mp4","modality":"visual","start_ms":3600000,"end_ms":3604000,"frame_ms":3601500}` |
+
+An interval is in milliseconds from where the file begins to play; `end_ms` is the first millisecond that is not of it, and `frame_ms` is the time of the frame that was embedded.
+
+## The original of a file
+
+Since aildb 0.4.0 the index keeps the bytes of each file that has a record in it, as they were when its records were made, as attachments inside the same `.aildb` file. An index that is moved, or whose directory is gone, still has the picture, the workbook or the document a record is of:
+
+```bash
+aildb original DIRECTORY books/2026.xlsx -o /tmp/2026.xlsx
+```
+
+With `--store off` the index keeps neither the text of a chunk nor the original of a file. Originals the index no longer names stay in the file until it is compacted.
+
 ## Incremental updates, batching & auto-compaction
 
 - **Fast stat + SHA-256 tracking**: Unchanged files matching recorded size and mtime (outside the clock granularity window) are skipped without reading. Modified files are hashed with SHA-256 and only re-embedded if their bytes changed.
 - **Crash-safe batched publishing**: Large runs append and publish a new segment every ~**1,024 chunks**. If you interrupt a long indexing run (`Ctrl+C` or desktop **Stop**), everything published so far stays valid and the next run embeds only the remaining files.
-- **Automatic compaction**: Whenever an index exceeds **16 segments** or accumulates **more removed records than live records**, `aildb index` automatically compacts it into a single optimized segment (building IVF groups if `--groups on` and records `>= 1024`).
-- **Configuration changes**: Changing the model bytes (by SHA-256), `--document-prefix`, `--lines`, `--bytes`, or `--store` triggers an automatic full rebuild (`"rebuilt":true`). Changing `--query-prefix`, `--groups`, `--int8`, or moving the same model file to another path does not require re-embedding existing records.
+- **Automatic compaction**: Whenever an index exceeds **16 segments**, accumulates **more removed records than live records**, or is more than half originals it no longer names, `aildb index` automatically compacts it into a single optimized segment (building IVF groups if `--groups on` and records `>= 1024`).
+- **Configuration changes**: Changing the model bytes (by SHA-256) or those of its projector, `--document-prefix`, `--lines`, `--bytes`, `--store`, or `--image-tokens` with a model that embeds images, triggers an automatic full rebuild (`"rebuilt":true`). Changing `--query-prefix`, `--groups`, `--int8`, or moving the same model file to another path does not require re-embedding existing records. The speech model is of the recordings alone: naming another one hears every recording again and reads no other file.
+- **An index of aildb 0.3.2** is read as it is (the file format is still version 1); the first run reads again, once, the files whose reader changed.
 
 ## Searching a directory in words
 

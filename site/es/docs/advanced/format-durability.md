@@ -22,6 +22,8 @@ Un índice aildb es un único **archivo binario append-only alineado a 8 bytes**
 +------------------------------------------------------------------+
 ```
 
+Desde aildb 0.4.0 un archivo también puede tener bloques de **adjunto**: los bytes de cada archivo que un índice de directorio guarda como su original, cada uno con su CRC-32, nombrados por una sección de la raíz. El formato sigue siendo la versión `1`: un índice de aildb 0.3.x se lee tal cual.
+
 ### Cabecera y bloques
 
 - **File Header (32 bytes)**: Magic `89 41 49 4C 44 42 0D 0A` (`0x89`, `AILDB`, `\r\n`), versión (`1`), dimensión (`1..=65536`), métrica (`0` = `cosine`, `1` = `l2`, `2` = `dot`) y CRC-32 sobre los bytes `0..24`.

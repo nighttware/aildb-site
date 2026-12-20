@@ -1,6 +1,6 @@
 # Embedding Engine, Models & GPU Acceleration
 
-aildb compiles `llama.cpp` from source and links it directly into the executable. It never spawns an inference server or makes network calls during indexing or search — all embeddings are computed locally from a **GGUF** file on disk.
+aildb compiles `llama.cpp` from source and links it directly into the executable. It never spawns an inference server or makes network calls during indexing or search — all embeddings are computed locally from a **GGUF** file on disk. Since aildb 0.4.0 the same engine embeds pictures with a model that has a projector, and `whisper.cpp`, also compiled in, hears what is said in recordings and videos.
 
 ## Choosing a GGUF model
 
@@ -17,6 +17,32 @@ Both are Apache-2.0 and are verified by SHA-256 (`d4e388894e09cf3816e8b0896d81d2
 - **Document & query prefixes**: Many embedding models expect task prefixes (see the table above). aildb adds no implicit prefix — supply them with `--document-prefix` and `--query-prefix` once when creating the index.
 - **Context length & batching**: Texts longer than the model's context window are truncated at the start. Consecutive texts are batched together (up to 32 texts fitting within one context window) for higher throughput.
 
+## A model that embeds images
+
+A model that embeds an image as well as a text is two GGUF files: the model, and its projector, which makes a picture the tokens of the model. With `--projector FILE` (aildb 0.4.0) the PNG and JPEG pictures of a directory, and one frame of each scene of its videos, get a vector in the space the texts are in, so words find a picture by what it shows. Since aildb-desktop 0.2.0, `aildb-installer` fetches one when you answer that pictures and videos will be indexed, in the place of the model of texts, since it embeds texts too:
+
+| Model | File | Size | SHA-256 |
+|---|---|---|---|
+| Qwen3-VL-Embedding-2B, 4-bit | `Qwen3-VL-Embedding-2B-Q4_K_M.gguf` | 1,107,410,656 bytes | `feec6d40b22cacd3860863fb2e2fa2c3d20e4842dd6a65f290a3d501ab44ed1e` |
+| Its projector, 16-bit | `mmproj-Qwen3-VL-Embedding-2B-F16.gguf` | 819,395,200 bytes | `d35b24beca8f743ed2ebd56fb357881b90457d2509fea5521cd71a28378f790a` |
+
+Both are a GGUF conversion that gorse-io publishes of the model of Alibaba Cloud, under the Apache License 2.0. The model takes no prefix: the engine puts each text and each picture in the chat form the model was trained with. It is larger and slower than a model of texts.
+
+- A picture is made at most 576 tokens of the model; `--image-tokens N` (`64..=4096`) asks for another number, which the index keeps, since every picture of one index is embedded with one number.
+- The same model file without its projector is another space: an index made with a projector is searched with it.
+- A model of texts leaves the pictures of a directory out, and the run says how many (`images_skipped`).
+
+## A speech model
+
+What is said in a recording or a video is heard by `whisper.cpp` from a model file in its `ggml` format, named once with `--speech-model FILE` (aildb 0.4.0). A voice detector (Silero VAD, a part of the executable) is asked before the model, so sound without a voice is not given to it. What was heard is embedded as text by the embedding model of the index. `aildb-installer` fetches one, by the variant, when you answer that speech will be indexed:
+
+| Installed variant | Model | File | Size | SHA-256 |
+|---|---|---|---|---|
+| `cpu` | Whisper small | `ggml-small.bin` | 487,601,967 bytes | `1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b` |
+| `vulkan`, `cuda`, `metal` | Whisper large-v3-turbo, 5-bit | `ggml-large-v3-turbo-q5_0.bin` | 574,041,195 bytes | `394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2` |
+
+Both are the models of OpenAI as the files that the `whisper.cpp` project publishes, under the MIT License, and hear every language of Whisper; a file whose name has `.en` hears English alone. The speech model is of the recordings alone: another one hears every recording again and leaves the other records as they are.
+
 ## Standalone embeddings (`aildb embed`)
 
 Generate raw embeddings from shell scripts or data pipelines:
@@ -29,6 +55,11 @@ aildb embed -m ~/models/nomic-embed-text-v1.5.Q4_K_M.gguf \
 
 # One text per line from stdin
 cat lines.txt | aildb embed -m ~/models/nomic-embed-text-v1.5.Q4_K_M.gguf -p "search_document: "
+
+# A text and a picture in the same space, with a model that embeds images
+aildb embed -m ~/models/Qwen3-VL-Embedding-2B-Q4_K_M.gguf \
+  --projector ~/models/mmproj-Qwen3-VL-Embedding-2B-F16.gguf \
+  --image photo.jpg "a boat at sunset"
 ```
 
 ## Discovering and selecting devices
@@ -64,7 +95,7 @@ aildb index ~/src/project
 
 | Feature | Target hardware | Build prerequisites |
 |---|---|---|
-| *(default: `llama`)* | CPU (all OSes) | Rust 1.90+, CMake, C++ compiler, libclang |
+| *(default: `llama`, `whisper`, `video`)* | CPU (all OSes), with the speech engine and the video decoders | Rust 1.90+, CMake, C and C++ compilers, libclang |
 | `--features vulkan` | AMD, Intel, NVIDIA GPUs via Vulkan | `glslc`, `libvulkan-dev`, `spirv-headers` (Linux) or LunarG Vulkan SDK (Windows) |
 | `--features cuda` | NVIDIA GPUs via CUDA | Matching NVIDIA CUDA Toolkit (`CUDA_PATH`, `CUDACXX`) |
 | `--features metal` | Apple Silicon macOS | Xcode Command Line Tools |

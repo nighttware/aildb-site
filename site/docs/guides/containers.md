@@ -85,9 +85,9 @@ Build a CUDA-enabled image using an NVIDIA CUDA devel base image:
 
 ```bash
 make image \
-  FEATURES=llama,cuda \
+  FEATURES=llama,whisper,video,cuda \
   BASE=docker.io/nvidia/cuda:13.3.1-devel-rockylinux8 \
-  TAG=localhost/aildb-cuda:0.3.2
+  TAG=localhost/aildb-cuda:0.4.0
 ```
 
 Run with NVIDIA Container Toolkit GPU passthrough (`--gpus all` for Docker, `--device nvidia.com/gpu=all` for Podman):

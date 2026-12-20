@@ -85,9 +85,9 @@ Compile uma imagem com CUDA usando a imagem base de desenvolvimento da NVIDIA:
 
 ```bash
 make image \
-  FEATURES=llama,cuda \
+  FEATURES=llama,whisper,video,cuda \
   BASE=docker.io/nvidia/cuda:13.3.1-devel-rockylinux8 \
-  TAG=localhost/aildb-cuda:0.3.2
+  TAG=localhost/aildb-cuda:0.4.0
 ```
 
 Execute com repasse de GPU via NVIDIA Container Toolkit (`--gpus all` no Docker ou `--device nvidia.com/gpu=all` no Podman):

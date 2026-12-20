@@ -8,7 +8,7 @@ Referencie o repositório `aildb` pela tag de release:
 
 ```toml
 [dependencies]
-aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.3.2" }
+aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
 ```
 
 ### Feature flags
@@ -16,6 +16,8 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.3.2" }
 | Feature | Padrão | Descrição |
 |---|---|---|
 | `llama` | Sim | Compila e liga `llama.cpp` para embeddings GGUF locais. Desative com `default-features = false` para uma build somente vetorial sem dependência de C++/CMake. |
+| `whisper` | Sim | Compila o `whisper.cpp` e o liga à biblioteca de tensores do `llama.cpp`: o que é dito em gravações e vídeos (aildb 0.4.0). Exige `llama`. |
+| `video` | Sim | Compila o OpenH264 e o decodificador VP9 da libvpx: os quadros dos vídeos (aildb 0.4.0). Exige um compilador C e um C++. |
 | `vulkan` | Não | Habilita aceleração GPU Vulkan no `llama.cpp`. |
 | `cuda` | Não | Habilita aceleração GPU NVIDIA CUDA. |
 | `metal` | Não | Habilita aceleração Apple Metal no macOS. |
@@ -26,9 +28,19 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.3.2" }
 - `aildb::store` — Leitor `Index` via `mmap`, `verify()`, `Writer` atômico e `compact()`.
 - `aildb::search` — `search()` exato ou com recall, `Query`, `Hit` e `filter::Filter`.
 - `aildb::build` — Construtor streaming (`build()`, `Input`, `Built`) a partir de JSONL e vetores binary32 opcionais.
-- `aildb::index` — Indexador de diretórios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`).
+- `aildb::index` — Indexador de diretórios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` dá o arquivo, o formato e o lugar de um registro, e `index::original()` os bytes que o índice guarda de um arquivo.
+- `aildb::transcribe` — Trait `Transcriber` e `open()` para um modelo de fala do `whisper.cpp`.
 - `aildb::embed` — Trait `Embedder`, `open()`, `devices()`, `Options` e `Kind`.
 - `aildb::format` — Tipos do formato binário v1 (`Header`, `Measure`, `Record`, `Value`).
+
+## Da 0.3.2 para a 0.4.0
+
+O que é público pode mudar de uma versão para a outra; o `docs/install.md` do aildb tem a tabela completa. Um programa escrito para a 0.3.2 muda nestes pontos:
+
+- `index::Options` também tem `projector`, `speech_model` e `scene_window_ms`, e `embed::Options` tem `projector` e `image_tokens`: `None` para cada um, ou `..Default::default()`.
+- `index::Progress` tem `transcribed_ms`, e `index::Summary` tem `skipped`, `incomplete`, `originals`, `images_skipped`, `speech_skipped` e `transcribed_ms`; `store::Report` tem `attachments`, `attached` e `detached`.
+- Nem todo registro de um índice de diretório tem `start` e `end`: uma imagem tem `width` e `height`, e uma gravação ou um vídeo, um intervalo. `index::source::of()` diz o lugar de qualquer registro, e `index::source::Place` tem a variante `Interval`.
+- `error::Error` tem o tipo `Image`, uma imagem que o motor não conseguiu ler como figura (status `3`).
 
 ## Exemplo 1: Abrir, validar e pesquisar um índice
 
