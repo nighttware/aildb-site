@@ -59,7 +59,9 @@ cat lines.txt | aildb embed -m ~/models/nomic-embed-text-v1.5.Q4_K_M.gguf -p "se
 # Um texto e uma imagem no mesmo espaço, com um modelo que calcula embeddings de imagens
 aildb embed -m ~/models/Qwen3-VL-Embedding-2B-Q4_K_M.gguf \
   --projector ~/models/mmproj-Qwen3-VL-Embedding-2B-F16.gguf \
-  --image photo.jpg "a boat at sunset"
+  "a boat at sunset" --image photo.jpg
+# linha 1: o vetor do texto "a boat at sunset"
+# linha 2: o vetor de photo.jpg (primeiro todos os textos, depois todas as imagens)
 ```
 
 ## Listando e selecionando dispositivos

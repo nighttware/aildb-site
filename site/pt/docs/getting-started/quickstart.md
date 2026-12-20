@@ -78,7 +78,7 @@ aildb index ~/media \
 aildb search ~/media --text "a boat at sunset" -k 5
 ```
 
-Uma imagem é encontrada pelo que mostra, uma cena por um quadro dela, e uma gravação pelo que foi dito, cada uma com seu intervalo em milissegundos.
+Uma imagem é encontrada pelo que mostra, uma cena por um quadro dela, e uma gravação pelo que foi dito. O `source` de uma imagem tem `width` e `height` e nenhum intervalo; o de uma cena e o do que foi dito têm o intervalo em milissegundos, `start_ms` e `end_ms`, e uma cena tem também `frame_ms`.
 
 ### 4. Verifique a integridade
 

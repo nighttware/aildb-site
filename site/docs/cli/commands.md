@@ -102,7 +102,7 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 {"vector":[0.024301,-0.0118,...]}
 ```
 
-Reads positional `TEXT` arguments or one text per line from `stdin` when omitted. Outputs unnormalized float32 vectors in input order. With `--projector FILE`, the projector of a model that embeds images, each `--image FILE` (PNG or JPEG) is embedded too, into the same space as the texts.
+Reads positional `TEXT` arguments or one text per line from `stdin` when omitted. Outputs unnormalized float32 vectors, the texts in their order. With `--projector FILE`, the projector of a model that embeds images, each `--image FILE` (PNG or JPEG) is embedded too, into the same space as the texts. A line has a vector and nothing that says what it is of, so the order is all that tells them apart: **the vector of every text is printed first, and then that of every image** in the order of the `--image` options, wherever they stand in the command. With an image and no `TEXT`, `stdin` is not read.
 
 ### `aildb devices`
 

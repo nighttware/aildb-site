@@ -102,7 +102,7 @@ Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`
 {"vector":[0.024301,-0.0118,...]}
 ```
 
-Lee argumentos posicionales `TEXT` o una línea por texto desde `stdin`. Devuelve vectores float32 sin normalizar en el orden de entrada. Con `--projector FILE`, el proyector de un modelo que calcula embeddings de imágenes, cada `--image FILE` (PNG o JPEG) también se procesa, en el mismo espacio que los textos.
+Lee argumentos posicionales `TEXT` o una línea por texto desde `stdin`. Devuelve vectores float32 sin normalizar, los textos en su orden. Con `--projector FILE`, el proyector de un modelo que calcula embeddings de imágenes, cada `--image FILE` (PNG o JPEG) también se procesa, en el mismo espacio que los textos. Una línea tiene un vector y nada que diga de qué es, así que solo el orden los distingue: **el vector de cada texto se imprime primero, y después el de cada imagen**, en el orden de las opciones `--image`, estén donde estén en el comando. Con una imagen y ningún `TEXT`, no se lee `stdin`.
 
 ### `aildb devices`
 
