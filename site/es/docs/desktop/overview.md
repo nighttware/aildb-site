@@ -47,8 +47,8 @@ Mientras una indexación o compilación está en curso, los botones de nuevas op
 
 - Todos los objetivos **fijados (pinned)** más los **12 abiertos más recientemente**.
 - La fuente activa y el tema (`light: true | false`).
-- Una entrada opcional `model` (`file`, `document_prefix`, `query_prefix` y, cuando el instalador los escribió, `name` y `card`) escrita por `aildb-installer` para el modelo que descargó o recibió. Desde 0.2.0 también tiene `projector`, el proyector de un modelo que calcula embeddings de imágenes, y `speech_model`, el modelo de voz que descargó el instalador.
-- Desde 0.1.2, `last`, el modelo y los prefijos de la carpeta indexada por última vez, y `device`, el dispositivo elegido en **Index**.
+- Una entrada opcional `model` (`file`, `document_prefix`, `query_prefix` y, cuando el instalador los escribió, `name` y `card`) escrita por `aildb-installer` para el modelo que descargó o recibió. También tiene `projector`, el proyector de un modelo que calcula embeddings de imágenes, y `speech_model`, el modelo de voz que descargó el instalador.
+- `last`, el modelo y los prefijos de la carpeta indexada por última vez, y `device`, el dispositivo elegido en **Index**.
   - Para carpetas sin índice, la vista **Index** rellena los campos desde `model` (si el archivo existe en disco) y, si no, desde `last`, y dice cuál de los dos es.
   - Para carpetas que ya tienen `.aildb`, la vista **Index** refleja la configuración almacenada en ese índice.
 

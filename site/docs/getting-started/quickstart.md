@@ -68,7 +68,7 @@ Each hit is printed as JSON Lines:
 {"rank":1,"score":0.8731268,"name":"src/store/writer.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/writer.rs","start":41},"source":{"path":"src/store/writer.rs","format":"text","lines":[41,80]},"data":"..."}
 ```
 
-`source` (aildb 0.4.0) says where the record is in its file: the lines of a text, the page of a PDF file, the cells of a sheet, the paragraph of a Word document, the size of a picture, or the interval of a recording or a video.
+`source` says where the record is in its file: the lines of a text, the page of a PDF file, the cells of a sheet, the paragraph of a Word document, the size of a picture, or the interval of a recording or a video.
 
 ### 3. Pictures, recordings and videos
 

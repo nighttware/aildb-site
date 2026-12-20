@@ -29,7 +29,7 @@ Launch the downloaded installer to walk through six steps:
    - `cuda` on Linux/Windows with an NVIDIA GPU (downloaded on demand with SHA-256 verification and NVIDIA CUDA EULA prompt, or loaded offline via a local payload file)
    - `vulkan` for discrete non-NVIDIA GPUs (integrated GPUs are offered as an option while CPU remains default)
    - `cpu` everywhere else
-4. **Models** (0.2.0): The step asks what you will index. Texts and documents (text, PDF, Excel and Word) are always indexed; **Pictures and videos** and **Speech** are each answered with yes or no:
+4. **Models**: The step asks what you will index. Texts and documents (text, PDF, Excel and Word) are always indexed; **Pictures and videos** and **Speech** are each answered with yes or no:
    - Without pictures and videos, the model of texts of the variant is fetched: `Qwen3-Embedding-0.6B-Q8_0.gguf` (639,150,592 bytes) with a variant for a graphics card, `nomic-embed-text-v1.5.Q4_K_M.gguf` (84,106,624 bytes) with the processor alone.
    - With them, Qwen3-VL-Embedding-2B is fetched in its place, in two files: the model `Qwen3-VL-Embedding-2B-Q4_K_M.gguf` (1,107,410,656 bytes) and its projector `mmproj-Qwen3-VL-Embedding-2B-F16.gguf` (819,395,200 bytes). It embeds texts too, and is larger and slower than the model of texts.
    - With speech, a Whisper model is fetched beside it: `ggml-large-v3-turbo-q5_0.bin` (574,041,195 bytes) with a variant for a graphics card, `ggml-small.bin` (487,601,967 bytes) with the processor alone.

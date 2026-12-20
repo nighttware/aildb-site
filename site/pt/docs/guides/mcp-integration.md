@@ -36,7 +36,7 @@ Versões do protocolo MCP suportadas: `2025-06-18`, `2025-03-26` e `2024-11-05`.
 | `limit` | `integer` | Limite de resultados (`1..=100`, padrão `10`). |
 | `filters` | `string[]` | Filtros opcionais (`language=rust`, `path^=src/`, `start>=100`). |
 | `recall` | `number` | Fração de recall opcional em `(0, 1]` para índices agrupados; exato se omitido. |
-| `min_score` | `number` | Pontuação mínima opcional, como `--min-score` (aildb 0.3.2): apenas resultados com pelo menos essa pontuação, que podem ser nenhum. Não vale para índice `l2`. |
+| `min_score` | `number` | Pontuação mínima opcional, como `--min-score`: apenas resultados com pelo menos essa pontuação, que podem ser nenhum. Não vale para índice `l2`. |
 
 ### Resposta (`structuredContent` + texto)
 
@@ -64,9 +64,9 @@ Versões do protocolo MCP suportadas: `2025-06-18`, `2025-03-26` e `2024-11-05`.
 }
 ```
 
-Desde o aildb 0.4.0 cada resultado de um diretório tem `source`, o mesmo objeto que o `aildb search` imprime: o arquivo, o formato em que foi lido e o lugar nele ([a origem de um resultado](/pt/docs/cli/directory-indexing#the-source-of-a-result)). O texto do resultado diz isso em palavras sob o nome do registro, por exemplo `prices.xlsx (xlsx): sheet "Prices", cells A2:F40`. `text` é `null` para uma imagem e para uma cena de vídeo, que não têm texto. Nenhum byte de um arquivo vai em um resultado: a imagem, a pasta de trabalho ou o documento está no índice como seu original, que o `aildb original` grava.
+Cada resultado de um diretório tem `source`, o mesmo objeto que o `aildb search` imprime: o arquivo, o formato em que foi lido e o lugar nele ([a origem de um resultado](/pt/docs/cli/directory-indexing#the-source-of-a-result)). O texto do resultado diz isso em palavras sob o nome do registro, por exemplo `prices.xlsx (xlsx): sheet "Prices", cells A2:F40`. `text` é `null` para uma imagem e para uma cena de vídeo, que não têm texto. Nenhum byte de um arquivo vai em um resultado: a imagem, a pasta de trabalho ou o documento está no índice como seu original, que o `aildb original` grava.
 
-Desde o aildb 0.3.2, quando um resultado vem de um PDF com páginas que não puderam ser lidas, o `structuredContent` também traz `partial`, com cada arquivo nessa situação e os números das páginas (`{"path":"manuals/pump.pdf","pages":[2,17]}`), e o texto avisa: uma resposta tirada desse arquivo pode não ter o que essas páginas dizem. Do mesmo modo, desde o aildb 0.4.0, um resultado de uma gravação ou de um vídeo do qual uma trilha não foi lida por inteiro vem com `incomplete`: o `path`, a `track` (`sound` ou `pictures`) e o `reason` de cada arquivo nessa situação.
+Quando um resultado vem de um PDF com páginas que não puderam ser lidas, o `structuredContent` também traz `partial`, com cada arquivo nessa situação e os números das páginas (`{"path":"manuals/pump.pdf","pages":[2,17]}`), e o texto avisa: uma resposta tirada desse arquivo pode não ter o que essas páginas dizem. Do mesmo modo, um resultado de uma gravação ou de um vídeo do qual uma trilha não foi lida por inteiro vem com `incomplete`: o `path`, a `track` (`sound` ou `pictures`) e o `reason` de cada arquivo nessa situação.
 
 ## Conectando aos clientes de IA
 

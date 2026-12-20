@@ -21,8 +21,8 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
 | Feature | Default | Description |
 |---|---|---|
 | `llama` | Yes | Compiles and links `llama.cpp` for local GGUF embeddings. Disable with `default-features = false` for a vector-only build with no C++/CMake dependency. |
-| `whisper` | Yes | Compiles `whisper.cpp` and links it with the tensor library of `llama.cpp`: what is said in recordings and videos (aildb 0.4.0). Needs `llama`. |
-| `video` | Yes | Compiles OpenH264 and the VP9 decoder of libvpx: the frames of videos (aildb 0.4.0). Needs a C and a C++ compiler. |
+| `whisper` | Yes | Compiles `whisper.cpp` and links it with the tensor library of `llama.cpp`: what is said in recordings and videos. Needs `llama`. |
+| `video` | Yes | Compiles OpenH264 and the VP9 decoder of libvpx: the frames of videos. Needs a C and a C++ compiler. |
 | `vulkan` | No | Enables Vulkan GPU offloading for `llama.cpp`. |
 | `cuda` | No | Enables NVIDIA CUDA GPU offloading. |
 | `metal` | No | Enables Apple Metal GPU offloading on macOS. |
@@ -38,9 +38,9 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
 - `aildb::embed` — `Embedder` trait, `open()`, `devices()`, `Options`, and `Kind`.
 - `aildb::format` — Binary format v1 types (`Header`, `Measure`, `Record`, `Value`).
 
-## From 0.3.2 to 0.4.0
+## Upgrading from the previous version
 
-What is public can change from one version to the next; `docs/install.md` of aildb has the whole table. A program written for 0.3.2 changes in these places:
+What is public can change from one version to the next; `docs/install.md` of aildb has the whole table. A program written for the previous version changes in these places:
 
 - `index::Options` has `projector`, `speech_model` and `scene_window_ms` too, and `embed::Options` has `projector` and `image_tokens`: `None` for each, or `..Default::default()`.
 - `index::Progress` has `transcribed_ms`, and `index::Summary` has `skipped`, `incomplete`, `originals`, `images_skipped`, `speech_skipped` and `transcribed_ms`; `store::Report` has `attachments`, `attached` and `detached`.

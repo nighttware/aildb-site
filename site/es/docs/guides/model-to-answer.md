@@ -41,9 +41,9 @@ aildb search ~/notes --text "how long are the daily backups kept?" -k 4 --data
 {"rank":1,"score":0.8731268,"name":"backup.md:9-14","fields":{"end":14,"language":"markdown","path":"backup.md","start":9},"source":{"path":"backup.md","format":"text","lines":[9,14]},"data":"..."}
 ```
 
-Un resultado tiene un `name` (`ruta:inicio-fin`: líneas de un texto, o la página de un PDF), sus `fields`, su `source` (aildb 0.4.0: el archivo y el lugar en él, sea cual sea su formato) y el texto del pasaje en `data` (`text` en los resultados de la herramienta MCP). El `score` es la similitud coseno entre el pasaje y la pregunta: cuanto mayor, más cercano. En teoría el máximo es 1; el motor suma en números de 32 bits, así que un score puede salir un último dígito por encima, como `1.0000001`, y sigue siendo un resultado válido: no rechaces un score por pasar de 1.
+Un resultado tiene un `name` (`ruta:inicio-fin`: líneas de un texto, o la página de un PDF), sus `fields`, su `source` (el archivo y el lugar en él, sea cual sea su formato) y el texto del pasaje en `data` (`text` en los resultados de la herramienta MCP). El `score` es la similitud coseno entre el pasaje y la pregunta: cuanto mayor, más cercano. En teoría el máximo es 1; el motor suma en números de 32 bits, así que un score puede salir un último dígito por encima, como `1.0000001`, y sigue siendo un resultado válido: no rechaces un score por pasar de 1.
 
-**No es una probabilidad**. Compara resultados de un mismo modelo en una misma colección: el mismo número significa otra cosa con otro modelo. En la evaluación del motor, ningún umbral separó las preguntas que nada responde de las que tienen respuesta; por eso `--min-score` (aildb 0.3.2) es opcional y no tiene valor por defecto. Úsalo solo con un valor que hayas medido con tus propias preguntas.
+**No es una probabilidad**. Compara resultados de un mismo modelo en una misma colección: el mismo número significa otra cosa con otro modelo. En la evaluación del motor, ningún umbral separó las preguntas que nada responde de las que tienen respuesta; por eso `--min-score` es opcional y no tiene valor por defecto. Úsalo solo con un valor que hayas medido con tus propias preguntas.
 
 ## 3. Entrega la búsqueda a un cliente de IA
 

@@ -5,11 +5,11 @@ description: "Escolha um modelo GGUF de embedding para o aildb, um modelo que en
 
 # Motor de Embeddings, Modelos e GPU
 
-O aildb compila o `llama.cpp` a partir do código-fonte e o embute diretamente no executável. Ele nunca sobe um servidor de inferência nem faz chamadas de rede durante indexação ou busca — todos os embeddings são calculados localmente a partir de um arquivo **GGUF** no disco. Desde o aildb 0.4.0 o mesmo motor calcula embeddings de imagens com um modelo que tem projetor, e o `whisper.cpp`, também compilado no executável, ouve o que é dito em gravações e vídeos.
+O aildb compila o `llama.cpp` a partir do código-fonte e o embute diretamente no executável. Ele nunca sobe um servidor de inferência nem faz chamadas de rede durante indexação ou busca — todos os embeddings são calculados localmente a partir de um arquivo **GGUF** no disco. O mesmo motor calcula embeddings de imagens com um modelo que tem projetor, e o `whisper.cpp`, também compilado no executável, ouve o que é dito em gravações e vídeos.
 
 ## Escolhendo um modelo GGUF
 
-Qualquer modelo GGUF de embeddings suportado pelo `llama.cpp` funciona. Desde o aildb-desktop 0.1.2, o `aildb-installer` oferece um modelo conforme o dispositivo que calcula:
+Qualquer modelo GGUF de embeddings suportado pelo `llama.cpp` funciona. O `aildb-installer` oferece um modelo conforme o dispositivo que calcula:
 
 | Variante instalada | Modelo | Arquivo | Tamanho | Dimensões | Prefixo de documento | Prefixo de consulta |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Os dois são Apache-2.0 e validados por SHA-256 (`d4e388894e09cf3816e8b0896d81d2
 
 ## Um modelo que calcula embeddings de imagens
 
-Um modelo que calcula o embedding tanto de uma imagem quanto de um texto são dois arquivos GGUF: o modelo e o seu projetor, que transforma uma imagem em tokens do modelo. Com `--projector ARQUIVO` (aildb 0.4.0) as imagens PNG e JPEG de um diretório, e um quadro de cada cena dos seus vídeos, ganham um vetor no espaço em que os textos estão, de modo que palavras encontram uma imagem pelo que ela mostra. Desde o aildb-desktop 0.2.0, o `aildb-installer` baixa um quando você responde que imagens e vídeos serão indexados, no lugar do modelo de textos, já que ele também calcula embeddings de textos:
+Um modelo que calcula o embedding tanto de uma imagem quanto de um texto são dois arquivos GGUF: o modelo e o seu projetor, que transforma uma imagem em tokens do modelo. Com `--projector ARQUIVO` as imagens PNG e JPEG de um diretório, e um quadro de cada cena dos seus vídeos, ganham um vetor no espaço em que os textos estão, de modo que palavras encontram uma imagem pelo que ela mostra. O `aildb-installer` baixa um quando você responde que imagens e vídeos serão indexados, no lugar do modelo de textos, já que ele também calcula embeddings de textos:
 
 | Modelo | Arquivo | Tamanho | SHA-256 |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Os dois são uma conversão para GGUF que a gorse-io publica do modelo da Alibab
 
 ## Um modelo de fala
 
-O que é dito em uma gravação ou em um vídeo é ouvido pelo `whisper.cpp` a partir de um arquivo de modelo no seu formato `ggml`, informado uma única vez com `--speech-model ARQUIVO` (aildb 0.4.0). Um detector de voz (Silero VAD, parte do executável) é consultado antes do modelo, de modo que som sem voz não é entregue a ele. O que foi ouvido tem seu embedding calculado como texto pelo modelo de embedding do índice. O `aildb-installer` baixa um, conforme a variante, quando você responde que a fala será indexada:
+O que é dito em uma gravação ou em um vídeo é ouvido pelo `whisper.cpp` a partir de um arquivo de modelo no seu formato `ggml`, informado uma única vez com `--speech-model ARQUIVO`. Um detector de voz (Silero VAD, parte do executável) é consultado antes do modelo, de modo que som sem voz não é entregue a ele. O que foi ouvido tem seu embedding calculado como texto pelo modelo de embedding do índice. O `aildb-installer` baixa um, conforme a variante, quando você responde que a fala será indexada:
 
 | Variante instalada | Modelo | Arquivo | Tamanho | SHA-256 |
 |---|---|---|---|---|

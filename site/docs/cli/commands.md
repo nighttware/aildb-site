@@ -59,7 +59,7 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 {"rank":1,"score":0.8731268,"name":"src/store/reader.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/reader.rs","start":41},"source":{"path":"src/store/reader.rs","format":"text","lines":[41,80]},"data":"..."}
 ```
 
-- `source` (aildb 0.4.0) is printed for a record of a directory index alone: the file the record is of, the format it was read as, and its place in it. See [the source of a result](/docs/cli/directory-indexing#the-source-of-a-result).
+- `source` is printed for a record of a directory index alone: the file the record is of, the format it was read as, and its place in it. See [the source of a result](/docs/cli/directory-indexing#the-source-of-a-result).
 - `data` is included only with `--data` (and is `null` if the index stores no text or the payload is not valid UTF-8). A picture and a video scene have no text.
 - Scores are formatted with the shortest decimal representation that round-trips identically to IEEE-754 `binary32`.
 
@@ -69,7 +69,7 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 {"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"originals":198,"images_skipped":0,"speech_skipped":0,"transcribed_ms":0,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}],"skipped":[{"path":"books/2019.xlsx","reason":"it is encrypted with a password, or of the format of Office before 2007"}],"incomplete":[{"path":"films/visit.webm","track":"sound","reason":"its sound is of a codec that is not read: opus"}]}
 ```
 
-`partial` (aildb 0.3.2) lists the PDF files of the index of which pages could not be read, each with its `path` and the numbers of those `pages`; it is an empty list when every page was read. Since aildb 0.4.0 the line also has:
+`partial` lists the PDF files of the index of which pages could not be read, each with its `path` and the numbers of those `pages`; it is an empty list when every page was read. The line also has:
 
 - `originals`: the files whose bytes the index keeps.
 - `images_skipped`: the pictures left out because the model of the index embeds no image.
@@ -85,7 +85,7 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 ```
 
 - `tail` reports trailing bytes left after the last valid root by an interrupted writer. Non-zero `tail` is not an error; the next writer truncates it automatically.
-- `attachments` (aildb 0.4.0) counts the files whose bytes a directory index keeps, `attached` their bytes, and `detached` the bytes of attachments the index names no longer, which `compact` frees.
+- `attachments` counts the files whose bytes a directory index keeps, `attached` their bytes, and `detached` the bytes of attachments the index names no longer, which `compact` frees.
 
 ### `aildb compact`
 
@@ -99,7 +99,7 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 {"path":"books/2026.xlsx","bytes":48213,"sha256":"5f2c..."}
 ```
 
-`aildb original FILE PATH -o OUTPUT` (aildb 0.4.0) writes to `OUTPUT` the bytes that a directory index keeps of the file `PATH`, as the file was when its records were made. `FILE` is the `.aildb` file or the indexed directory, and `PATH` is the path as the records have it. The directory need not be there: the bytes come from the index. An index made with `--store off` keeps none, and the command ends with status `3`.
+`aildb original FILE PATH -o OUTPUT` writes to `OUTPUT` the bytes that a directory index keeps of the file `PATH`, as the file was when its records were made. `FILE` is the `.aildb` file or the indexed directory, and `PATH` is the path as the records have it. The directory need not be there: the bytes come from the index. An index made with `--store off` keeps none, and the command ends with status `3`.
 
 ### `aildb embed`
 

@@ -5,11 +5,11 @@ description: "Choose a GGUF embedding model for aildb, a model that embeds image
 
 # Embedding Engine, Models & GPU Acceleration
 
-aildb compiles `llama.cpp` from source and links it directly into the executable. It never spawns an inference server or makes network calls during indexing or search — all embeddings are computed locally from a **GGUF** file on disk. Since aildb 0.4.0 the same engine embeds pictures with a model that has a projector, and `whisper.cpp`, also compiled in, hears what is said in recordings and videos.
+aildb compiles `llama.cpp` from source and links it directly into the executable. It never spawns an inference server or makes network calls during indexing or search — all embeddings are computed locally from a **GGUF** file on disk. The same engine embeds pictures with a model that has a projector, and `whisper.cpp`, also compiled in, hears what is said in recordings and videos.
 
 ## Choosing a GGUF model
 
-Any GGUF embedding model supported by `llama.cpp` works. Since aildb-desktop 0.1.2, `aildb-installer` offers a model by the device that computes:
+Any GGUF embedding model supported by `llama.cpp` works. `aildb-installer` offers a model by the device that computes:
 
 | Installed variant | Model | File | Size | Dimensions | Document prefix | Query prefix |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Both are Apache-2.0 and are verified by SHA-256 (`d4e388894e09cf3816e8b0896d81d2
 
 ## A model that embeds images
 
-A model that embeds an image as well as a text is two GGUF files: the model, and its projector, which makes a picture the tokens of the model. With `--projector FILE` (aildb 0.4.0) the PNG and JPEG pictures of a directory, and one frame of each scene of its videos, get a vector in the space the texts are in, so words find a picture by what it shows. Since aildb-desktop 0.2.0, `aildb-installer` fetches one when you answer that pictures and videos will be indexed, in the place of the model of texts, since it embeds texts too:
+A model that embeds an image as well as a text is two GGUF files: the model, and its projector, which makes a picture the tokens of the model. With `--projector FILE` the PNG and JPEG pictures of a directory, and one frame of each scene of its videos, get a vector in the space the texts are in, so words find a picture by what it shows. `aildb-installer` fetches one when you answer that pictures and videos will be indexed, in the place of the model of texts, since it embeds texts too:
 
 | Model | File | Size | SHA-256 |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Both are a GGUF conversion that gorse-io publishes of the model of Alibaba Cloud
 
 ## A speech model
 
-What is said in a recording or a video is heard by `whisper.cpp` from a model file in its `ggml` format, named once with `--speech-model FILE` (aildb 0.4.0). A voice detector (Silero VAD, a part of the executable) is asked before the model, so sound without a voice is not given to it. What was heard is embedded as text by the embedding model of the index. `aildb-installer` fetches one, by the variant, when you answer that speech will be indexed:
+What is said in a recording or a video is heard by `whisper.cpp` from a model file in its `ggml` format, named once with `--speech-model FILE`. A voice detector (Silero VAD, a part of the executable) is asked before the model, so sound without a voice is not given to it. What was heard is embedded as text by the embedding model of the index. `aildb-installer` fetches one, by the variant, when you answer that speech will be indexed:
 
 | Installed variant | Model | File | Size | SHA-256 |
 |---|---|---|---|---|

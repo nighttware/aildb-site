@@ -68,7 +68,7 @@ Cada resultado sai em formato JSON Lines:
 {"rank":1,"score":0.8731268,"name":"src/store/writer.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/writer.rs","start":41},"source":{"path":"src/store/writer.rs","format":"text","lines":[41,80]},"data":"..."}
 ```
 
-`source` (aildb 0.4.0) diz onde o registro está no seu arquivo: as linhas de um texto, a página de um PDF, as células de uma planilha, o parágrafo de um documento do Word, o tamanho de uma imagem ou o intervalo de uma gravação ou de um vídeo.
+`source` diz onde o registro está no seu arquivo: as linhas de um texto, a página de um PDF, as células de uma planilha, o parágrafo de um documento do Word, o tamanho de uma imagem ou o intervalo de uma gravação ou de um vídeo.
 
 ### 3. Imagens, gravações e vídeos
 
