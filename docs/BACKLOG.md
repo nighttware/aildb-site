@@ -90,3 +90,10 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   been. They are files of the theme, the build names each with the
   hash of its bytes in `/assets/`, and a page that names one that
   is not there fails the build.
+- [x] Every picture of the window in the palette of the page
+  (2026-12-20): the Index, Browser and Build views and two steps of
+  the installer had a dark picture alone, shown on a light page too.
+  Each of the eight pictures has its two files, which `make shots`
+  of aildb-desktop wrote that day at its branch
+  `shots-in-both-themes`, with the window of 0.2.0: the Index view
+  has the fields of the projector and of the model of speech.

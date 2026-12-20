@@ -510,3 +510,34 @@ test('a picture of the window has an address of its bytes', () => {
   assert.ok(named.length >= 30, `${named.length} pictures named`)
   for (const [where, name] of named) assert.ok(there.has(name), `${where} names ${name}, which is not there`)
 })
+
+test('every picture of the window is shown in the palette of the page', () => {
+  // a page in the light palette with a dark window on it: each picture has
+  // the two files, and whoever draws one names both
+  const shots = path.join(siteRoot, '.vitepress/theme/shots')
+  const there = new Set(fs.readdirSync(shots))
+  for (const name of there) {
+    const pair = name.replace(/-(dark|light)\.png$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.png`)
+    assert.notEqual(pair, name, `${name} says no palette`)
+    assert.ok(there.has(pair), `${name} has no ${pair}`)
+  }
+  let drawn = 0
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    for (const file of walkMarkdown(root)) {
+      const text = fs.readFileSync(path.join(root, file), 'utf8')
+      for (const [block] of text.matchAll(/<ThemeImage\n[\s\S]*?\/>/g)) {
+        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.png"/.exec(block)
+        const light = /light="\/images\/shots\/([\w-]+)-light\.png"/.exec(block)
+        assert.ok(dark && light && dark[1] === light[1], `${locale}/${file}: ${block.split('\n')[1].trim()}`)
+        drawn += 1
+      }
+    }
+  }
+  assert.ok(drawn >= 24, `${drawn} pictures drawn`)
+  const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
+  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.png'/g)].map((m) => m[1])
+  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.png'/g)].map((m) => m[1])
+  assert.equal(darks.length, 5)
+  assert.deepEqual(lights, darks)
+})

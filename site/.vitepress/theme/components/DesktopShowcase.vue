@@ -20,14 +20,17 @@ const TAB_ASSETS: Record<TabId, { icon: string; dark: string; light?: string }> 
   index: {
     icon: 'layers',
     dark: '/images/shots/index-dark.png',
+    light: '/images/shots/index-light.png',
   },
   browser: {
     icon: 'list',
     dark: '/images/shots/browser-dark.png',
+    light: '/images/shots/browser-light.png',
   },
   build: {
     icon: 'hammer',
     dark: '/images/shots/build-dark.png',
+    light: '/images/shots/build-light.png',
   },
   mcp: {
     icon: 'plug',
