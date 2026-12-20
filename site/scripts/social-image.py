@@ -32,7 +32,7 @@ for n, line in enumerate(lines):
     draw.text((64, 348 + 40 * n), line, font=book(27), fill=ACCENT if n == 4 else MUTED)
 
 # the Search view, at the right and running off the card
-shot = Image.open(ROOT / 'public/images/shots/search-feed-dark.png').convert('RGB')
+shot = Image.open(ROOT / '.vitepress/theme/shots/search-feed-dark.png').convert('RGB')
 width = 760
 shot = shot.resize((width, round(shot.height * width / shot.width)), Image.LANCZOS)
 frame = Image.new('RGB', (shot.width + 4, shot.height + 4), '#3A3732')

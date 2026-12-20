@@ -40,12 +40,14 @@ Launch the downloaded installer to walk through six steps:
 
 <ThemeImage
   dark="/images/shots/installer-cuda-dark.png"
+  light="/images/shots/installer-cuda-light.png"
   alt="aildb-installer Graphics card selection with CUDA"
   caption="Automatic hardware detection recommends the best backend and validates it after installation."
 />
 
 <ThemeImage
   dark="/images/shots/installer-models-dark.png"
+  light="/images/shots/installer-models-light.png"
   alt="aildb-installer Models step"
   caption="The Models step asks what will be indexed and fetches the models for it."
 />

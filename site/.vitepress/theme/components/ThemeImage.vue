@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData } from 'vitepress'
+import { shot } from '../composables/shots'
 
 const props = defineProps<{
   dark: string
@@ -13,7 +14,7 @@ const { isDark } = useData()
 
 const src = computed(() => {
   const chosen = !isDark.value && props.light ? props.light : props.dark
-  return withBase(chosen)
+  return shot(chosen)
 })
 </script>
 

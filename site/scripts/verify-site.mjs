@@ -482,6 +482,66 @@ test('a search engine is given the list of the pages', async () => {
   assert.ok(!config.head.some(([tag, attrs]) => tag === 'meta' && String(attrs.property).startsWith('og:')))
 })
 
+test('a picture of the window has an address of its bytes', () => {
+  // a file of `public/` is served under its name, and a browser that kept it
+  // shows the old one after it is drawn again: the pictures are files of the
+  // theme, which the build names with the hash of their bytes
+  const shots = path.join(siteRoot, '.vitepress/theme/shots')
+  const there = new Set(fs.readdirSync(shots))
+  assert.ok(there.size >= 10, `${there.size} pictures`)
+  assert.ok(!fs.existsSync(path.join(siteRoot, 'public/images/shots')), 'pictures in public/')
+  for (const name of ['ThemeImage.vue', 'DesktopShowcase.vue']) {
+    const vue = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components', name), 'utf8')
+    assert.ok(vue.includes('shot('), `${name} does not ask for the address of a picture`)
+    assert.ok(!vue.includes('withBase('), `${name} gives a picture the address it was written with`)
+  }
+  // every picture a page or the first page names is one of them
+  const named = []
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    for (const file of walkMarkdown(root)) {
+      const text = fs.readFileSync(path.join(root, file), 'utf8')
+      assert.doesNotMatch(text, /!\[[^\]]*\]\(\/images\/shots\//, `${locale}/${file}: a picture outside ThemeImage`)
+      for (const m of text.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push([`${locale}/${file}`, m[1]])
+    }
+  }
+  const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
+  for (const m of showcase.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push(['DesktopShowcase.vue', m[1]])
+  assert.ok(named.length >= 30, `${named.length} pictures named`)
+  for (const [where, name] of named) assert.ok(there.has(name), `${where} names ${name}, which is not there`)
+})
+
+test('every picture of the window is shown in the palette of the page', () => {
+  // a page in the light palette with a dark window on it: each picture has
+  // the two files, and whoever draws one names both
+  const shots = path.join(siteRoot, '.vitepress/theme/shots')
+  const there = new Set(fs.readdirSync(shots))
+  for (const name of there) {
+    const pair = name.replace(/-(dark|light)\.png$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.png`)
+    assert.notEqual(pair, name, `${name} says no palette`)
+    assert.ok(there.has(pair), `${name} has no ${pair}`)
+  }
+  let drawn = 0
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    for (const file of walkMarkdown(root)) {
+      const text = fs.readFileSync(path.join(root, file), 'utf8')
+      for (const [block] of text.matchAll(/<ThemeImage\n[\s\S]*?\/>/g)) {
+        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.png"/.exec(block)
+        const light = /light="\/images\/shots\/([\w-]+)-light\.png"/.exec(block)
+        assert.ok(dark && light && dark[1] === light[1], `${locale}/${file}: ${block.split('\n')[1].trim()}`)
+        drawn += 1
+      }
+    }
+  }
+  assert.ok(drawn >= 24, `${drawn} pictures drawn`)
+  const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
+  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.png'/g)].map((m) => m[1])
+  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.png'/g)].map((m) => m[1])
+  assert.equal(darks.length, 5)
+  assert.deepEqual(lights, darks)
+})
+
 test('the releases a page has without the network are those the pages name', () => {
   // a visitor whose browser does not reach GitHub is offered the first of
   // each list, and the pages name the versions of `release-fixture.json`

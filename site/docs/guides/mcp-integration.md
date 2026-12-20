@@ -1,6 +1,6 @@
 ---
 title: "aildb MCP server for Claude Code, Codex and AI agents"
-description: "Run aildb mcp to give Claude Code, Codex or any MCP client a local semantic search tool over your folders, over stdio, with no daemon and the model kept loaded."
+description: "Run aildb mcp to give Claude Code, Codex or any MCP client a local semantic search tool over your folders: retrieval for RAG over stdio, with no daemon."
 ---
 
 # MCP Server Integration

@@ -40,8 +40,9 @@ Configura y supervisa la indexación incremental de directorios.
 
 <ThemeImage
   dark="/images/shots/index-dark.png"
+  light="/images/shots/index-light.png"
   alt="Vista Index de aildb-desktop"
-  caption="Vista Index con ajustes del modelo GGUF, parámetros de fragmentación y tabla de estadísticas."
+  caption="Vista Index con ajustes del modelo GGUF, el proyector y el modelo de voz, parámetros de fragmentación y lo que hizo la última ejecución."
 />
 
 - **Embedding Model**: Introduce o pulsa **Browse** para seleccionar un modelo GGUF, además de `Document prefix` y `Query prefix` (ej. `search_document: ` y `search_query: ` para `nomic-embed-text`).
@@ -61,6 +62,7 @@ Verifica la integridad del archivo e inspecciona todos los registros almacenados
 
 <ThemeImage
   dark="/images/shots/browser-dark.png"
+  light="/images/shots/browser-light.png"
   alt="Vista Browser de aildb-desktop"
   caption="Vista Browser mostrando validación CRC-32 completa junto al inspector paginado de registros."
 />
@@ -75,6 +77,7 @@ Compila archivos `.aildb` portátiles desde vectores precalculados y metadatos J
 
 <ThemeImage
   dark="/images/shots/build-dark.png"
+  light="/images/shots/build-light.png"
   alt="Vista Build de aildb-desktop"
   caption="Vista Build para compilar archivos .aildb a partir de registros JSONL y vectores binary32 opcionales."
 />

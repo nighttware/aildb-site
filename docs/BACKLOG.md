@@ -83,6 +83,24 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   `robots.txt` names, and a page that is not found asks not to be
   listed. Until then every page had the description of the site
   and the title of Open Graph of the first page.
+- [x] A picture of the window has an address of its bytes
+  (2026-12-20): the pictures were files of `public/`, served under
+  their names with no word of how long a browser keeps them, so one
+  that was drawn again under its name was still shown as it had
+  been. They are files of the theme, the build names each with the
+  hash of its bytes in `/assets/`, and a page that names one that
+  is not there fails the build.
+- [x] Every picture of the window in the palette of the page
+  (2026-12-20): the Index, Browser and Build views and two steps of
+  the installer had a dark picture alone, shown on a light page too.
+  Each of the eight pictures has its two files, which `make shots`
+  of aildb-desktop wrote that day at its branch
+  `shots-in-both-themes`, with the window of 0.2.0: the Index view
+  has the fields of the projector and of the model of speech.
+- [x] The pages name RAG (2026-12-20): the first page, its title and
+  description, the page that says what aildb is, the guide of the
+  MCP server and the structured data say that aildb is the retrieval
+  of a local retrieval-augmented generation, in the three languages.
 - [x] The list of installers without the network has aildb-desktop
   0.2.0 (2026-12-20), with the bytes that GitHub lists of its
   release, which was published that day; a test holds that the first

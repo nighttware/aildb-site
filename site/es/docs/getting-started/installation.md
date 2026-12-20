@@ -40,12 +40,14 @@ Ejecuta el instalador descargado para completar seis pasos:
 
 <ThemeImage
   dark="/images/shots/installer-cuda-dark.png"
+  light="/images/shots/installer-cuda-light.png"
   alt="Selección de tarjeta gráfica con CUDA en aildb-installer"
   caption="La detección automática de hardware recomienda el mejor backend y valida su funcionamiento tras instalar."
 />
 
 <ThemeImage
   dark="/images/shots/installer-models-dark.png"
+  light="/images/shots/installer-models-light.png"
   alt="Paso Models de aildb-installer"
   caption="El paso Models pregunta qué se va a indexar y descarga los modelos necesarios."
 />
