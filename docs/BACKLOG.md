@@ -97,3 +97,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   of aildb-desktop wrote that day at its branch
   `shots-in-both-themes`, with the window of 0.2.0: the Index view
   has the fields of the projector and of the model of speech.
+- [x] The pages name RAG (2026-12-20): the first page, its title and
+  description, the page that says what aildb is, the guide of the
+  MCP server and the structured data say that aildb is the retrieval
+  of a local retrieval-augmented generation, in the three languages.

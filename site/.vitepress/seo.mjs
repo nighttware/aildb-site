@@ -84,6 +84,7 @@ export function software({ url, description, locale }) {
     url,
     inLanguage: locale.hreflang,
     applicationCategory: 'DeveloperApplication',
+    keywords: 'vector database, semantic search, RAG, retrieval-augmented generation, embeddings, MCP, local, llama.cpp',
     operatingSystem: 'Linux, Windows, macOS',
     license: 'https://www.apache.org/licenses/LICENSE-2.0',
     downloadUrl: 'https://github.com/nighttware/aildb-desktop/releases',

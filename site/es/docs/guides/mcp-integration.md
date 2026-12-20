@@ -1,6 +1,6 @@
 ---
 title: "Servidor MCP de aildb para Claude Code, Codex y agentes de IA"
-description: "Usa aildb mcp para dar a Claude Code, Codex o cualquier cliente MCP una búsqueda semántica local en tus carpetas, por stdio, sin daemon y con el modelo cargado."
+description: "Usa aildb mcp para dar a Claude Code, Codex o cualquier cliente MCP una búsqueda semántica local en tus carpetas: recuperación para RAG por stdio, sin daemon."
 ---
 
 # Integración del Servidor MCP

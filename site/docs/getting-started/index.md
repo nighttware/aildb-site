@@ -1,11 +1,13 @@
 ---
-title: "What is aildb? A local vector database in one file"
-description: "aildb is a local, file-based vector database: built-in llama.cpp embeddings, one portable .aildb file, no daemon. Desktop app, CLI, MCP server and Rust library."
+title: "What is aildb? A local vector database for search and RAG"
+description: "aildb is a local, file-based vector database for semantic search and RAG: built-in llama.cpp embeddings, one portable .aildb file, no daemon. Desktop, CLI, MCP."
 ---
 
 # What is aildb?
 
 **aildb** is a local, file-based vector database packaged as a single portable executable. It embeds text and pictures locally with `llama.cpp`, and hears recordings and videos with `whisper.cpp`, both compiled directly into the binary, stores vectors, metadata, text, and the original files inside one crash-safe `.aildb` file, and returns nearest records in milliseconds — with **zero background daemons** and **no external servers**.
+
+It is the retrieval half of a local RAG (retrieval-augmented generation) setup: it finds the passages that answer a question and says where each one is, and an AI client or a model of your own writes the answer from them. See [From a Model File to a Cited Answer](/docs/guides/model-to-answer).
 
 ## Core design principles
 

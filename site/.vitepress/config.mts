@@ -168,7 +168,7 @@ function sidebarEs() {
 
 export default defineConfig({
   title: 'aildb',
-  description: 'aildb is a local vector database in one portable file: semantic search of folders, documents, pictures, recordings and videos, with no server. Desktop app, CLI, MCP.',
+  description: 'aildb is a local vector database in one portable file: semantic search and RAG over folders, documents, pictures, recordings and videos, with no server.',
   base: BASE,
   appearance: 'dark',
   cleanUrls: true,
@@ -221,7 +221,7 @@ export default defineConfig({
       label: 'Português',
       lang: 'pt-BR',
       link: '/pt/',
-      description: 'aildb é um banco de dados vetorial local em um único arquivo portátil: busca semântica em pastas, documentos, imagens, gravações e vídeos, sem servidor.',
+      description: 'aildb é um banco de dados vetorial local em um único arquivo portátil: busca semântica e RAG em pastas, documentos, imagens, gravações e vídeos, sem servidor.',
       themeConfig: {
         nav: [
           { text: 'Documentação', link: '/pt/docs/getting-started/', activeMatch: '/pt/docs/' },
@@ -249,7 +249,7 @@ export default defineConfig({
       label: 'Español',
       lang: 'es-ES',
       link: '/es/',
-      description: 'aildb es una base de datos vectorial local en un solo archivo portátil: búsqueda semántica en carpetas, documentos, imágenes, grabaciones y videos, sin servidor.',
+      description: 'aildb es una base de datos vectorial local en un solo archivo portátil: búsqueda semántica y RAG en carpetas, documentos, imágenes, grabaciones y videos, sin servidor.',
       themeConfig: {
         nav: [
           { text: 'Documentación', link: '/es/docs/getting-started/', activeMatch: '/es/docs/' },

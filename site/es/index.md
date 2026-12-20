@@ -1,7 +1,7 @@
 ---
 layout: page
 titleTemplate: false
-title: aildb — Base de datos vectorial local en un solo archivo portátil
+title: aildb — Base de datos vectorial local para búsqueda semántica y RAG
 ---
 
 <HomePage />
