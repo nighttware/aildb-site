@@ -83,3 +83,10 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   `robots.txt` names, and a page that is not found asks not to be
   listed. Until then every page had the description of the site
   and the title of Open Graph of the first page.
+- [x] A picture of the window has an address of its bytes
+  (2026-12-20): the pictures were files of `public/`, served under
+  their names with no word of how long a browser keeps them, so one
+  that was drawn again under its name was still shown as it had
+  been. They are files of the theme, the build names each with the
+  hash of its bytes in `/assets/`, and a page that names one that
+  is not there fails the build.

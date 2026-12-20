@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { useData } from 'vitepress'
+import { shot } from '../composables/shots'
 import { UI_STRINGS, getLocaleKey } from '../i18n/ui'
 import BrandIcon from './BrandIcon.vue'
 
@@ -42,7 +43,7 @@ const currentMeta = computed(
 const currentImage = computed(() => {
   const asset = TAB_ASSETS[activeTab.value]
   const path = !isDark.value && asset.light ? asset.light : asset.dark
-  return withBase(path)
+  return shot(path)
 })
 </script>
 
