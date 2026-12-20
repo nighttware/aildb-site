@@ -39,15 +39,15 @@ Ejecuta el instalador descargado para completar seis pasos:
 6. **Install**: Desempaqueta el paquete verificado, comprueba la ejecución en GPU con `aildb devices` (revirtiendo de forma segura a CPU si la variante GPU falla), descarga los modelos elegidos con reanudación y permite lanzar `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  alt="Paso Models de aildb-installer"
-  caption="El paso Models pregunta qué se va a indexar y descarga los modelos necesarios."
-/>
-
-<ThemeImage
   dark="/images/shots/installer-cuda-dark.png"
   alt="Selección de tarjeta gráfica con CUDA en aildb-installer"
   caption="La detección automática de hardware recomienda el mejor backend y valida su funcionamiento tras instalar."
+/>
+
+<ThemeImage
+  dark="/images/shots/installer-models-dark.png"
+  alt="Paso Models de aildb-installer"
+  caption="El paso Models pregunta qué se va a indexar y descarga los modelos necesarios."
 />
 
 ## Instalación silenciosa y automatizada
