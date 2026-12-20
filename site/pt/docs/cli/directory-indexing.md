@@ -1,6 +1,6 @@
 ---
 title: "Indexar um diretório para busca semântica com aildb index"
-description: "O aildb index transforma uma pasta de código, textos, PDF, Excel, Word, imagens, gravações e vídeos em um único arquivo .aildb, atualizado de forma incremental."
+description: "O aildb index indexa uma pasta de código, textos, PDF, Excel, Word, imagens, gravações e vídeos em um único arquivo .aildb, atualizado de forma incremental."
 ---
 
 # Indexação de Diretórios e Busca Semântica

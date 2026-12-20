@@ -1,6 +1,6 @@
 ---
 title: "Indexar un directorio para búsqueda semántica con aildb index"
-description: "aildb index convierte una carpeta de código, textos, PDF, Excel, Word, imágenes, grabaciones y videos en un solo archivo .aildb, actualizado de forma incremental."
+description: "aildb index indexa una carpeta de código, textos, PDF, Excel, Word, imágenes, grabaciones y videos en un solo archivo .aildb, actualizado de forma incremental."
 ---
 
 # Indexación de Directorios y Búsqueda Semántica

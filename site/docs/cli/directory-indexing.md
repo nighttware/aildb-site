@@ -1,6 +1,6 @@
 ---
 title: "Index a directory for semantic search with aildb index"
-description: "aildb index turns a folder of code, text, PDF, Excel, Word, pictures, recordings and videos into one .aildb file, refreshed incrementally and searched in words."
+description: "aildb index indexes a folder of code, text, PDF, Excel, Word, pictures, recordings and videos into one .aildb file, refreshed incrementally and searched in words."
 ---
 
 # Directory Indexing & Semantic Search

@@ -81,7 +81,7 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
     badge: 'Local · Portable · Apache-2.0',
     heroTitle: 'One portable file. Zero daemons. Local vector search.',
     heroSubtitle:
-      'aildb turns folders of text, documents, pictures, recordings and videos, and custom vectors, into a single crash-safe .aildb file with llama.cpp embeddings and whisper.cpp speech compiled right into the binary — available as a desktop app, CLI, MCP server, and Rust library.',
+      'aildb indexes folders of text, documents, pictures, recordings and videos, and your own vectors, into a single crash-safe .aildb file, with embeddings and speech recognition built right into the binary. It is available as a desktop app, a command-line tool, an MCP server, and a Rust library.',
     downloadFor: 'Download for',
     downloadGeneric: 'Download Installer',
     readDocs: 'Read the Docs',
@@ -270,7 +270,7 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Um arquivo portátil. Zero daemons. Busca vetorial local.',
     heroSubtitle:
-      'O aildb transforma pastas de textos, documentos, imagens, gravações e vídeos, e vetores customizados, em um único arquivo .aildb resistente a falhas, com embeddings via llama.cpp e fala via whisper.cpp compilados no próprio executável — como app desktop, CLI, servidor MCP e biblioteca Rust.',
+      'O aildb indexa pastas contendo textos, documentos, imagens, gravações e vídeos, e também vetores personalizados, em um único arquivo .aildb resistente a falhas, com embeddings e reconhecimento de fala integrados diretamente ao binário. Está disponível como aplicativo desktop, linha de comando (CLI), servidor MCP e biblioteca Rust.',
     downloadFor: 'Baixar para',
     downloadGeneric: 'Baixar Instalador',
     readDocs: 'Ler Documentação',
@@ -459,7 +459,7 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Un archivo portátil. Cero daemons. Búsqueda vectorial local.',
     heroSubtitle:
-      'aildb convierte carpetas de textos, documentos, imágenes, grabaciones y videos, y vectores personalizados, en un solo archivo .aildb tolerante a fallos, con embeddings llama.cpp y voz whisper.cpp compilados en el binario — disponible como app de escritorio, CLI, servidor MCP y librería Rust.',
+      'aildb indexa carpetas con textos, documentos, imágenes, grabaciones y videos, y también vectores personalizados, en un solo archivo .aildb tolerante a fallos, con embeddings y reconocimiento de voz integrados directamente en el binario. Está disponible como aplicación de escritorio, línea de comandos (CLI), servidor MCP y librería Rust.',
     downloadFor: 'Descargar para',
     downloadGeneric: 'Descargar Instalador',
     readDocs: 'Leer Documentación',
