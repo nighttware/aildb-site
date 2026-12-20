@@ -1,6 +1,13 @@
+---
+title: "¿Qué es aildb? Base de datos vectorial local para RAG"
+description: "aildb es una base de datos vectorial local para búsqueda semántica y RAG: embeddings de llama.cpp integrados, un archivo .aildb portátil, sin daemon. CLI, MCP."
+---
+
 # ¿Qué es aildb?
 
 **aildb** es una base de datos vectorial local basada en archivo, empaquetada en un único ejecutable portátil. Calcula embeddings de texto e imágenes localmente con `llama.cpp`, y escucha grabaciones y vídeos con `whisper.cpp`, ambos compilados directamente en el binario, almacena vectores, metadatos, texto y los archivos originales dentro de un solo archivo `.aildb` resistente a fallos y devuelve los registros más cercanos en milisegundos — con **cero daemons en segundo plano** y **sin servidores externos**.
+
+Es el puente hacia el RAG (generación aumentada por recuperación): encuentra los pasajes que responden a una pregunta y dice dónde está cada uno, y un cliente de IA o un modelo propio escribe la respuesta a partir de ellos. Consulta [De un archivo de modelo a una respuesta con fuente](/es/docs/guides/model-to-answer).
 
 ## Principios fundamentales
 

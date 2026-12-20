@@ -1,3 +1,8 @@
+---
+title: "RAG local: de un modelo GGUF a una respuesta con fuente"
+description: "Un recorrido de RAG local con aildb: indexa con los prefijos correctos, entiende la puntuación y obtén respuestas que citan su fuente, o que dicen no saber."
+---
+
 # De un archivo de modelo a una respuesta con fuente
 
 aildb recupera: calcula el embedding de una pregunta, encuentra los pasajes más cercanos y los devuelve diciendo dónde está cada uno. No escribe respuestas. Este recorrido va de un archivo de modelo GGUF a una respuesta que cita su fuente, con la respuesta escrita por tu cliente de IA o por un modelo que ejecutas tú mismo.

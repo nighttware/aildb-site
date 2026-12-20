@@ -81,7 +81,7 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
     badge: 'Local · Portable · Apache-2.0',
     heroTitle: 'One portable file. Zero daemons. Local vector search.',
     heroSubtitle:
-      'aildb turns folders of text, documents, pictures, recordings and videos, and custom vectors, into a single crash-safe .aildb file with llama.cpp embeddings and whisper.cpp speech compiled right into the binary — available as a desktop app, CLI, MCP server, and Rust library.',
+      'aildb indexes folders of text, documents, pictures, recordings and videos, and your own vectors, into a single crash-safe .aildb file, for local semantic search and retrieval-augmented generation (RAG), with embeddings and speech recognition built in. It is available as a desktop app, a command-line tool, an MCP server, and a Rust library.',
     downloadFor: 'Download for',
     downloadGeneric: 'Download Installer',
     readDocs: 'Read the Docs',
@@ -138,7 +138,7 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
       {
         icon: 'plug',
         title: 'Native MCP server',
-        body: 'Expose any codebase or document folder to Claude Code, Codex, or other AI agents over stdio while keeping the model warm.',
+        body: 'Expose any codebase or document folder to Claude Code, Codex, or other AI agents over stdio while keeping the model warm: local retrieval for RAG, each passage with its source.',
       },
       {
         icon: 'search',
@@ -270,7 +270,7 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Um arquivo portátil. Zero daemons. Busca vetorial local.',
     heroSubtitle:
-      'O aildb transforma pastas de textos, documentos, imagens, gravações e vídeos, e vetores customizados, em um único arquivo .aildb resistente a falhas, com embeddings via llama.cpp e fala via whisper.cpp compilados no próprio executável — como app desktop, CLI, servidor MCP e biblioteca Rust.',
+      'O aildb indexa pastas contendo textos, documentos, imagens, gravações e vídeos, e também vetores personalizados, em um único arquivo .aildb resistente a falhas, para busca semântica local e RAG (geração aumentada por recuperação), com embeddings e reconhecimento de fala integrados. Está disponível como aplicativo desktop, linha de comando (CLI), servidor MCP e biblioteca Rust.',
     downloadFor: 'Baixar para',
     downloadGeneric: 'Baixar Instalador',
     readDocs: 'Ler Documentação',
@@ -327,7 +327,7 @@ let hits = search::search(&index, &Query {
       {
         icon: 'plug',
         title: 'Servidor MCP nativo',
-        body: 'Exponha qualquer repositório ou pasta de documentos para Claude Code, Codex ou agentes de IA via stdio mantendo o modelo carregado.',
+        body: 'Exponha qualquer repositório ou pasta de documentos para Claude Code, Codex ou agentes de IA via stdio mantendo o modelo carregado: recuperação local para RAG, cada trecho com a sua fonte.',
       },
       {
         icon: 'search',
@@ -459,7 +459,7 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Un archivo portátil. Cero daemons. Búsqueda vectorial local.',
     heroSubtitle:
-      'aildb convierte carpetas de textos, documentos, imágenes, grabaciones y videos, y vectores personalizados, en un solo archivo .aildb tolerante a fallos, con embeddings llama.cpp y voz whisper.cpp compilados en el binario — disponible como app de escritorio, CLI, servidor MCP y librería Rust.',
+      'aildb indexa carpetas con textos, documentos, imágenes, grabaciones y videos, y también vectores personalizados, en un solo archivo .aildb tolerante a fallos, para búsqueda semántica local y RAG (generación aumentada por recuperación), con embeddings y reconocimiento de voz integrados. Está disponible como aplicación de escritorio, línea de comandos (CLI), servidor MCP y librería Rust.',
     downloadFor: 'Descargar para',
     downloadGeneric: 'Descargar Instalador',
     readDocs: 'Leer Documentación',
@@ -516,7 +516,7 @@ let hits = search::search(&index, &Query {
       {
         icon: 'plug',
         title: 'Servidor MCP nativo',
-        body: 'Conecta cualquier repositorio o carpeta de documentos a Claude Code, Codex u otros agentes de IA vía stdio manteniendo el modelo cargado.',
+        body: 'Conecta cualquier repositorio o carpeta de documentos a Claude Code, Codex u otros agentes de IA vía stdio manteniendo el modelo cargado: recuperación local para RAG, cada pasaje con su fuente.',
       },
       {
         icon: 'search',

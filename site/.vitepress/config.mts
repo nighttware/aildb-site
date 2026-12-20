@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { SITE, seoHead } from './seo.mjs'
 
 const BASE = '/'
 
@@ -167,18 +168,25 @@ function sidebarEs() {
 
 export default defineConfig({
   title: 'aildb',
-  description: 'A local, file-based vector database in one portable file. Built-in llama.cpp embeddings, desktop app, CLI, MCP server, and Rust library.',
+  description: 'aildb is a local vector database in one portable file: semantic search and RAG over folders, documents, pictures, recordings and videos, with no server.',
   base: BASE,
   appearance: 'dark',
   cleanUrls: true,
   lastUpdated: false,
 
+  // the list of the pages for a search engine, which robots.txt names
+  sitemap: { hostname: SITE },
+
+  // each page says its own address, the same page in the other languages and
+  // what a link to it is drawn with; a page that is not found is not listed
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound) return [['meta', { name: 'robots', content: 'noindex' }]]
+    return seoHead({ relativePath: pageData.relativePath, title, description })
+  },
+
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
     ['meta', { name: 'theme-color', content: '#1B1A18' }],
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'aildb — Local vector database in one portable file' }],
-    ['meta', { property: 'og:description', content: 'Zero daemons, built-in llama.cpp embeddings, desktop app, CLI, MCP server, and Rust library.' }],
     ['script', {}, langRedirectScript],
   ],
 
@@ -213,7 +221,7 @@ export default defineConfig({
       label: 'Português',
       lang: 'pt-BR',
       link: '/pt/',
-      description: 'Banco de dados vetorial local em um único arquivo portátil. Embeddings embutidos com llama.cpp, app desktop, CLI, servidor MCP e biblioteca Rust.',
+      description: 'aildb é um banco de dados vetorial local em um único arquivo portátil: busca semântica e RAG em pastas, documentos, imagens, gravações e vídeos, sem servidor.',
       themeConfig: {
         nav: [
           { text: 'Documentação', link: '/pt/docs/getting-started/', activeMatch: '/pt/docs/' },
@@ -241,7 +249,7 @@ export default defineConfig({
       label: 'Español',
       lang: 'es-ES',
       link: '/es/',
-      description: 'Base de datos vectorial local en un solo archivo portátil. Embeddings integrados con llama.cpp, app de escritorio, CLI, servidor MCP y librería Rust.',
+      description: 'aildb es una base de datos vectorial local en un solo archivo portátil: búsqueda semántica y RAG en carpetas, documentos, imágenes, grabaciones y videos, sin servidor.',
       themeConfig: {
         nav: [
           { text: 'Documentación', link: '/es/docs/getting-started/', activeMatch: '/es/docs/' },
@@ -268,7 +276,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/favicon.svg',
+    logo: { src: '/favicon.svg', alt: 'aildb' },
     siteTitle: 'aildb',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/nighttware/aildb-desktop' },

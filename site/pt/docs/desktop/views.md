@@ -1,3 +1,8 @@
+---
+title: "Telas do aildb-desktop: Search, Index, Browser, Build, MCP"
+description: "As cinco telas do aildb-desktop: busca semântica com preview de textos, imagens, planilhas e cenas de vídeo, indexação, verificação, build e trechos de MCP."
+---
+
 # Guia das Telas Desktop
 
 O `aildb-desktop` organiza todos os fluxos em cinco telas dedicadas na barra lateral esquerda.
@@ -35,8 +40,9 @@ Configure e acompanhe a indexação incremental de diretórios.
 
 <ThemeImage
   dark="/images/shots/index-dark.png"
+  light="/images/shots/index-light.png"
   alt="Tela Index do aildb-desktop"
-  caption="Tela Index com configuração do modelo GGUF, parâmetros de chunking e grade de estatísticas pós-execução."
+  caption="Tela Index com configuração do modelo GGUF, o projetor e o modelo de fala, parâmetros de chunking e o que a última execução fez."
 />
 
 - **Embedding Model**: Informe ou clique em **Browse** para escolher um modelo GGUF, além de `Document prefix` e `Query prefix` (ex.: `search_document: ` e `search_query: ` para `nomic-embed-text`).
@@ -56,6 +62,7 @@ Verifique a integridade do arquivo e navegue por todos os registros armazenados.
 
 <ThemeImage
   dark="/images/shots/browser-dark.png"
+  light="/images/shots/browser-light.png"
   alt="Tela Browser do aildb-desktop"
   caption="Tela Browser com relatório de integridade CRC-32 e listagem paginada de registros."
 />
@@ -70,6 +77,7 @@ Compile arquivos `.aildb` portáteis a partir de vetores pré-calculados e metad
 
 <ThemeImage
   dark="/images/shots/build-dark.png"
+  light="/images/shots/build-light.png"
   alt="Tela Build do aildb-desktop"
   caption="Tela Build para compilar arquivos .aildb a partir de registros JSONL e vetores binary32 opcionais."
 />

@@ -1,3 +1,8 @@
+---
+title: "Run aildb in Docker or Podman"
+description: "Build the aildb container image and index, search and serve MCP from mounted folders with Docker or Podman, including SELinux hosts and NVIDIA CUDA images."
+---
+
 # Docker & Podman
 
 The `aildb` repository includes a multi-stage `Containerfile` that builds `aildb` from source without requiring Rust on your host and produces a lightweight Debian 12 runtime image containing `git` and the `aildb` binary.

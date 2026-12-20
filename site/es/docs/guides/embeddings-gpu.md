@@ -1,3 +1,8 @@
+---
+title: "Modelos de embeddings, de imágenes y de voz, y GPU"
+description: "Elige un modelo GGUF de embeddings para aildb, un modelo que entiende imágenes, un modelo de voz Whisper, y ejecútalos en CPU, Vulkan, CUDA o Apple Metal."
+---
+
 # Motor de Embeddings, Modelos y GPU
 
 aildb compila `llama.cpp` desde el código fuente y lo enlaza directamente al ejecutable. Nunca inicia un servidor de inferencia ni realiza llamadas de red durante la indexación o búsqueda — todos los embeddings se calculan localmente a partir de un archivo **GGUF** en disco. El mismo motor calcula embeddings de imágenes con un modelo que tiene proyector, y `whisper.cpp`, también compilado dentro, escucha lo que se dice en grabaciones y vídeos.

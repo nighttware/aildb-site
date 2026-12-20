@@ -1,3 +1,8 @@
+---
+title: "The .aildb file format and crash durability"
+description: "How the single-file, append-only .aildb format is laid out, how every part is CRC-32 checked, and how writers stay crash-safe while readers take no lock."
+---
+
 # File Format & Crash Durability
 
 An aildb index is a single **append-only, 8-byte-aligned binary file** (format version `1`). Nothing written to a published block is ever overwritten in place; updates append new segments and a new CRC-32-verified root, and `aildb compact` rewrites a clean copy atomically.

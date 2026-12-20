@@ -1,3 +1,8 @@
+---
+title: "Build a custom vector index from JSONL and filter it"
+description: "Build a single-file vector index from your own JSON Lines records and vectors with aildb build, choose cosine, L2 or dot, and search it with metadata filters."
+---
+
 # Custom Vector Indexes & Filters
 
 Beyond directory indexing, `aildb` works as a general-purpose single-file vector database for any structured dataset — embeddings generated externally, multimodal features, product catalogs, or document pipelines.

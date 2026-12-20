@@ -1,3 +1,8 @@
+---
+title: "aildb performance: vector search benchmarks to 1M vectors"
+description: "Measured aildb search latency at 10,000, 100,000 and one million 768-dimensional vectors, exact and recall-tuned, with int8 pruning and IVF groups."
+---
+
 # Performance & Benchmarks
 
 aildb achieves millisecond-scale search on disk without a server by combining **zero-copy memory-mapped I/O**, **exact 8-bit integer pruning (`--int8`)**, **IVF cluster grouping (`-g`)**, and **multi-core scoring** via Rayon.

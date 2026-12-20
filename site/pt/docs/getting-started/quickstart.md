@@ -1,3 +1,8 @@
+---
+title: "Início rápido: busca semântica local em cinco minutos"
+description: "Indexe uma pasta e busque em linguagem natural em cinco minutos, pelo app desktop ou pela linha de comando, e conecte ao Claude Code ou ao Codex via MCP."
+---
+
 # Início Rápido
 
 Vá do zero até a busca semântica local e integração MCP com agentes de IA em cinco minutos.

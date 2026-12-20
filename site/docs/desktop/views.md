@@ -1,3 +1,8 @@
+---
+title: "aildb-desktop views: Search, Index, Browser, Build, MCP"
+description: "A tour of the five views of aildb-desktop: semantic search with previews of text, pictures, sheets and video scenes, indexing, file checks, builds and MCP snippets."
+---
+
 # Desktop Views Guide
 
 `aildb-desktop` organizes every workflow into five dedicated views accessible from the left sidebar.
@@ -35,8 +40,9 @@ Configure and run incremental directory indexing.
 
 <ThemeImage
   dark="/images/shots/index-dark.png"
+  light="/images/shots/index-light.png"
   alt="aildb-desktop Index view"
-  caption="Index view with GGUF model settings, chunking parameters, and post-run stats grid."
+  caption="Index view with GGUF model settings, the projector and the speech model, chunking parameters, and what the last run did."
 />
 
 - **Embedding Model**: Enter or **Browse** for a GGUF model file, plus optional `Document prefix` and `Query prefix` (e.g. `search_document: ` and `search_query: ` for `nomic-embed-text`).
@@ -56,6 +62,7 @@ Verify file integrity and inspect every record inside an index.
 
 <ThemeImage
   dark="/images/shots/browser-dark.png"
+  light="/images/shots/browser-light.png"
   alt="aildb-desktop Browser view"
   caption="Browser view displaying full CRC-32 validation stats alongside paginated record inspection."
 />
@@ -70,6 +77,7 @@ Create standalone `.aildb` files from precomputed vectors and JSON Lines metadat
 
 <ThemeImage
   dark="/images/shots/build-dark.png"
+  light="/images/shots/build-light.png"
   alt="aildb-desktop Build view"
   caption="Build view for compiling portable .aildb files from JSONL records and optional binary32 vectors."
 />
