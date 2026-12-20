@@ -1,3 +1,8 @@
+---
+title: "Referencia de la CLI de aildb: comandos, salida JSON, estados"
+description: "Todos los comandos de aildb — index, search, build, embed, mcp, devices, check, compact, original — con opciones, salida JSON Lines y estados de salida."
+---
+
 # Referencia de CLI
 
 `aildb` es un único ejecutable. Cada comando imprime **JSON Lines** (un objeto JSON por línea) en `stdout` y nada más. Los errores imprimen una única línea `aildb: <motivo>` en `stderr` y finalizan con un código de salida estructurado.

@@ -1,3 +1,8 @@
+---
+title: "Quick start: local semantic search in five minutes"
+description: "Index a folder and search it in plain words in five minutes, from the desktop app or the command line, then connect it to Claude Code or Codex through MCP."
+---
+
 # Quick Start
 
 Go from zero to local semantic search and MCP agent integration in five minutes.

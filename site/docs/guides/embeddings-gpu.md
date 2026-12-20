@@ -1,3 +1,8 @@
+---
+title: "Embedding models, image and speech models, and GPU"
+description: "Choose a GGUF embedding model for aildb, a model that embeds images, a Whisper speech model, and run them on CPU, Vulkan, CUDA or Apple Metal."
+---
+
 # Embedding Engine, Models & GPU Acceleration
 
 aildb compiles `llama.cpp` from source and links it directly into the executable. It never spawns an inference server or makes network calls during indexing or search — all embeddings are computed locally from a **GGUF** file on disk. Since aildb 0.4.0 the same engine embeds pictures with a model that has a projector, and `whisper.cpp`, also compiled in, hears what is said in recordings and videos.

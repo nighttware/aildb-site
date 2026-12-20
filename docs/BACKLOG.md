@@ -72,3 +72,14 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   on 2026-12-19, with the step of the models added. The list of
   the engine that is shown when GitHub does not answer has 0.4.0
   first, with the bytes that GitHub lists for its files.
+- [x] What a search engine is told of the site (2026-12-20): every
+  page has a title and a description of its own in its language,
+  its canonical address at `https://aildb.org`, the same page in
+  the other two languages (`hreflang`, with English for a language
+  that is none of them) and the elements of Open Graph and of a
+  card of Twitter, with one picture of 1200 by 630 for a link; the
+  first page of each language says what the program is as
+  schema.org writes it; the build writes `sitemap.xml`, which
+  `robots.txt` names, and a page that is not found asks not to be
+  listed. Until then every page had the description of the site
+  and the title of Open Graph of the first page.

@@ -1,3 +1,8 @@
+---
+title: "Install aildb on Linux, Windows and macOS"
+description: "Install aildb with the guided installer: no administrator rights, automatic CUDA, Vulkan or Metal detection, and the embedding and speech models fetched for you."
+---
+
 # Installation
 
 The recommended way to install aildb is **`aildb-installer`**, which installs both the desktop client (`aildb-desktop`) and the command-line / MCP executable (`aildb`) into your user directory. It requires **no administrator privileges** and automatically selects the best GPU backend for your hardware.

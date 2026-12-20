@@ -1,3 +1,8 @@
+---
+title: "Criar um índice vetorial próprio com JSONL e filtros"
+description: "Crie um índice vetorial em um único arquivo a partir de registros JSON Lines e vetores próprios com aildb build, escolha cosseno, L2 ou dot e filtre por metadados."
+---
+
 # Índices Vetoriais Customizados e Filtros
 
 Além da indexação de diretórios, o `aildb` atua como um banco de dados vetorial de uso geral em arquivo único para qualquer conjunto de dados — embeddings externos, vetores multimodais, catálogos de produtos ou pipelines de documentos.

@@ -1,3 +1,8 @@
+---
+title: "Servidor MCP do aildb para Claude Code, Codex e agentes de IA"
+description: "Use o aildb mcp para dar ao Claude Code, ao Codex ou a qualquer cliente MCP uma busca semântica local nas suas pastas, via stdio e sem daemon."
+---
+
 # Servidor MCP para Agentes de IA
 
 `aildb mcp` executa um servidor local do **Model Context Protocol (MCP)** em `stdin`/`stdout` usando o próprio executável `aildb`. Não há daemon separado: o cliente de IA inicia `aildb mcp` durante a sessão, mantendo o modelo GGUF carregado e o `.aildb` mapeado em memória entre chamadas.

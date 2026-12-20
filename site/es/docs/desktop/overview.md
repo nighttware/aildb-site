@@ -1,3 +1,8 @@
+---
+title: "aildb-desktop: espacio de trabajo, fuentes y ajustes"
+description: "Cómo se organiza la ventana de aildb-desktop, cómo se añaden carpetas y archivos .aildb como fuentes, y qué guarda el archivo de ajustes gui.json."
+---
+
 # Espacio de Trabajo y Ajustes
 
 `aildb-desktop` es una aplicación de escritorio nativa creada con `iced`. Enlaza la librería Rust `aildb` directamente dentro del binario — no lanza servidores en segundo plano y ejecuta indexación, búsquedas, comprobaciones y compilaciones en hilos dedicados.

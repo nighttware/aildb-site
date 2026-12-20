@@ -1,3 +1,8 @@
+---
+title: "aildb-desktop: workspace, fontes e configurações"
+description: "Como a janela do aildb-desktop é organizada, como pastas e arquivos .aildb viram fontes, e o que o arquivo de configurações gui.json guarda em cada sistema."
+---
+
 # Workspace e Configurações
 
 O `aildb-desktop` é um aplicativo desktop nativo construído com `iced`. Ele compila a biblioteca Rust `aildb` diretamente no executável — não inicia servidores em segundo plano e executa indexação, buscas, verificações e builds em threads dedicadas.

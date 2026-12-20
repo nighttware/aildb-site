@@ -1,3 +1,8 @@
+---
+title: "Local RAG: from a GGUF model to a cited answer"
+description: "A walkthrough of local retrieval-augmented generation with aildb: index with the right prefixes, read the score, and get answers that name their source."
+---
+
 # From a Model File to a Cited Answer
 
 aildb retrieves: it embeds a question, finds the nearest passages and returns them with where each one is. It does not write answers. This walkthrough goes from a GGUF model file to an answer that names its source, with the answer written by your AI client or by a model you run yourself.

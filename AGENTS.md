@@ -26,9 +26,9 @@ How it is built and tested:
 Where things are:
 
 - `site/` is the site, of VitePress: `index.md`, `pt/index.md` and `es/index.md` are the first page in each language, and `docs/`, `pt/docs/` and `es/docs/` the documentation, the same files in each.
-- `site/.vitepress/config.mts` is the configuration: the address the site is served from, the languages, the menus and the script that takes a first visit to the language of its browser.
+- `site/.vitepress/config.mts` is the configuration: the address the site is served from, the languages, the menus and the script that takes a first visit to the language of its browser. `site/.vitepress/seo.mjs` is what each page says to a search engine in its head: its canonical address, the same page in the other languages, what a link to it is drawn with and, the first page, what the program is; the configuration asks it for every page and has VitePress write `sitemap.xml`.
 - `site/.vitepress/theme/` draws what VitePress has not: `components/` (the first page, the downloads, the pictures of the window), `i18n/ui.ts` (the texts of those in each language) and `composables/` (the releases of aildb-desktop and those of aildb, asked of GitHub by the browser, each with the list that is shown when it does not answer, and the version of the engine that each release of the desktop installs).
-- `site/public/` is what is served as it is: the icon and the pictures of the window and of the installer.
+- `site/public/` is what is served as it is: the icon, the pictures of the window and of the installer, `robots.txt`, which names the list of the pages, and `images/social.png`, the picture a link to the site is shown with, which `site/scripts/social-image.py` draws.
 - `site/scripts/verify-site.mjs` is the tests, and `site/scripts/release-fixture.json` the version of the engine and that of the desktop that the pages are written for: a release changes it and the pages in one commit.
 
 ## Site
@@ -36,6 +36,7 @@ Where things are:
 - The packages are those of `site/package-lock.json`, which is committed, and are installed by `npm ci`.
 - A page of the documentation is in the three languages, under the same name: a page is added, renamed or taken away in all of them in one commit.
 - A link to a page of the site is written from its root (`/docs/...`), and a component gives one to `withBase`.
+- A page of the documentation begins with front matter that has its `title` and its `description`, in its language: what a search engine shows of it. A title is 20 to 65 characters and a description 110 to 170, and no two pages of a language have the same.
 - Every test is in `site/scripts/`. No test asks the network: what the site asks of GitHub is given to the test as a value.
 
 ## Rules

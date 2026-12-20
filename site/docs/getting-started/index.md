@@ -1,3 +1,8 @@
+---
+title: "What is aildb? A local vector database in one file"
+description: "aildb is a local, file-based vector database: built-in llama.cpp embeddings, one portable .aildb file, no daemon. Desktop app, CLI, MCP server and Rust library."
+---
+
 # What is aildb?
 
 **aildb** is a local, file-based vector database packaged as a single portable executable. It embeds text and pictures locally with `llama.cpp`, and hears recordings and videos with `whisper.cpp`, both compiled directly into the binary, stores vectors, metadata, text, and the original files inside one crash-safe `.aildb` file, and returns nearest records in milliseconds — with **zero background daemons** and **no external servers**.

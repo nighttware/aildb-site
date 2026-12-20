@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead } from '../.vitepress/seo.mjs'
 import {
   detectPlatformFromEnv,
   parseRelease,
@@ -384,4 +385,99 @@ test('the site is served from the root of its domain', async () => {
   assert.equal(config.base, '/')
   const icon = config.head.find(([tag, attrs]) => tag === 'link' && attrs.rel === 'icon')
   assert.equal(icon[1].href, '/favicon.svg')
+})
+
+test('every page has a title and a description of its own', () => {
+  // what a search engine shows of a page: a page without them is shown with
+  // those of the site, the same for every page
+  const front = (file) => {
+    const text = fs.readFileSync(file, 'utf8')
+    const block = /^---\n([\s\S]*?)\n---\n/.exec(text)
+    assert.ok(block, `${file} has no front matter`)
+    const value = (key) => {
+      const line = new RegExp(`^${key}: (.*)$`, 'm').exec(block[1])
+      assert.ok(line, `${file} has no ${key}`)
+      return line[1].startsWith('"') ? JSON.parse(line[1]) : line[1]
+    }
+    return { title: value('title'), description: value('description') }
+  }
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    const titles = new Set()
+    const descriptions = new Set()
+    const pages = walkMarkdown(root)
+    for (const file of pages) {
+      const { title, description } = front(path.join(root, file))
+      assert.ok(title.length >= 20 && title.length <= 65, `${locale}/${file}: a title of ${title.length}`)
+      assert.ok(
+        description.length >= 110 && description.length <= 170,
+        `${locale}/${file}: a description of ${description.length}`,
+      )
+      titles.add(title)
+      descriptions.add(description)
+    }
+    assert.equal(titles.size, pages.length, `${locale}: two pages of one title`)
+    assert.equal(descriptions.size, pages.length, `${locale}: two pages of one description`)
+  }
+})
+
+test('a page says its address, its languages and what a link to it shows', () => {
+  assert.equal(pagePath('index.md'), '/')
+  assert.equal(pagePath('pt/index.md'), '/pt/')
+  assert.equal(pagePath('docs/getting-started/index.md'), '/docs/getting-started/')
+  assert.equal(pagePath('es/docs/cli/commands.md'), '/es/docs/cli/commands')
+
+  const head = seoHead({ relativePath: 'pt/docs/cli/commands.md', title: 'T', description: 'D' })
+  const links = (rel) => head.filter(([tag, attrs]) => tag === 'link' && attrs.rel === rel).map(([, attrs]) => attrs)
+  const meta = (key) => head.find(([tag, attrs]) => tag === 'meta' && (attrs.property ?? attrs.name) === key)?.[1].content
+  assert.deepEqual(links('canonical'), [{ rel: 'canonical', href: `${SITE}/pt/docs/cli/commands` }])
+  assert.deepEqual(
+    links('alternate').map((l) => [l.hreflang, l.href]),
+    [
+      ['en', `${SITE}/docs/cli/commands`],
+      ['pt-BR', `${SITE}/pt/docs/cli/commands`],
+      ['es', `${SITE}/es/docs/cli/commands`],
+      ['x-default', `${SITE}/docs/cli/commands`],
+    ],
+  )
+  assert.equal(meta('og:url'), `${SITE}/pt/docs/cli/commands`)
+  assert.equal(meta('og:title'), 'T')
+  assert.equal(meta('og:description'), 'D')
+  assert.equal(meta('og:locale'), 'pt_BR')
+  assert.equal(meta('og:type'), 'article')
+  assert.equal(meta('twitter:card'), 'summary_large_image')
+  assert.equal(meta('og:image'), SITE + SOCIAL_IMAGE.path)
+  assert.ok(!head.some(([tag]) => tag === 'script'), 'a page of the documentation says nothing of the program')
+
+  // the picture is there, and of the size the head says
+  const png = fs.readFileSync(path.join(siteRoot, 'public', SOCIAL_IMAGE.path))
+  assert.equal(png.readUInt32BE(16), SOCIAL_IMAGE.width)
+  assert.equal(png.readUInt32BE(20), SOCIAL_IMAGE.height)
+
+  // the first page of each language says what the program is, as schema.org writes it
+  for (const locale of LOCALES) {
+    const home = seoHead({ relativePath: `${locale.prefix}index.md`, title: 'T', description: 'D' })
+    const script = home.find(([tag, attrs]) => tag === 'script' && attrs.type === 'application/ld+json')
+    const said = JSON.parse(script[2])
+    assert.equal(said['@type'], 'SoftwareApplication')
+    assert.equal(said.url, `${SITE}/${locale.prefix}`)
+    assert.equal(said.inLanguage, locale.hreflang)
+    assert.equal(home.find(([, attrs]) => attrs.property === 'og:type')[1].content, 'website')
+  }
+})
+
+test('a search engine is given the list of the pages', async () => {
+  const { default: config } = await import('../.vitepress/config.mts')
+  assert.equal(config.sitemap.hostname, SITE)
+  const robots = fs.readFileSync(path.join(siteRoot, 'public/robots.txt'), 'utf8')
+  assert.match(robots, new RegExp(`^Sitemap: ${SITE}/sitemap\\.xml$`, 'm'))
+  assert.doesNotMatch(robots, /^Disallow: \/$/m)
+  // the head of every page is that of seoHead, and a page that is not found is not listed
+  const found = config.transformHead({ pageData: { relativePath: 'index.md' }, title: 'T', description: 'D' })
+  assert.ok(found.some(([tag, attrs]) => tag === 'link' && attrs.rel === 'canonical' && attrs.href === `${SITE}/`))
+  assert.deepEqual(config.transformHead({ pageData: { isNotFound: true, relativePath: '404.md' } }), [
+    ['meta', { name: 'robots', content: 'noindex' }],
+  ])
+  // no element of Open Graph is the same for every page
+  assert.ok(!config.head.some(([tag, attrs]) => tag === 'meta' && String(attrs.property).startsWith('og:')))
 })

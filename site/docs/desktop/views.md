@@ -1,3 +1,8 @@
+---
+title: "aildb-desktop views: Search, Index, Browser, Build, MCP"
+description: "A tour of the five views of aildb-desktop: semantic search with previews of text, pictures, sheets and video scenes, indexing, file checks, builds and MCP snippets."
+---
+
 # Desktop Views Guide
 
 `aildb-desktop` organizes every workflow into five dedicated views accessible from the left sidebar.

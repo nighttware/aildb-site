@@ -1,3 +1,8 @@
+---
+title: "Rodar o aildb no Docker ou no Podman"
+description: "Construa a imagem de contêiner do aildb e indexe, busque e sirva MCP em pastas montadas com Docker ou Podman, incluindo hosts com SELinux e imagens NVIDIA CUDA."
+---
+
 # Docker e Podman
 
 O repositório `aildb` inclui um `Containerfile` multi-estágio que compila o `aildb` sem exigir Rust na máquina host e gera uma imagem Debian 12 enxuta contendo `git` e o binário `aildb`.

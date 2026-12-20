@@ -1,3 +1,8 @@
+---
+title: "Biblioteca Rust do aildb: API de busca vetorial embutida"
+description: "Use o aildb como crate Rust: abra e busque um índice vetorial de um único arquivo, construa um a partir de JSONL, indexe um diretório e calcule embeddings no processo."
+---
+
 # Biblioteca Rust (API)
 
 O `aildb` foi projetado como uma biblioteca Rust 2024 limpa (versão mínima `1.90`). Nada na biblioteca imprime em stdout/stderr ou encerra o processo — toda operação retorna `aildb::error::Result<T>`. O próprio `aildb-desktop` é construído integralmente sobre esses módulos públicos.

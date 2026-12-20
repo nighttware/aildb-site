@@ -1,3 +1,8 @@
+---
+title: "aildb MCP server for Claude Code, Codex and AI agents"
+description: "Run aildb mcp to give Claude Code, Codex or any MCP client a local semantic search tool over your folders, over stdio, with no daemon and the model kept loaded."
+---
+
 # MCP Server Integration
 
 `aildb mcp` runs a local **Model Context Protocol (MCP)** server over `stdin`/`stdout` using the same `aildb` executable. There is no separate daemon: your AI client spawns `aildb mcp` for the duration of a session, keeping the GGUF model loaded and the `.aildb` file memory-mapped between tool calls.

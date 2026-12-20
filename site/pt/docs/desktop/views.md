@@ -1,3 +1,8 @@
+---
+title: "Telas do aildb-desktop: Search, Index, Browser, Build, MCP"
+description: "As cinco telas do aildb-desktop: busca semântica com preview de textos, imagens, planilhas e cenas de vídeo, indexação, verificação, build e trechos de MCP."
+---
+
 # Guia das Telas Desktop
 
 O `aildb-desktop` organiza todos os fluxos em cinco telas dedicadas na barra lateral esquerda.

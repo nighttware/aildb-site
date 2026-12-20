@@ -1,3 +1,8 @@
+---
+title: "Vistas de aildb-desktop: Search, Index, Browser, Build, MCP"
+description: "Las cinco vistas de aildb-desktop: búsqueda semántica con vista previa de textos, imágenes, hojas y escenas de video, indexación, verificación, build y MCP."
+---
+
 # Guía de Vistas de Escritorio
 
 `aildb-desktop` organiza cada flujo de trabajo en cinco vistas dedicadas en la barra lateral izquierda.
