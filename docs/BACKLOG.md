@@ -83,3 +83,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   `robots.txt` names, and a page that is not found asks not to be
   listed. Until then every page had the description of the site
   and the title of Open Graph of the first page.
+- [x] The list of installers without the network has aildb-desktop
+  0.2.0 (2026-12-20), with the bytes that GitHub lists of its
+  release, which was published that day; a test holds that the first
+  of each list is the version the pages name.
