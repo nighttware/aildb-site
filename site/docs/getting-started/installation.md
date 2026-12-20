@@ -34,15 +34,15 @@ Launch the downloaded installer to walk through six steps:
 6. **Install**: Unpacks the verified payload, confirms GPU execution via `aildb devices` (rolling back safely to CPU if a GPU build fails to start), fetches the chosen models with resume support, and launches `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  alt="aildb-installer Models step"
-  caption="The Models step asks what will be indexed and fetches the models for it."
-/>
-
-<ThemeImage
   dark="/images/shots/installer-cuda-dark.png"
   alt="aildb-installer Graphics card selection with CUDA"
   caption="Automatic hardware detection recommends the best backend and validates it after installation."
+/>
+
+<ThemeImage
+  dark="/images/shots/installer-models-dark.png"
+  alt="aildb-installer Models step"
+  caption="The Models step asks what will be indexed and fetches the models for it."
 />
 
 ## Silent & automated installation

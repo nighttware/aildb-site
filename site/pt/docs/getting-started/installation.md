@@ -34,15 +34,15 @@ Execute o instalador baixado para passar por seis etapas simples:
 6. **Install**: Extrai o payload verificado, valida a execução em GPU via `aildb devices` (fazendo rollback seguro para CPU caso a variante de GPU falhe ao iniciar), baixa os modelos escolhidos com retomada de download e permite abrir o `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  alt="Etapa Models do aildb-installer"
-  caption="A etapa Models pergunta o que será indexado e baixa os modelos necessários."
-/>
-
-<ThemeImage
   dark="/images/shots/installer-cuda-dark.png"
   alt="Seleção de placa de vídeo com CUDA no aildb-installer"
   caption="Detecção automática de hardware recomenda o melhor backend e valida o funcionamento após a instalação."
+/>
+
+<ThemeImage
+  dark="/images/shots/installer-models-dark.png"
+  alt="Etapa Models do aildb-installer"
+  caption="A etapa Models pergunta o que será indexado e baixa os modelos necessários."
 />
 
 ## Instalação silenciosa e automatizada
