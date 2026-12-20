@@ -7,7 +7,7 @@ description: "O aildb é um banco de dados vetorial local para busca semântica 
 
 O **aildb** é um banco de dados vetorial local baseado em arquivo, distribuído em um único executável portátil. Ele calcula embeddings de textos e imagens localmente com `llama.cpp`, e ouve gravações e vídeos com `whisper.cpp`, ambos compilados diretamente no binário, armazena vetores, metadados, texto e os arquivos originais em um único arquivo `.aildb` resistente a falhas e retorna os registros mais próximos em milissegundos — com **zero daemons em segundo plano** e **nenhum servidor externo**.
 
-Ele é a metade de recuperação de um RAG (geração aumentada por recuperação) local: encontra os trechos que respondem a uma pergunta e diz onde cada um está, e um cliente de IA ou um modelo seu escreve a resposta a partir deles. Veja [De um arquivo de modelo a uma resposta com fonte](/pt/docs/guides/model-to-answer).
+Ele faz a ponte para o RAG (geração aumentada por recuperação): encontra os trechos que respondem a uma pergunta e diz onde cada um está, e um cliente de IA ou um modelo seu escreve a resposta a partir deles. Veja [De um arquivo de modelo a uma resposta com fonte](/pt/docs/guides/model-to-answer).
 
 ## Princípios centrais
 
