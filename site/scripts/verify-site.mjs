@@ -480,6 +480,7 @@ test('a search engine is given the list of the pages', async () => {
   ])
   // no element of Open Graph is the same for every page
   assert.ok(!config.head.some(([tag, attrs]) => tag === 'meta' && String(attrs.property).startsWith('og:')))
+})
 
 test('the releases a page has without the network are those the pages name', () => {
   // a visitor whose browser does not reach GitHub is offered the first of
