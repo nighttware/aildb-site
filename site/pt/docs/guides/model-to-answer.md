@@ -1,3 +1,8 @@
+---
+title: "RAG local: de um modelo GGUF a uma resposta com fonte"
+description: "Um passo a passo de RAG local com o aildb: indexe com os prefixos certos, entenda a pontuação e obtenha respostas que citam a fonte, ou que dizem não saber."
+---
+
 # De um arquivo de modelo a uma resposta com fonte
 
 O aildb recupera: ele calcula o embedding de uma pergunta, acha os trechos mais próximos e os devolve dizendo onde cada um está. Ele não escreve respostas. Este passo a passo vai de um arquivo de modelo GGUF até uma resposta que cita sua fonte, com a resposta escrita pelo seu cliente de IA ou por um modelo que você mesmo roda.
@@ -33,12 +38,12 @@ aildb search ~/notes --text "how long are the daily backups kept?" -k 4 --data
 ```
 
 ```json
-{"rank":1,"score":0.8731268,"name":"backup.md:9-14","fields":{"end":14,"language":"markdown","path":"backup.md","start":9},"data":"..."}
+{"rank":1,"score":0.8731268,"name":"backup.md:9-14","fields":{"end":14,"language":"markdown","path":"backup.md","start":9},"source":{"path":"backup.md","format":"text","lines":[9,14]},"data":"..."}
 ```
 
-Um resultado tem um `name` (`caminho:início-fim`: linhas de um texto, ou a página de um PDF), seus `fields` e o texto do trecho em `data` (`text` nos resultados da ferramenta MCP). O `score` é a similaridade de cosseno entre o trecho e a pergunta: quanto maior, mais próximo. Em teoria o máximo é 1; o motor soma em números de 32 bits, então um score pode sair um último dígito acima disso, como `1.0000001`, e continua sendo um resultado válido: não rejeite um score por passar de 1.
+Um resultado tem um `name` (`caminho:início-fim`: linhas de um texto, ou a página de um PDF), seus `fields`, seu `source` (o arquivo e o lugar nele, qualquer que seja o formato) e o texto do trecho em `data` (`text` nos resultados da ferramenta MCP). O `score` é a similaridade de cosseno entre o trecho e a pergunta: quanto maior, mais próximo. Em teoria o máximo é 1; o motor soma em números de 32 bits, então um score pode sair um último dígito acima disso, como `1.0000001`, e continua sendo um resultado válido: não rejeite um score por passar de 1.
 
-Ele **não é uma probabilidade**. Ele compara resultados de um mesmo modelo em uma mesma coleção: o mesmo número significa outra coisa com outro modelo. Na avaliação do motor, nenhum limiar separou as perguntas que nada responde das que têm resposta; por isso `--min-score` (aildb 0.3.2) é opcional e não tem valor padrão. Use-o apenas com um valor que você mediu nas suas próprias perguntas.
+Ele **não é uma probabilidade**. Ele compara resultados de um mesmo modelo em uma mesma coleção: o mesmo número significa outra coisa com outro modelo. Na avaliação do motor, nenhum limiar separou as perguntas que nada responde das que têm resposta; por isso `--min-score` é opcional e não tem valor padrão. Use-o apenas com um valor que você mediu nas suas próprias perguntas.
 
 ## 3. Entregue a busca a um cliente de IA
 

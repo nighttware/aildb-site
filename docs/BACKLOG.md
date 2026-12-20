@@ -57,3 +57,51 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   (`releases-core.mjs`) have aildb 0.3.2 and aildb-desktop 0.1.2
   first (2026-12-15), with the bytes that GitHub lists for the
   files of each release, which were published that day.
+- [x] The pages for aildb 0.4.0 and aildb-desktop 0.2.0
+  (2026-12-20), in the three languages: workbooks of Excel,
+  documents of Word, pictures with a model that embeds images and
+  its projector, recordings and videos with a model of speech and
+  the scenes of a video; `--projector`, `--image-tokens` and
+  `--speech-model`; the object `source` of a result and the new
+  members of the line of a run and of `check`; `aildb original`
+  and the original of a file; the six steps of the installer with
+  the step of the models, `--picture-model` and `--speech-model`;
+  the preview of each format in the window; the features `whisper`
+  and `video` and what a program for 0.3.2 changes. The pictures of
+  the installer are those that `make shots` of aildb-desktop wrote
+  on 2026-12-19, with the step of the models added. The list of
+  the engine that is shown when GitHub does not answer has 0.4.0
+  first, with the bytes that GitHub lists for its files.
+- [x] What a search engine is told of the site (2026-12-20): every
+  page has a title and a description of its own in its language,
+  its canonical address at `https://aildb.org`, the same page in
+  the other two languages (`hreflang`, with English for a language
+  that is none of them) and the elements of Open Graph and of a
+  card of Twitter, with one picture of 1200 by 630 for a link; the
+  first page of each language says what the program is as
+  schema.org writes it; the build writes `sitemap.xml`, which
+  `robots.txt` names, and a page that is not found asks not to be
+  listed. Until then every page had the description of the site
+  and the title of Open Graph of the first page.
+- [x] A picture of the window has an address of its bytes
+  (2026-12-20): the pictures were files of `public/`, served under
+  their names with no word of how long a browser keeps them, so one
+  that was drawn again under its name was still shown as it had
+  been. They are files of the theme, the build names each with the
+  hash of its bytes in `/assets/`, and a page that names one that
+  is not there fails the build.
+- [x] Every picture of the window in the palette of the page
+  (2026-12-20): the Index, Browser and Build views and two steps of
+  the installer had a dark picture alone, shown on a light page too.
+  Each of the eight pictures has its two files, which `make shots`
+  of aildb-desktop wrote that day at its branch
+  `shots-in-both-themes`, with the window of 0.2.0: the Index view
+  has the fields of the projector and of the model of speech.
+- [x] The pages name RAG (2026-12-20): the first page, its title and
+  description, the page that says what aildb is, the guide of the
+  MCP server and the structured data say that aildb is the retrieval
+  of a local retrieval-augmented generation, in the three languages.
+- [x] The list of installers without the network has aildb-desktop
+  0.2.0 (2026-12-20), with the bytes that GitHub lists of its
+  release, which was published that day; a test holds that the first
+  of each list is the version the pages name.

@@ -1,3 +1,8 @@
+---
+title: "Local RAG: from a GGUF model to a cited answer"
+description: "A walkthrough of local retrieval-augmented generation with aildb: index with the right prefixes, read the score, and get answers that name their source."
+---
+
 # From a Model File to a Cited Answer
 
 aildb retrieves: it embeds a question, finds the nearest passages and returns them with where each one is. It does not write answers. This walkthrough goes from a GGUF model file to an answer that names its source, with the answer written by your AI client or by a model you run yourself.
@@ -33,12 +38,12 @@ aildb search ~/notes --text "how long are the daily backups kept?" -k 4 --data
 ```
 
 ```json
-{"rank":1,"score":0.8731268,"name":"backup.md:9-14","fields":{"end":14,"language":"markdown","path":"backup.md","start":9},"data":"..."}
+{"rank":1,"score":0.8731268,"name":"backup.md:9-14","fields":{"end":14,"language":"markdown","path":"backup.md","start":9},"source":{"path":"backup.md","format":"text","lines":[9,14]},"data":"..."}
 ```
 
-A result has a `name` (`path:start-end`: lines of a text, or the page of a PDF file), its `fields`, and the text of the passage as `data` (`text` in the results of the MCP tool). The `score` is the cosine similarity of the passage to the question: higher is nearer. In theory 1 is the most; the engine sums in 32-bit numbers, so a score can come out a last digit above it, such as `1.0000001`, and is still a valid result: do not reject a score for being over 1.
+A result has a `name` (`path:start-end`: lines of a text, or the page of a PDF file), its `fields`, its `source` (the file and the place in it, whatever its format), and the text of the passage as `data` (`text` in the results of the MCP tool). The `score` is the cosine similarity of the passage to the question: higher is nearer. In theory 1 is the most; the engine sums in 32-bit numbers, so a score can come out a last digit above it, such as `1.0000001`, and is still a valid result: do not reject a score for being over 1.
 
-It is **not a probability**. It compares results of one model on one collection: the same number means different things with another model. In the engine's evaluation no threshold separated the questions that nothing answers from those with an answer, so `--min-score` (aildb 0.3.2) is opt-in and has no default. Use it only with a value you measured on your own questions.
+It is **not a probability**. It compares results of one model on one collection: the same number means different things with another model. In the engine's evaluation no threshold separated the questions that nothing answers from those with an answer, so `--min-score` is opt-in and has no default. Use it only with a value you measured on your own questions.
 
 ## 3. Give the search to an AI client
 

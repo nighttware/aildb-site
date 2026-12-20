@@ -1,3 +1,8 @@
+---
+title: "aildb-desktop: workspace, fontes e configurações"
+description: "Como a janela do aildb-desktop é organizada, como pastas e arquivos .aildb viram fontes, e o que o arquivo de configurações gui.json guarda em cada sistema."
+---
+
 # Workspace e Configurações
 
 O `aildb-desktop` é um aplicativo desktop nativo construído com `iced`. Ele compila a biblioteca Rust `aildb` diretamente no executável — não inicia servidores em segundo plano e executa indexação, buscas, verificações e builds em threads dedicadas.
@@ -42,8 +47,8 @@ O `aildb-desktop` persiste a lista de fontes, a fonte ativa, o tema e o modelo p
 
 - Todos os alvos **fixados (pinned)** mais os **12 alvos abertos mais recentemente**.
 - O alvo ativo e o tema (`light: true | false`).
-- Uma entrada opcional `model` (`file`, `document_prefix`, `query_prefix` e, quando o instalador os gravou, `name` e `card`) gravada pelo `aildb-installer` para o modelo que ele baixou ou recebeu.
-- Desde a 0.1.2, `last`, o modelo e os prefixos da pasta indexada por último, e `device`, o dispositivo escolhido em **Index**.
+- Uma entrada opcional `model` (`file`, `document_prefix`, `query_prefix` e, quando o instalador os gravou, `name` e `card`) gravada pelo `aildb-installer` para o modelo que ele baixou ou recebeu. Ela também tem `projector`, o projetor de um modelo que calcula embeddings de imagens, e `speech_model`, o modelo de fala que o instalador baixou.
+- `last`, o modelo e os prefixos da pasta indexada por último, e `device`, o dispositivo escolhido em **Index**.
   - Para pastas sem índice, a tela **Index** pré-preenche os campos usando `model` (se o arquivo ainda existir no disco) e, se não, `last`, e diz qual dos dois é.
   - Para pastas que já possuem `.aildb`, a tela **Index** exibe a configuração gravada dentro do próprio índice.
 

@@ -1,6 +1,7 @@
 ---
 layout: page
-title: aildb — Local vector database in one portable file
+titleTemplate: false
+title: aildb — Local vector database for semantic search and RAG
 ---
 
 <HomePage />

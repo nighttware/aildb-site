@@ -1,3 +1,8 @@
+---
+title: "El formato del archivo .aildb y la durabilidad"
+description: "Cómo es el formato .aildb, de un solo archivo append-only, cómo cada parte se verifica con CRC-32 y cómo la escritura resiste fallos sin bloquear lectores."
+---
+
 # Formato de Archivo y Durabilidad
 
 Un índice aildb es un único **archivo binario append-only alineado a 8 bytes** (formato versión `1`). Ningún bloque publicado se sobrescribe jamás en el sitio; las actualizaciones añaden nuevos segmentos y una nueva raíz verificada con CRC-32, y `aildb compact` reescribe una copia limpia de forma atómica.
@@ -21,6 +26,8 @@ Un índice aildb es un único **archivo binario append-only alineado a 8 bytes**
 | Block 4 — Raíz más reciente (activa atómicamente al último byte) |
 +------------------------------------------------------------------+
 ```
+
+Un archivo también puede tener bloques de **adjunto**: los bytes de cada archivo que un índice de directorio guarda como su original, cada uno con su CRC-32, nombrados por una sección de la raíz. El formato sigue siendo la versión `1`: un índice escrito por una versión anterior se lee tal cual.
 
 ### Cabecera y bloques
 

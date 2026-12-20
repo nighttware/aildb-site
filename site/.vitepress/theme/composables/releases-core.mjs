@@ -15,6 +15,7 @@ export const ENGINE_OF_DESKTOP = {
   '0.1.0': '0.3.0',
   '0.1.1': '0.3.1',
   '0.1.2': '0.3.2',
+  '0.2.0': '0.4.0',
 }
 
 /** The version of the engine in a release of aildb-desktop, or '' when it is not known. */
@@ -347,6 +348,13 @@ function makeFallbackEngineRelease(version, publishedAt, sizes) {
 
 // The bytes are those GitHub lists for the assets of each release.
 export const FALLBACK_ENGINE_RELEASES = [
+  makeFallbackEngineRelease('0.4.0', '2026-12-20T02:35:31Z', {
+    'linux-x86_64': 7689905,
+    'linux-aarch64': 6833596,
+    'windows-x86_64': 6382215,
+    'macos-aarch64': 7135181,
+    'macos-x86_64': 7631919,
+  }),
   makeFallbackEngineRelease('0.3.2', '2026-12-15T12:45:17Z', {
     'linux-x86_64': 3929383,
     'linux-aarch64': 3710880,
@@ -414,6 +422,15 @@ function makeFallbackRelease(version, publishedAt, sizes) {
 }
 
 export const FALLBACK_RELEASES = [
+  makeFallbackRelease('0.2.0', '2026-12-20T05:45:49Z', {
+    linuxX64: 70820833,
+    linuxArm64: 67021625,
+    winX64: 78758912,
+    macArm64: 24780568,
+    macX64: 26338382,
+    cudaLinux: 1035445749,
+    cudaWin: 670412982,
+  }),
   makeFallbackRelease('0.1.2', '2026-12-15T16:36:28Z', {
     linuxX64: 54300922,
     linuxArm64: 53124699,

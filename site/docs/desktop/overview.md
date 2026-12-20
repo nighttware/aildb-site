@@ -1,3 +1,8 @@
+---
+title: "aildb-desktop: workspace, sources and settings"
+description: "How the aildb-desktop window is laid out, how folders and .aildb files are added as sources, and what the settings file gui.json keeps on each system."
+---
+
 # Workspace & Settings
 
 `aildb-desktop` is a native desktop application built with `iced`. It links the `aildb` Rust library directly into the binary — it spawns no background server and executes indexing, searching, verification, and builds on dedicated worker threads.
@@ -42,8 +47,8 @@ While an indexing or build job is running, buttons that launch conflicting work 
 
 - All **pinned** targets plus the **12 most recently opened** unpinned targets.
 - The active target path and UI theme (`light: true | false`).
-- An optional default `model` entry (`file`, `document_prefix`, `query_prefix`, and where the installer wrote them `name` and `card`) written by `aildb-installer` for the model it fetched or was given.
-- Since 0.1.2, `last`, the model and prefixes of the directory indexed last, and `device`, the device chosen in **Index**.
+- An optional default `model` entry (`file`, `document_prefix`, `query_prefix`, and where the installer wrote them `name` and `card`) written by `aildb-installer` for the model it fetched or was given. It also has `projector`, the projector of a model that embeds images, and `speech_model`, the speech model the installer fetched.
+- `last`, the model and prefixes of the directory indexed last, and `device`, the device chosen in **Index**.
   - For a directory without an index yet, the **Index** view pre-fills its inputs from `model` (if the model file still exists on disk) and otherwise from `last`, and says which of the two it is.
   - For a directory that already has a `.aildb` index, the **Index** view displays the configuration stored inside that index instead.
 

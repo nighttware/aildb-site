@@ -1,3 +1,8 @@
+---
+title: "aildb MCP server for Claude Code, Codex and AI agents"
+description: "Run aildb mcp to give Claude Code, Codex or any MCP client a local semantic search tool over your folders: retrieval for RAG over stdio, with no daemon."
+---
+
 # MCP Server Integration
 
 `aildb mcp` runs a local **Model Context Protocol (MCP)** server over `stdin`/`stdout` using the same `aildb` executable. There is no separate daemon: your AI client spawns `aildb mcp` for the duration of a session, keeping the GGUF model loaded and the `.aildb` file memory-mapped between tool calls.
@@ -31,7 +36,7 @@ Supported MCP protocol versions: `2025-06-18`, `2025-03-26`, and `2024-11-05`.
 | `limit` | `integer` | Maximum results (`1..=100`, default `10`). |
 | `filters` | `string[]` | Optional filter strings (`language=rust`, `path^=src/`, `start>=100`). |
 | `recall` | `number` | Optional recall target in `(0, 1]` for grouped indexes; exact search if omitted. |
-| `min_score` | `number` | Optional least score, as `--min-score` (aildb 0.3.2): only results of at least this score, which may be none. Not for an `l2` index. |
+| `min_score` | `number` | Optional least score, as `--min-score`: only results of at least this score, which may be none. Not for an `l2` index. |
 
 ### Response (`structuredContent` + text)
 
@@ -48,13 +53,20 @@ Supported MCP protocol versions: `2025-06-18`, `2025-03-26`, and `2024-11-05`.
         "path": "src/store/reader.rs",
         "start": 41
       },
-      "text": "..."
+      "text": "...",
+      "source": {
+        "path": "src/store/reader.rs",
+        "format": "text",
+        "lines": [41, 80]
+      }
     }
   ]
 }
 ```
 
-Since aildb 0.3.2, when a result comes from a PDF file some of whose pages could not be read, `structuredContent` also has `partial`, with each such file and its page numbers (`{"path":"manuals/pump.pdf","pages":[2,17]}`), and the text says so: an answer drawn from that file may be missing what those pages say.
+Each result of a directory has `source`, the same object that `aildb search` prints: the file, the format it was read as, and the place in it ([the source of a result](/docs/cli/directory-indexing#the-source-of-a-result)). The text of the result says it in words under the name of the record, for example `prices.xlsx (xlsx): sheet "Prices", cells A2:F40`. `text` is `null` for a picture and for a video scene, which have no text. No byte of a file is in a result: the picture, the workbook or the document is in the index as its original, which `aildb original` writes.
+
+When a result comes from a PDF file some of whose pages could not be read, `structuredContent` also has `partial`, with each such file and its page numbers (`{"path":"manuals/pump.pdf","pages":[2,17]}`), and the text says so: an answer drawn from that file may be missing what those pages say. In the same way, a result of a recording or a video of which a track was not read whole comes with `incomplete`: the `path`, the `track` (`sound` or `pictures`) and the `reason` of each such file.
 
 ## Connecting to AI clients
 

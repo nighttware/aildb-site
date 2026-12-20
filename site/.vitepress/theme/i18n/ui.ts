@@ -81,24 +81,24 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
     badge: 'Local · Portable · Apache-2.0',
     heroTitle: 'One portable file. Zero daemons. Local vector search.',
     heroSubtitle:
-      'aildb turns folders, documents, and custom vectors into a single crash-safe .aildb file with llama.cpp embeddings compiled right into the binary — available as a desktop app, CLI, MCP server, and Rust library.',
+      'aildb indexes folders of text, documents, pictures, recordings and videos, and your own vectors, into a single crash-safe .aildb file, for local semantic search and retrieval-augmented generation (RAG), with embeddings and speech recognition built in. It is available as a desktop app, a command-line tool, an MCP server, and a Rust library.',
     downloadFor: 'Download for',
     downloadGeneric: 'Download Installer',
     readDocs: 'Read the Docs',
     otherDownloads: 'Other platforms & versions',
     switchArchPrefix: 'Using',
-    includesNote: 'Includes aildb-desktop, the aildb CLI & MCP server, GPU detection, and optional GGUF model download.',
+    includesNote: 'Includes aildb-desktop, the aildb CLI & MCP server, GPU detection, and optional download of the models: texts, pictures and videos, speech.',
     showcaseLabel: 'Desktop Application',
     showcaseTabs: [
       {
         id: 'search',
         label: 'Search',
-        caption: 'Ask folders in natural language or query vector files. Click any hit to inspect the full record in the preview pane.',
+        caption: 'Ask folders in natural language or query vector files. Click any hit to preview it: text, a picture, the cells of a sheet, or the frame of a video scene.',
       },
       {
         id: 'index',
         label: 'Index',
-        caption: 'Configure GGUF models, prefixes, chunk limits, groups, and int8 quantization with live progress and resumable Stop.',
+        caption: 'Configure GGUF models, the projector of a model of images, a speech model, prefixes, chunk limits, groups, and int8 quantization with live progress and resumable Stop.',
       },
       {
         id: 'browser',
@@ -123,22 +123,22 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
       {
         icon: 'database',
         title: 'One portable .aildb file',
-        body: 'Vectors, metadata, text chunks, and manifest live in a single append-only file verified by CRC-32 checksums. Copy it anywhere.',
+        body: 'Vectors, metadata, text chunks, the original files, and the manifest live in a single append-only file verified by CRC-32 checksums. Copy it anywhere.',
       },
       {
         icon: 'layers',
         title: 'Built-in llama.cpp engine',
-        body: 'Computes embeddings locally from GGUF model files with automatic CPU, Vulkan, CUDA, or Apple Metal acceleration.',
+        body: 'Computes embeddings of texts and pictures locally from GGUF model files with CPU, Vulkan, CUDA, or Apple Metal acceleration, and hears speech with whisper.cpp.',
       },
       {
         icon: 'folder',
         title: 'Git-aware directory indexing',
-        body: 'Tracks UTF-8 text and PDFs incrementally via SHA-256, respects .gitignore, and refreshes automatically before each search.',
+        body: 'Tracks text, PDF, Excel and Word files, pictures, recordings and videos incrementally via SHA-256, respects .gitignore, and refreshes automatically before each search.',
       },
       {
         icon: 'plug',
         title: 'Native MCP server',
-        body: 'Expose any codebase or document folder to Claude Code, Codex, or other AI agents over stdio while keeping the model warm.',
+        body: 'Expose any codebase or document folder to Claude Code, Codex, or other AI agents over stdio while keeping the model warm: local retrieval for RAG, each passage with its source.',
       },
       {
         icon: 'search',
@@ -270,24 +270,24 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Um arquivo portátil. Zero daemons. Busca vetorial local.',
     heroSubtitle:
-      'O aildb transforma pastas, documentos e vetores customizados em um único arquivo .aildb resistente a falhas, com embeddings via llama.cpp compilados no próprio executável — como app desktop, CLI, servidor MCP e biblioteca Rust.',
+      'O aildb indexa pastas contendo textos, documentos, imagens, gravações e vídeos, e também vetores personalizados, em um único arquivo .aildb resistente a falhas, para busca semântica local e RAG (geração aumentada por recuperação), com embeddings e reconhecimento de fala integrados. Está disponível como aplicativo desktop, linha de comando (CLI), servidor MCP e biblioteca Rust.',
     downloadFor: 'Baixar para',
     downloadGeneric: 'Baixar Instalador',
     readDocs: 'Ler Documentação',
     otherDownloads: 'Outras plataformas e versões',
     switchArchPrefix: 'Usando',
-    includesNote: 'Inclui o aildb-desktop, a CLI e servidor MCP aildb, detecção de GPU e download opcional do modelo GGUF.',
+    includesNote: 'Inclui o aildb-desktop, a CLI e servidor MCP aildb, detecção de GPU e download opcional dos modelos: textos, imagens e vídeos, fala.',
     showcaseLabel: 'Aplicativo Desktop',
     showcaseTabs: [
       {
         id: 'search',
         label: 'Search',
-        caption: 'Busque pastas em linguagem natural ou consulte arquivos vetoriais. Clique em qualquer resultado para abrir o preview completo.',
+        caption: 'Busque pastas em linguagem natural ou consulte arquivos vetoriais. Clique em qualquer resultado para ver o preview: texto, imagem, células de uma planilha ou o quadro de uma cena de vídeo.',
       },
       {
         id: 'index',
         label: 'Index',
-        caption: 'Configure modelos GGUF, prefixos, limites de chunk, grupos e quantização int8 com progresso ao vivo e pausa segura.',
+        caption: 'Configure modelos GGUF, o projetor de um modelo de imagens, um modelo de fala, prefixos, limites de chunk, grupos e quantização int8 com progresso ao vivo e pausa segura.',
       },
       {
         id: 'browser',
@@ -312,22 +312,22 @@ let hits = search::search(&index, &Query {
       {
         icon: 'database',
         title: 'Um único arquivo .aildb',
-        body: 'Vetores, metadados, trechos de texto e manifesto ficam em um arquivo append-only verificado por CRC-32. Copie para qualquer máquina.',
+        body: 'Vetores, metadados, trechos de texto, os arquivos originais e o manifesto ficam em um arquivo append-only verificado por CRC-32. Copie para qualquer máquina.',
       },
       {
         icon: 'layers',
         title: 'Motor llama.cpp embutido',
-        body: 'Calcula embeddings localmente a partir de arquivos GGUF com aceleração automática por CPU, Vulkan, CUDA ou Apple Metal.',
+        body: 'Calcula embeddings de textos e imagens localmente a partir de arquivos GGUF com aceleração por CPU, Vulkan, CUDA ou Apple Metal, e ouve a fala com whisper.cpp.',
       },
       {
         icon: 'folder',
         title: 'Indexação integrada ao Git',
-        body: 'Acompanha arquivos UTF-8 e PDFs incrementalmente via SHA-256, respeita .gitignore e atualiza automaticamente antes da busca.',
+        body: 'Acompanha textos, PDF, Excel e Word, imagens, gravações e vídeos incrementalmente via SHA-256, respeita .gitignore e atualiza automaticamente antes da busca.',
       },
       {
         icon: 'plug',
         title: 'Servidor MCP nativo',
-        body: 'Exponha qualquer repositório ou pasta de documentos para Claude Code, Codex ou agentes de IA via stdio mantendo o modelo carregado.',
+        body: 'Exponha qualquer repositório ou pasta de documentos para Claude Code, Codex ou agentes de IA via stdio mantendo o modelo carregado: recuperação local para RAG, cada trecho com a sua fonte.',
       },
       {
         icon: 'search',
@@ -459,24 +459,24 @@ let hits = search::search(&index, &Query {
     badge: 'Local · Portátil · Apache-2.0',
     heroTitle: 'Un archivo portátil. Cero daemons. Búsqueda vectorial local.',
     heroSubtitle:
-      'aildb convierte carpetas, documentos y vectores personalizados en un solo archivo .aildb tolerante a fallos, con embeddings llama.cpp compilados en el binario — disponible como app de escritorio, CLI, servidor MCP y librería Rust.',
+      'aildb indexa carpetas con textos, documentos, imágenes, grabaciones y videos, y también vectores personalizados, en un solo archivo .aildb tolerante a fallos, para búsqueda semántica local y RAG (generación aumentada por recuperación), con embeddings y reconocimiento de voz integrados. Está disponible como aplicación de escritorio, línea de comandos (CLI), servidor MCP y librería Rust.',
     downloadFor: 'Descargar para',
     downloadGeneric: 'Descargar Instalador',
     readDocs: 'Leer Documentación',
     otherDownloads: 'Otras plataformas y versiones',
     switchArchPrefix: 'Usando',
-    includesNote: 'Incluye aildb-desktop, la CLI y servidor MCP aildb, detección de GPU y descarga opcional del modelo GGUF.',
+    includesNote: 'Incluye aildb-desktop, la CLI y servidor MCP aildb, detección de GPU y descarga opcional de los modelos: textos, imágenes y videos, voz.',
     showcaseLabel: 'Aplicación de Escritorio',
     showcaseTabs: [
       {
         id: 'search',
         label: 'Search',
-        caption: 'Consulta carpetas en lenguaje natural o busca archivos vectoriales. Haz clic en cualquier resultado para ver el contenido completo.',
+        caption: 'Consulta carpetas en lenguaje natural o busca archivos vectoriales. Haz clic en cualquier resultado para previsualizarlo: texto, imagen, celdas de una hoja o el fotograma de una escena de video.',
       },
       {
         id: 'index',
         label: 'Index',
-        caption: 'Configura modelos GGUF, prefijos, límites de fragmentación, grupos y cuantización int8 con progreso en vivo y pausa segura.',
+        caption: 'Configura modelos GGUF, el proyector de un modelo de imágenes, un modelo de voz, prefijos, límites de fragmentación, grupos y cuantización int8 con progreso en vivo y pausa segura.',
       },
       {
         id: 'browser',
@@ -501,22 +501,22 @@ let hits = search::search(&index, &Query {
       {
         icon: 'database',
         title: 'Un único archivo .aildb',
-        body: 'Vectores, metadatos, fragmentos de texto y manifiesto viven en un archivo append-only verificado por CRC-32. Cópialo donde quieras.',
+        body: 'Vectores, metadatos, fragmentos de texto, los archivos originales y el manifiesto viven en un archivo append-only verificado por CRC-32. Cópialo donde quieras.',
       },
       {
         icon: 'layers',
         title: 'Motor llama.cpp integrado',
-        body: 'Calcula embeddings localmente desde archivos GGUF con aceleración automática por CPU, Vulkan, CUDA o Apple Metal.',
+        body: 'Calcula embeddings de textos e imágenes localmente desde archivos GGUF con aceleración por CPU, Vulkan, CUDA o Apple Metal, y escucha la voz con whisper.cpp.',
       },
       {
         icon: 'folder',
         title: 'Indexación integrada con Git',
-        body: 'Rastrea archivos UTF-8 y PDFs de forma incremental con SHA-256, respeta .gitignore y se actualiza automáticamente antes de cada búsqueda.',
+        body: 'Rastrea textos, PDF, Excel y Word, imágenes, grabaciones y videos de forma incremental con SHA-256, respeta .gitignore y se actualiza automáticamente antes de cada búsqueda.',
       },
       {
         icon: 'plug',
         title: 'Servidor MCP nativo',
-        body: 'Conecta cualquier repositorio o carpeta de documentos a Claude Code, Codex u otros agentes de IA vía stdio manteniendo el modelo cargado.',
+        body: 'Conecta cualquier repositorio o carpeta de documentos a Claude Code, Codex u otros agentes de IA vía stdio manteniendo el modelo cargado: recuperación local para RAG, cada pasaje con su fuente.',
       },
       {
         icon: 'search',

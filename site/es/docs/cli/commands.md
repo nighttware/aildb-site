@@ -1,3 +1,8 @@
+---
+title: "Referencia de la CLI de aildb: comandos, salida JSON, estados"
+description: "Todos los comandos de aildb — index, search, build, embed, mcp, devices, check, compact, original — con opciones, salida JSON Lines y estados de salida."
+---
+
 # Referencia de CLI
 
 `aildb` es un único ejecutable. Cada comando imprime **JSON Lines** (un objeto JSON por línea) en `stdout` y nada más. Los errores imprimen una única línea `aildb: <motivo>` en `stderr` y finalizan con un código de salida estructurado.
@@ -7,17 +12,21 @@
 ```text
 aildb build FILE -r RECORDS [-v VECTORS] [-d N] [-m MEASURE] [--int8] [-g [N]]
 aildb search FILE (-q QUERY | -x NUMBERS) [-k N] [-f FILTER]... [-p N | -r SHARE] [-t N] [--no-int8] [--data]
-aildb index DIRECTORY [-m MODEL] [--document-prefix TEXT] [--query-prefix TEXT]
+aildb index DIRECTORY [-m MODEL [--projector FILE]] [--image-tokens N]
+                      [--speech-model FILE]
+                      [--document-prefix TEXT] [--query-prefix TEXT]
                       [--lines N] [--bytes N] [--store on|off] [--groups on|off]
                       [--int8 on|off] [-t N] [--gpu-layers N] [--device NAME]
 aildb search DIRECTORY --text WORDS [--stale] [-k N] [-f FILTER]... [-p N | -r SHARE]
                        [-t N] [--no-int8] [--data] [--gpu-layers N] [--device NAME]
 aildb mcp (-d DIRECTORY [--stale] | -s FILE [-m MODEL [--query-prefix TEXT]])
           [-t N] [--gpu-layers N] [--device NAME]
-aildb embed -m MODEL [-p PREFIX] [--query] [-t N] [--gpu-layers N] [--device NAME] [TEXT]...
+aildb embed -m MODEL [-p PREFIX] [--query] [-t N] [--gpu-layers N] [--device NAME]
+            [--projector FILE] [--image-tokens N] [--image FILE]... [TEXT]...
 aildb devices
 aildb check FILE
 aildb compact FILE
+aildb original FILE PATH -o OUTPUT
 aildb --version
 aildb --help
 ```
@@ -28,7 +37,7 @@ aildb --help
 |---:|---|
 | `0` | Éxito. |
 | `2` | Argumentos inválidos o error de uso (uso enviado a `stderr`). |
-| `3` | Archivo `.aildb` inválido, JSONL corrupto, vector inválido o dimensión incompatible. |
+| `3` | Archivo `.aildb` inválido, JSONL corrupto, vector inválido, dimensión incompatible o una imagen que no se puede leer como tal. |
 | `4` | Error del sistema/I/O: archivo inexistente, permiso denegado, disco lleno o pipe cerrado. |
 | `5` | Contención de bloqueo: otro proceso está escribiendo el mismo índice (`<index>.lock`). |
 | `6` | Durabilidad sin confirmar: el índice se escribió, pero el SO no confirmó la sincronización en disco. |
@@ -47,27 +56,36 @@ aildb --help
 Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`):
 
 ```json
-{"rank":1,"score":0.8731268,"name":"src/store/reader.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/reader.rs","start":41},"data":"..."}
+{"rank":1,"score":0.8731268,"name":"src/store/reader.rs:41-80","fields":{"end":80,"language":"rust","path":"src/store/reader.rs","start":41},"source":{"path":"src/store/reader.rs","format":"text","lines":[41,80]},"data":"..."}
 ```
 
-- `data` solo aparece con `--data` (y es `null` si el índice no guarda texto o no es UTF-8).
+- `source` solo se imprime para un registro de un índice de directorio: el archivo al que pertenece el registro, el formato con el que se leyó y su lugar en él. Consulta [el origen de un resultado](/es/docs/cli/directory-indexing#the-source-of-a-result).
+- `data` solo aparece con `--data` (y es `null` si el índice no guarda texto o no es UTF-8). Una imagen y una escena de vídeo no tienen texto.
 - Las puntuaciones usan la representación decimal más corta que vuelve exactamente al mismo `binary32` IEEE-754.
 
 ### `aildb index`
 
 ```json
-{"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}]}
+{"files":212,"records":1840,"added":2,"changed":1,"removed":0,"unchanged":209,"embedded":31,"passed_over":14,"rebuilt":false,"compacted":false,"git":true,"bytes":6120448,"originals":198,"images_skipped":0,"speech_skipped":0,"transcribed_ms":0,"partial":[{"path":"manuals/pump.pdf","pages":[2,17]}],"skipped":[{"path":"books/2019.xlsx","reason":"it is encrypted with a password, or of the format of Office before 2007"}],"incomplete":[{"path":"films/visit.webm","track":"sound","reason":"its sound is of a codec that is not read: opus"}]}
 ```
 
-`partial` (aildb 0.3.2) lista los PDF del índice con páginas que no se pudieron leer, cada uno con su `path` y los números de esas `pages`; es una lista vacía cuando se leyeron todas las páginas.
+`partial` lista los PDF del índice con páginas que no se pudieron leer, cada uno con su `path` y los números de esas `pages`; es una lista vacía cuando se leyeron todas las páginas. La línea también tiene:
+
+- `originals`: los archivos cuyos bytes guarda el índice.
+- `images_skipped`: las imágenes que quedaron fuera porque el modelo del índice no calcula embeddings de imágenes.
+- `speech_skipped`: las grabaciones y los vídeos que quedaron fuera porque el índice no tiene modelo de voz.
+- `transcribed_ms`: los milisegundos de grabaciones y vídeos que esta ejecución escuchó.
+- `skipped`: los archivos de los que su lector no pudo leer nada, cada uno con su `path` y un `reason`; la ejecución continúa con los demás.
+- `incomplete`: las grabaciones y los vídeos que tienen registros y de los que una pista (`sound` o `pictures`) no se leyó entera, cada uno con el `reason`.
 
 ### `aildb check`
 
 ```json
-{"version":1,"dimension":768,"measure":"cosine","records":1200,"removed":40,"segments":2,"groups":35,"int8":0,"sequence":3,"bytes":3904512,"tail":0,"sections":{"config":212,"manifest":4810}}
+{"version":1,"dimension":768,"measure":"cosine","records":1200,"removed":40,"segments":2,"groups":35,"int8":0,"sequence":3,"bytes":3904512,"tail":0,"sections":{"config":212,"manifest":4810},"attachments":0,"attached":0,"detached":0}
 ```
 
 - `tail` indica bytes posteriores a la última raíz válida dejados por una escritura interrumpida. No constituye un fallo; el siguiente escritor los recorta automáticamente.
+- `attachments` cuenta los archivos cuyos bytes guarda un índice de directorio, `attached` sus bytes, y `detached` los bytes de los adjuntos que el índice ya no nombra, que `compact` libera.
 
 ### `aildb compact`
 
@@ -75,13 +93,21 @@ Una línea por resultado, del más cercano al más lejano (`rank` empieza en `1`
 {"records":1200,"bytes_before":3904512,"bytes_after":3781120}
 ```
 
+### `aildb original`
+
+```json
+{"path":"books/2026.xlsx","bytes":48213,"sha256":"5f2c..."}
+```
+
+`aildb original FILE PATH -o OUTPUT` escribe en `OUTPUT` los bytes que un índice de directorio guarda del archivo `PATH`, tal como era el archivo cuando se crearon sus registros. `FILE` es el archivo `.aildb` o el directorio indexado, y `PATH` es la ruta tal como la tienen los registros. No hace falta que el directorio exista: los bytes salen del índice. Un índice creado con `--store off` no guarda ninguno, y el comando termina con el código `3`.
+
 ### `aildb embed`
 
 ```json
 {"vector":[0.024301,-0.0118,...]}
 ```
 
-Lee argumentos posicionales `TEXT` o una línea por texto desde `stdin`. Devuelve vectores float32 sin normalizar en el orden de entrada.
+Lee argumentos posicionales `TEXT` o una línea por texto desde `stdin`. Devuelve vectores float32 sin normalizar, los textos en su orden. Con `--projector FILE`, el proyector de un modelo que calcula embeddings de imágenes, cada `--image FILE` (PNG o JPEG) también se procesa, en el mismo espacio que los textos. Una línea tiene un vector y nada que diga de qué es, así que solo el orden los distingue: **el vector de cada texto se imprime primero, y después el de cada imagen**, en el orden de las opciones `--image`, estén donde estén en el comando. Con una imagen y ningún `TEXT`, no se lee `stdin`.
 
 ### `aildb devices`
 

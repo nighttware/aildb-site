@@ -1,3 +1,8 @@
+---
+title: "Vistas de aildb-desktop: Search, Index, Browser, Build, MCP"
+description: "Las cinco vistas de aildb-desktop: búsqueda semántica con vista previa de textos, imágenes, hojas y escenas de video, indexación, verificación, build y MCP."
+---
+
 # Guía de Vistas de Escritorio
 
 `aildb-desktop` organiza cada flujo de trabajo en cinco vistas dedicadas en la barra lateral izquierda.
@@ -20,10 +25,13 @@ El lienzo principal de búsqueda conversacional.
   - **Filters (`-f`)**: Uno o más filtros de metadatos (ej. `language=rust`, `path^=src/`).
   - **Recall (`-r`)**: Fracción opcional `(0, 1]` para índices agrupados.
   - **No refresh (`--stale`)**: Omite la comprobación del disco y consulta el `.aildb` actual al instante.
-  - **Least score**: Opcional (0.1.2). Cuando ningún resultado la alcanza, el turno lo dice, y **Show them anyway** lista los resultados por debajo de ella.
-- **Cuánto vale un resultado** (0.1.2): bajo el último turno, una línea nombra el modelo y explica la puntuación — una similitud dentro de un modelo y una colección, no una probabilidad. El turno avisa cuando el índice no se pudo actualizar porque otro proceso lo estaba escribiendo, y un resultado de un PDF con páginas no leídas dice cuáles. La vista previa une las líneas de prosa cortadas, desplaza el código, y tiene **Copy** (el pasaje bajo su archivo y rango de líneas o página) y **Open file**.
-- **Historial** (0.1.2): cada fuente guarda sus preguntas mientras la ventana está abierta; la lista sigue un resultado nuevo solo cuando estás al final; las opciones activas aparecen como etiquetas junto al campo, con un único **Clear**.
-- **Resultados y vista previa**: Cada consulta añade un turno con posición, puntuación, etiquetas de metadatos y extracto. Haz clic en cualquier tarjeta para abrir el contenido completo a la derecha.
+  - **Least score**: Opcional. Cuando ningún resultado la alcanza, el turno lo dice, y **Show them anyway** lista los resultados por debajo de ella.
+- **Cuánto vale un resultado**: bajo el último turno, una línea nombra el modelo y explica la puntuación — una similitud dentro de un modelo y una colección, no una probabilidad. El turno avisa cuando el índice no se pudo actualizar porque otro proceso lo estaba escribiendo, y un resultado de un PDF con páginas no leídas dice cuáles. La vista previa une las líneas de prosa cortadas, desplaza el código, y tiene **Copy** (el pasaje bajo su archivo y rango de líneas o página) y **Open file**.
+- **Historial**: cada fuente guarda sus preguntas mientras la ventana está abierta; la lista sigue un resultado nuevo solo cuando estás al final; las opciones activas aparecen como etiquetas junto al campo, con un único **Clear**.
+- **Resultados y vista previa**: Cada consulta añade un turno con posición, puntuación, el archivo, su lugar y su lenguaje, y un extracto. Haz clic en cualquier tarjeta para abrir o actualizar la vista previa a la derecha.
+- **Una vista previa para cada formato**: el lugar de un resultado es lo que el motor dice del registro — las líneas de un texto, la página de un PDF, la hoja y las celdas de un libro de Excel, el título y los párrafos o las filas de tabla de un documento de Word, el ancho y el alto de una imagen. La vista previa lo dibuja en consecuencia: una imagen ajustada al panel, con **Zoom** y **Fit**; las filas de una hoja o de una tabla como una cuadrícula cuyos encabezados permanecen a la vista; un pasaje de un documento bajo su título. La tarjeta de una imagen la muestra en pequeño a su izquierda. Se leen de la copia del archivo que guarda el índice, así que un índice movido fuera de su directorio las sigue mostrando.
+- **Grabaciones y vídeos**: un resultado tiene un intervalo donde otro tiene líneas — `speech, 0:01:05–0:01:20` con lo que se escuchó como texto, o `scene, 0:02:00–0:02:30` con `frame at 0:02:01`. La vista previa de una escena dibuja su fotograma tal como se muestra el vídeo. Se decodifican todos los fotogramas anteriores, así que el fotograma de una escena tardía de un vídeo largo tarda un rato.
+- **Lo que el índice dejó fuera**: un turno dice cuántas imágenes quedaron fuera porque el modelo no tiene proyector, cuántas grabaciones y vídeos porque el índice no tiene modelo de voz, los archivos que un lector no pudo leer y las pistas que no se leyeron enteras.
 - **Re-ejecución rápida**: Tras cambiar opciones, enviar el compositor vacío vuelve a ejecutar la consulta anterior.
 
 ## 2. Index
@@ -32,18 +40,21 @@ Configura y supervisa la indexación incremental de directorios.
 
 <ThemeImage
   dark="/images/shots/index-dark.png"
+  light="/images/shots/index-light.png"
   alt="Vista Index de aildb-desktop"
-  caption="Vista Index con ajustes del modelo GGUF, parámetros de fragmentación y tabla de estadísticas."
+  caption="Vista Index con ajustes del modelo GGUF, el proyector y el modelo de voz, parámetros de fragmentación y lo que hizo la última ejecución."
 />
 
 - **Embedding Model**: Introduce o pulsa **Browse** para seleccionar un modelo GGUF, además de `Document prefix` y `Query prefix` (ej. `search_document: ` y `search_query: ` para `nomic-embed-text`).
-- **Computed on** (0.1.2): el dispositivo que calcula los embeddings, entre los que encuentra el motor (como los lista `aildb devices`), o el que elija llama.cpp.
-- **Una carpeta sin índice** (0.1.2) se abre en esta vista, ya rellenada con el modelo del instalador o el usado por última vez, con una línea que dice cuál y por qué.
+- **Projector of a model of images** (opcional): con él se indexan las imágenes del directorio y las escenas de sus vídeos, como hace `--projector`.
+- **Model of speech of whisper.cpp** (opcional): con él se indexa lo que se dice en grabaciones y vídeos, como hace `--speech-model`. Mientras se escucha una grabación, la línea de progreso dice cuánto se escuchó, como `1:02:05 heard`.
+- **Computed on**: el dispositivo que calcula los embeddings, entre los que encuentra el motor (como los lista `aildb devices`), o el que elija llama.cpp.
+- **Una carpeta sin índice** se abre en esta vista, ya rellenada con el modelo del instalador o el usado por última vez, con una línea que dice cuál y por qué.
 - **Chunking & Storage**:
   - `Lines per chunk` (por defecto `40`) y `Bytes per chunk` (por defecto `1500`).
   - **Keep text** (`--store`), **Groups** (`--groups`) y **8-bit integers** (`--int8`).
 - **Progreso en vivo y Stop reanudable**: Pulsa **Index directory** para seguir la barra de progreso y los contadores. Pulsar **Stop** detiene limpiamente antes del siguiente lote de 1,024 fragmentos; lo publicado permanece válido en `.aildb` y la siguiente ejecución continúa desde el resto.
-- **Resumen de la ejecución**: Al terminar, la vista dice en frases lo que se hizo (0.1.2): el día de la ejecución, los pasajes y archivos del índice y su tamaño, lo que era nuevo, cambió o desapareció, lo que calculó el modelo, y los PDF con páginas que no se leyeron.
+- **Resumen de la ejecución**: Al terminar, la vista dice en frases lo que se hizo: el día de la ejecución, los pasajes y archivos del índice y su tamaño, lo que era nuevo, cambió o desapareció, lo que calculó el modelo, los PDF con páginas que no se leyeron y los archivos que no se pudieron leer con el porqué, cuánto tiempo escuchó la ejecución, y las pistas de grabaciones y vídeos que no se leyeron enteras.
 
 ## 3. Browser
 
@@ -51,13 +62,14 @@ Verifica la integridad del archivo e inspecciona todos los registros almacenados
 
 <ThemeImage
   dark="/images/shots/browser-dark.png"
+  light="/images/shots/browser-light.png"
   alt="Vista Browser de aildb-desktop"
   caption="Vista Browser mostrando validación CRC-32 completa junto al inspector paginado de registros."
 />
 
 - Ejecuta la misma validación completa que `aildb check`, mostrando dimensión, métrica, registros activos/eliminados, segmentos, grupos, segmentos `int8`, secuencia, bytes, tail y secciones de raíz.
 - Lista registros de **200 en 200** con paginación instantánea sin volver a verificar el archivo.
-- Haz clic en cualquier registro para inspeccionar campos y texto completo, o pulsa **Check file** para revalidar bajo demanda.
+- Haz clic en cualquier registro para inspeccionarlo en la vista previa de la derecha, dibujada como en **Search**: texto, una imagen, celdas, un pasaje o el fotograma de una escena. Pulsa **Check file** para revalidar bajo demanda.
 
 ## 4. Build
 
@@ -65,6 +77,7 @@ Compila archivos `.aildb` portátiles desde vectores precalculados y metadatos J
 
 <ThemeImage
   dark="/images/shots/build-dark.png"
+  light="/images/shots/build-light.png"
   alt="Vista Build de aildb-desktop"
   caption="Vista Build para compilar archivos .aildb a partir de registros JSONL y vectores binary32 opcionales."
 />

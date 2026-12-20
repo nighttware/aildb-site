@@ -1,3 +1,8 @@
+---
+title: "Ejecutar aildb en Docker o Podman"
+description: "Construye la imagen de contenedor de aildb e indexa, busca y sirve MCP en carpetas montadas con Docker o Podman, incluidos hosts con SELinux e imágenes NVIDIA CUDA."
+---
+
 # Docker y Podman
 
 El repositorio `aildb` incluye un `Containerfile` multietapa que compila `aildb` sin requerir Rust en el host y genera una imagen ligera basada en Debian 12 con `git` y el binario `aildb`.
@@ -85,9 +90,9 @@ Construye una imagen con CUDA usando la imagen base de desarrollo de NVIDIA:
 
 ```bash
 make image \
-  FEATURES=llama,cuda \
+  FEATURES=llama,whisper,video,cuda \
   BASE=docker.io/nvidia/cuda:13.3.1-devel-rockylinux8 \
-  TAG=localhost/aildb-cuda:0.3.2
+  TAG=localhost/aildb-cuda:0.4.0
 ```
 
 Ejecuta con acceso GPU mediante NVIDIA Container Toolkit (`--gpus all` en Docker o `--device nvidia.com/gpu=all` en Podman):

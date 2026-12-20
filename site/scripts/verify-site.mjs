@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead } from '../.vitepress/seo.mjs'
 import {
   detectPlatformFromEnv,
   parseRelease,
@@ -165,15 +166,15 @@ test('the releases of the engine are read apart from those of the desktop', () =
     { name: `${name}.sha256`, size: 99, browser_download_url: `https://example/${name}.sha256` },
   ]
   const whole = {
-    tag_name: 'v0.3.2',
-    published_at: '2026-12-14T04:56:20Z',
-    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.3.2',
+    tag_name: 'v0.4.0',
+    published_at: '2026-12-20T02:35:31Z',
+    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.0',
     assets: [
-      ...asset('aildb-0.3.2-x86_64-linux.tar.gz', 3929383),
-      ...asset('aildb-0.3.2-aarch64-linux.tar.gz', 3710880),
-      ...asset('aildb-0.3.2-x86_64-windows.tar.gz', 3132306),
-      ...asset('aildb-0.3.2-aarch64-macos.tar.gz', 4159762),
-      ...asset('aildb-0.3.2-x86_64-macos.tar.gz', 4477058),
+      ...asset('aildb-0.4.0-x86_64-linux.tar.gz', 7689905),
+      ...asset('aildb-0.4.0-aarch64-linux.tar.gz', 6833596),
+      ...asset('aildb-0.4.0-x86_64-windows.tar.gz', 6382215),
+      ...asset('aildb-0.4.0-aarch64-macos.tar.gz', 7135181),
+      ...asset('aildb-0.4.0-x86_64-macos.tar.gz', 7631919),
     ],
   }
   // a version before 0.3.0, which had no archive for three of the platforms
@@ -182,23 +183,23 @@ test('the releases of the engine are read apart from those of the desktop', () =
     assets: [...asset('aildb-0.2.3-x86_64-linux.tar.gz', 221007), ...asset('aildb-0.2.3-x86_64-windows.tar.gz', 256295)],
   }
   const parsed = parseEngineRelease(whole)
-  assert.equal(parsed.version, '0.3.2')
+  assert.equal(parsed.version, '0.4.0')
   for (const pid of PLATFORM_ORDER) {
     assert.ok(parsed.archives[pid], `missing archive for ${pid}`)
     assert.ok(parsed.archives[pid].sha256Url.endsWith('.sha256'))
   }
-  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.3.2-aarch64-macos.tar.gz')
-  assert.equal(parsed.archives['linux-x86_64'].size, 3929383)
+  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.0-aarch64-macos.tar.gz')
+  assert.equal(parsed.archives['linux-x86_64'].size, 7689905)
 
   const draft = { ...whole, tag_name: 'v9.9.9', draft: true }
   assert.deepEqual(
     engineReleases([draft, whole, older]).map((r) => r.tag),
-    ['v0.3.2'],
+    ['v0.4.0'],
   )
   assert.deepEqual(engineReleases(null), [])
 
   // what the page shows when GitHub does not answer is what it would have said
-  const base = 'https://github.com/nighttware/aildb/releases/download/v0.3.2'
+  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.0'
   for (const pid of PLATFORM_ORDER) {
     const { name, size } = parsed.archives[pid]
     assert.deepEqual(FALLBACK_ENGINE_RELEASES[0].archives[pid], {
@@ -217,6 +218,7 @@ test('each release of the desktop names the engine it installs', () => {
     assert.notEqual(engineOfDesktop(rel.version), rel.version)
   }
   assert.equal(engineOfDesktop('v0.1.1'), '0.3.1')
+  assert.equal(engineOfDesktop('0.2.0'), '0.4.0')
   assert.equal(engineOfDesktop('9.9.9'), '')
 })
 
@@ -286,7 +288,9 @@ test('every versioned command of a page names the release of the fixture', () =>
 test('a search that is shown with its result asks for what the result has', () => {
   // `aildb search` prints the text of a passage only with --data: a page that
   // shows a record with `data` after a command without it shows what the
-  // command does not print
+  // command does not print. Since aildb 0.4.0 a record of the index of a
+  // directory has `source` after its fields, and every search that a page
+  // shows with its result is of a directory
   const shown = /```(?:bash|sh)\n((?:(?!```)[\s\S])*?aildb search(?:(?!```)[\s\S])*?)```\s*(?:(?!```|^#)[^\n]*\n)*?```json\n([^\n]+)\n/gm
   const counts = {}
   for (const locale of ['docs', 'pt/docs', 'es/docs']) {
@@ -297,7 +301,7 @@ test('a search that is shown with its result asks for what the result has', () =
       for (const m of text.matchAll(shown)) {
         const [, command, line] = m
         const record = JSON.parse(line)
-        const keys = ['rank', 'score', 'name', 'fields']
+        const keys = ['rank', 'score', 'name', 'fields', 'source']
         if (/(^|\s)--data(\s|$)/.test(command)) keys.push('data')
         assert.deepEqual(Object.keys(record), keys, `${locale}/${file}: ${command.trim().split('\n')[0]}`)
         counts[locale] += 1
@@ -381,4 +385,168 @@ test('the site is served from the root of its domain', async () => {
   assert.equal(config.base, '/')
   const icon = config.head.find(([tag, attrs]) => tag === 'link' && attrs.rel === 'icon')
   assert.equal(icon[1].href, '/favicon.svg')
+})
+
+test('every page has a title and a description of its own', () => {
+  // what a search engine shows of a page: a page without them is shown with
+  // those of the site, the same for every page
+  const front = (file) => {
+    const text = fs.readFileSync(file, 'utf8')
+    const block = /^---\n([\s\S]*?)\n---\n/.exec(text)
+    assert.ok(block, `${file} has no front matter`)
+    const value = (key) => {
+      const line = new RegExp(`^${key}: (.*)$`, 'm').exec(block[1])
+      assert.ok(line, `${file} has no ${key}`)
+      return line[1].startsWith('"') ? JSON.parse(line[1]) : line[1]
+    }
+    return { title: value('title'), description: value('description') }
+  }
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    const titles = new Set()
+    const descriptions = new Set()
+    const pages = walkMarkdown(root)
+    for (const file of pages) {
+      const { title, description } = front(path.join(root, file))
+      assert.ok(title.length >= 20 && title.length <= 65, `${locale}/${file}: a title of ${title.length}`)
+      assert.ok(
+        description.length >= 110 && description.length <= 170,
+        `${locale}/${file}: a description of ${description.length}`,
+      )
+      titles.add(title)
+      descriptions.add(description)
+    }
+    assert.equal(titles.size, pages.length, `${locale}: two pages of one title`)
+    assert.equal(descriptions.size, pages.length, `${locale}: two pages of one description`)
+  }
+})
+
+test('a page says its address, its languages and what a link to it shows', () => {
+  assert.equal(pagePath('index.md'), '/')
+  assert.equal(pagePath('pt/index.md'), '/pt/')
+  assert.equal(pagePath('docs/getting-started/index.md'), '/docs/getting-started/')
+  assert.equal(pagePath('es/docs/cli/commands.md'), '/es/docs/cli/commands')
+
+  const head = seoHead({ relativePath: 'pt/docs/cli/commands.md', title: 'T', description: 'D' })
+  const links = (rel) => head.filter(([tag, attrs]) => tag === 'link' && attrs.rel === rel).map(([, attrs]) => attrs)
+  const meta = (key) => head.find(([tag, attrs]) => tag === 'meta' && (attrs.property ?? attrs.name) === key)?.[1].content
+  assert.deepEqual(links('canonical'), [{ rel: 'canonical', href: `${SITE}/pt/docs/cli/commands` }])
+  assert.deepEqual(
+    links('alternate').map((l) => [l.hreflang, l.href]),
+    [
+      ['en', `${SITE}/docs/cli/commands`],
+      ['pt-BR', `${SITE}/pt/docs/cli/commands`],
+      ['es', `${SITE}/es/docs/cli/commands`],
+      ['x-default', `${SITE}/docs/cli/commands`],
+    ],
+  )
+  assert.equal(meta('og:url'), `${SITE}/pt/docs/cli/commands`)
+  assert.equal(meta('og:title'), 'T')
+  assert.equal(meta('og:description'), 'D')
+  assert.equal(meta('og:locale'), 'pt_BR')
+  assert.equal(meta('og:type'), 'article')
+  assert.equal(meta('twitter:card'), 'summary_large_image')
+  assert.equal(meta('og:image'), SITE + SOCIAL_IMAGE.path)
+  assert.ok(!head.some(([tag]) => tag === 'script'), 'a page of the documentation says nothing of the program')
+
+  // the picture is there, and of the size the head says
+  const png = fs.readFileSync(path.join(siteRoot, 'public', SOCIAL_IMAGE.path))
+  assert.equal(png.readUInt32BE(16), SOCIAL_IMAGE.width)
+  assert.equal(png.readUInt32BE(20), SOCIAL_IMAGE.height)
+
+  // the first page of each language says what the program is, as schema.org writes it
+  for (const locale of LOCALES) {
+    const home = seoHead({ relativePath: `${locale.prefix}index.md`, title: 'T', description: 'D' })
+    const script = home.find(([tag, attrs]) => tag === 'script' && attrs.type === 'application/ld+json')
+    const said = JSON.parse(script[2])
+    assert.equal(said['@type'], 'SoftwareApplication')
+    assert.equal(said.url, `${SITE}/${locale.prefix}`)
+    assert.equal(said.inLanguage, locale.hreflang)
+    assert.equal(home.find(([, attrs]) => attrs.property === 'og:type')[1].content, 'website')
+  }
+})
+
+test('a search engine is given the list of the pages', async () => {
+  const { default: config } = await import('../.vitepress/config.mts')
+  assert.equal(config.sitemap.hostname, SITE)
+  const robots = fs.readFileSync(path.join(siteRoot, 'public/robots.txt'), 'utf8')
+  assert.match(robots, new RegExp(`^Sitemap: ${SITE}/sitemap\\.xml$`, 'm'))
+  assert.doesNotMatch(robots, /^Disallow: \/$/m)
+  // the head of every page is that of seoHead, and a page that is not found is not listed
+  const found = config.transformHead({ pageData: { relativePath: 'index.md' }, title: 'T', description: 'D' })
+  assert.ok(found.some(([tag, attrs]) => tag === 'link' && attrs.rel === 'canonical' && attrs.href === `${SITE}/`))
+  assert.deepEqual(config.transformHead({ pageData: { isNotFound: true, relativePath: '404.md' } }), [
+    ['meta', { name: 'robots', content: 'noindex' }],
+  ])
+  // no element of Open Graph is the same for every page
+  assert.ok(!config.head.some(([tag, attrs]) => tag === 'meta' && String(attrs.property).startsWith('og:')))
+})
+
+test('a picture of the window has an address of its bytes', () => {
+  // a file of `public/` is served under its name, and a browser that kept it
+  // shows the old one after it is drawn again: the pictures are files of the
+  // theme, which the build names with the hash of their bytes
+  const shots = path.join(siteRoot, '.vitepress/theme/shots')
+  const there = new Set(fs.readdirSync(shots))
+  assert.ok(there.size >= 10, `${there.size} pictures`)
+  assert.ok(!fs.existsSync(path.join(siteRoot, 'public/images/shots')), 'pictures in public/')
+  for (const name of ['ThemeImage.vue', 'DesktopShowcase.vue']) {
+    const vue = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components', name), 'utf8')
+    assert.ok(vue.includes('shot('), `${name} does not ask for the address of a picture`)
+    assert.ok(!vue.includes('withBase('), `${name} gives a picture the address it was written with`)
+  }
+  // every picture a page or the first page names is one of them
+  const named = []
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    for (const file of walkMarkdown(root)) {
+      const text = fs.readFileSync(path.join(root, file), 'utf8')
+      assert.doesNotMatch(text, /!\[[^\]]*\]\(\/images\/shots\//, `${locale}/${file}: a picture outside ThemeImage`)
+      for (const m of text.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push([`${locale}/${file}`, m[1]])
+    }
+  }
+  const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
+  for (const m of showcase.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push(['DesktopShowcase.vue', m[1]])
+  assert.ok(named.length >= 30, `${named.length} pictures named`)
+  for (const [where, name] of named) assert.ok(there.has(name), `${where} names ${name}, which is not there`)
+})
+
+test('every picture of the window is shown in the palette of the page', () => {
+  // a page in the light palette with a dark window on it: each picture has
+  // the two files, and whoever draws one names both
+  const shots = path.join(siteRoot, '.vitepress/theme/shots')
+  const there = new Set(fs.readdirSync(shots))
+  for (const name of there) {
+    const pair = name.replace(/-(dark|light)\.png$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.png`)
+    assert.notEqual(pair, name, `${name} says no palette`)
+    assert.ok(there.has(pair), `${name} has no ${pair}`)
+  }
+  let drawn = 0
+  for (const locale of ['docs', 'pt/docs', 'es/docs']) {
+    const root = path.join(siteRoot, ...locale.split('/'))
+    for (const file of walkMarkdown(root)) {
+      const text = fs.readFileSync(path.join(root, file), 'utf8')
+      for (const [block] of text.matchAll(/<ThemeImage\n[\s\S]*?\/>/g)) {
+        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.png"/.exec(block)
+        const light = /light="\/images\/shots\/([\w-]+)-light\.png"/.exec(block)
+        assert.ok(dark && light && dark[1] === light[1], `${locale}/${file}: ${block.split('\n')[1].trim()}`)
+        drawn += 1
+      }
+    }
+  }
+  assert.ok(drawn >= 24, `${drawn} pictures drawn`)
+  const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
+  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.png'/g)].map((m) => m[1])
+  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.png'/g)].map((m) => m[1])
+  assert.equal(darks.length, 5)
+  assert.deepEqual(lights, darks)
+})
+
+test('the releases a page has without the network are those the pages name', () => {
+  // a visitor whose browser does not reach GitHub is offered the first of
+  // each list, and the pages name the versions of `release-fixture.json`
+  const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, 'release-fixture.json'), 'utf8'))
+  assert.equal(FALLBACK_RELEASES[0].version, fixture.desktop)
+  assert.equal(FALLBACK_ENGINE_RELEASES[0].version, fixture.engine)
+  assert.equal(engineOfDesktop(FALLBACK_RELEASES[0].version), fixture.engine)
 })

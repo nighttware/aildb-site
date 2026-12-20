@@ -1,3 +1,8 @@
+---
+title: "Rendimiento de aildb: benchmarks de búsqueda hasta 1M de vectores"
+description: "Latencia medida de la búsqueda de aildb con 10.000, 100.000 y un millón de vectores de 768 dimensiones, exacta y por recall, con poda int8 y grupos IVF."
+---
+
 # Rendimiento y Benchmarks
 
 aildb consigue búsquedas en milisegundos directamente desde disco sin servidor combinando **E/S mapeada en memoria sin copias (`mmap`)**, **poda exacta con enteros de 8 bits (`--int8`)**, **agrupación IVF (`-g`)** y **puntuación multinúcleo** mediante Rayon.
