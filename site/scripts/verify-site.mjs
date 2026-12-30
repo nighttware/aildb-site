@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead } from '../.vitepress/seo.mjs'
+import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead, sourcesOf, withLastChange } from '../.vitepress/seo.mjs'
 import { MARK, iconSvg, markSvg, openedMark, paletteOf } from '../.vitepress/theme/composables/mark.mjs'
 import {
   detectPlatformFromEnv,
@@ -483,6 +483,28 @@ test('a search engine is given the list of the pages', async () => {
   assert.ok(!config.head.some(([tag, attrs]) => tag === 'meta' && String(attrs.property).startsWith('og:')))
 })
 
+test('the list of the pages says when each was changed', () => {
+  // the text of the first page is in the components and not in its file
+  assert.deepEqual(sourcesOf('docs/cli/commands'), ['docs/cli/commands.md'])
+  assert.deepEqual(sourcesOf('https://aildb.org/es/docs/getting-started/'), ['es/docs/getting-started/index.md'])
+  for (const [url, file] of [['', 'index.md'], ['pt/', 'pt/index.md']]) {
+    const files = sourcesOf(url)
+    assert.equal(files[0], file)
+    assert.ok(files.length > 1)
+    for (const f of files) assert.ok(fs.existsSync(path.join(siteRoot, f)), f)
+  }
+  const items = withLastChange([{ url: 'docs/a' }, { url: 'docs/b' }], ([f]) => (f === 'docs/a.md' ? '2026-12-30T00:00:00Z' : ''))
+  assert.deepEqual(items, [{ url: 'docs/a', lastmod: '2026-12-30T00:00:00Z' }, { url: 'docs/b' }])
+  // a checkout of one commit gives every page the time of that commit
+  const deploy = fs.readFileSync(path.join(siteRoot, '../.github/workflows/deploy.yml'), 'utf8')
+  assert.match(deploy, /actions\/checkout@v5\n\s+with:\n\s+fetch-depth: 0/)
+})
+
+test('the lines of the title of the first page are apart in its text', () => {
+  const vue = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/HomePage.vue'), 'utf8')
+  assert.ok(vue.includes('{{ `${line.trim()} ` }}</span>'))
+})
+
 test('a picture of the window has an address of its bytes', () => {
   // a file of `public/` is served under its name, and a browser that kept it
   // shows the old one after it is drawn again: the pictures are files of the
@@ -503,11 +525,11 @@ test('a picture of the window has an address of its bytes', () => {
     for (const file of walkMarkdown(root)) {
       const text = fs.readFileSync(path.join(root, file), 'utf8')
       assert.doesNotMatch(text, /!\[[^\]]*\]\(\/images\/shots\//, `${locale}/${file}: a picture outside ThemeImage`)
-      for (const m of text.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push([`${locale}/${file}`, m[1]])
+      for (const m of text.matchAll(/\/images\/shots\/([\w.-]+\.webp)/g)) named.push([`${locale}/${file}`, m[1]])
     }
   }
   const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
-  for (const m of showcase.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push(['DesktopShowcase.vue', m[1]])
+  for (const m of showcase.matchAll(/\/images\/shots\/([\w.-]+\.webp)/g)) named.push(['DesktopShowcase.vue', m[1]])
   assert.ok(named.length >= 30, `${named.length} pictures named`)
   for (const [where, name] of named) assert.ok(there.has(name), `${where} names ${name}, which is not there`)
 })
@@ -518,7 +540,7 @@ test('every picture of the window is shown in the palette of the page', () => {
   const shots = path.join(siteRoot, '.vitepress/theme/shots')
   const there = new Set(fs.readdirSync(shots))
   for (const name of there) {
-    const pair = name.replace(/-(dark|light)\.png$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.png`)
+    const pair = name.replace(/-(dark|light)\.webp$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.webp`)
     assert.notEqual(pair, name, `${name} says no palette`)
     assert.ok(there.has(pair), `${name} has no ${pair}`)
   }
@@ -528,8 +550,8 @@ test('every picture of the window is shown in the palette of the page', () => {
     for (const file of walkMarkdown(root)) {
       const text = fs.readFileSync(path.join(root, file), 'utf8')
       for (const [block] of text.matchAll(/<ThemeImage\n[\s\S]*?\/>/g)) {
-        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.png"/.exec(block)
-        const light = /light="\/images\/shots\/([\w-]+)-light\.png"/.exec(block)
+        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.webp"/.exec(block)
+        const light = /light="\/images\/shots\/([\w-]+)-light\.webp"/.exec(block)
         assert.ok(dark && light && dark[1] === light[1], `${locale}/${file}: ${block.split('\n')[1].trim()}`)
         drawn += 1
       }
@@ -537,8 +559,8 @@ test('every picture of the window is shown in the palette of the page', () => {
   }
   assert.ok(drawn >= 24, `${drawn} pictures drawn`)
   const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
-  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.png'/g)].map((m) => m[1])
-  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.png'/g)].map((m) => m[1])
+  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.webp'/g)].map((m) => m[1])
+  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.webp'/g)].map((m) => m[1])
   assert.equal(darks.length, 5)
   assert.deepEqual(lights, darks)
 })

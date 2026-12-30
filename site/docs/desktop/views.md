@@ -8,8 +8,8 @@ description: "A tour of the five views of aildb-desktop: semantic search with pr
 ## 1. Search
 
 <ThemeImage
-  dark="/images/shots/search-feed-dark.png"
-  light="/images/shots/search-feed-light.png"
+  dark="/images/shots/search-feed-dark.webp"
+  light="/images/shots/search-feed-light.webp"
   alt="aildb-desktop Search view with document preview"
 />
 
@@ -63,8 +63,8 @@ To repeat the last question with other options, change them and press **Search**
 ## 2. Index
 
 <ThemeImage
-  dark="/images/shots/index-dark.png"
-  light="/images/shots/index-light.png"
+  dark="/images/shots/index-dark.webp"
+  light="/images/shots/index-light.webp"
   alt="aildb-desktop Index view"
 />
 
@@ -83,8 +83,8 @@ At the end, **Last run** says what was indexed and lists the files that could no
 ## 3. Browser
 
 <ThemeImage
-  dark="/images/shots/browser-dark.png"
-  light="/images/shots/browser-light.png"
+  dark="/images/shots/browser-dark.webp"
+  light="/images/shots/browser-light.webp"
   alt="aildb-desktop Browser view"
 />
 
@@ -95,8 +95,8 @@ The records are listed 200 to a page. Click one to see its preview.
 ## 4. Build
 
 <ThemeImage
-  dark="/images/shots/build-dark.png"
-  light="/images/shots/build-light.png"
+  dark="/images/shots/build-dark.webp"
+  light="/images/shots/build-light.webp"
   alt="aildb-desktop Build view"
 />
 
@@ -112,8 +112,8 @@ The new file becomes the active source. The format of the records is in [Custom 
 ## 5. MCP
 
 <ThemeImage
-  dark="/images/shots/mcp-dark.png"
-  light="/images/shots/mcp-light.png"
+  dark="/images/shots/mcp-dark.webp"
+  light="/images/shots/mcp-light.webp"
   alt="aildb-desktop MCP view"
 />
 

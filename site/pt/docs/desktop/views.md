@@ -8,8 +8,8 @@ description: "As cinco telas do aildb-desktop: busca semântica com preview de t
 ## 1. Search
 
 <ThemeImage
-  dark="/images/shots/search-feed-dark.png"
-  light="/images/shots/search-feed-light.png"
+  dark="/images/shots/search-feed-dark.webp"
+  light="/images/shots/search-feed-light.webp"
   alt="Tela Search do aildb-desktop com painel de preview"
 />
 
@@ -63,8 +63,8 @@ Para repetir a última pergunta com outras opções, mude-as e clique em **Searc
 ## 2. Index
 
 <ThemeImage
-  dark="/images/shots/index-dark.png"
-  light="/images/shots/index-light.png"
+  dark="/images/shots/index-dark.webp"
+  light="/images/shots/index-light.webp"
   alt="Tela Index do aildb-desktop"
 />
 
@@ -83,8 +83,8 @@ No fim, **Last run** diz o que foi indexado e lista os arquivos que não puderam
 ## 3. Browser
 
 <ThemeImage
-  dark="/images/shots/browser-dark.png"
-  light="/images/shots/browser-light.png"
+  dark="/images/shots/browser-dark.webp"
+  light="/images/shots/browser-light.webp"
   alt="Tela Browser do aildb-desktop"
 />
 
@@ -95,8 +95,8 @@ Os registros aparecem em páginas de 200. Clique em um para ver o preview.
 ## 4. Build
 
 <ThemeImage
-  dark="/images/shots/build-dark.png"
-  light="/images/shots/build-light.png"
+  dark="/images/shots/build-dark.webp"
+  light="/images/shots/build-light.webp"
   alt="Tela Build do aildb-desktop"
 />
 
@@ -112,8 +112,8 @@ O novo arquivo vira a fonte ativa. O formato dos registros está em [Índices Cu
 ## 5. MCP
 
 <ThemeImage
-  dark="/images/shots/mcp-dark.png"
-  light="/images/shots/mcp-light.png"
+  dark="/images/shots/mcp-dark.webp"
+  light="/images/shots/mcp-light.webp"
   alt="Tela MCP do aildb-desktop"
 />
 

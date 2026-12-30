@@ -128,3 +128,9 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   the bar, and the column of a page takes what the sidebar and the
   outline leave
   ([page](../.agents/knowledge/architecture/identity.md)).
+- [x] What a search engine reads of the site (2026-12-30): the time of
+  the last change of each page in `sitemap.xml`, a space between the
+  lines of the title of the first page, whose words were joined, and
+  the pictures of the window in WebP without loss, 0.9 MB where they
+  were 3.1
+  ([page](../.agents/knowledge/architecture/search-engines.md)).

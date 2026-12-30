@@ -8,8 +8,8 @@ description: "Las cinco vistas de aildb-desktop: búsqueda semántica con vista 
 ## 1. Search
 
 <ThemeImage
-  dark="/images/shots/search-feed-dark.png"
-  light="/images/shots/search-feed-light.png"
+  dark="/images/shots/search-feed-dark.webp"
+  light="/images/shots/search-feed-light.webp"
   alt="Vista Search de aildb-desktop con panel de vista previa"
 />
 
@@ -63,8 +63,8 @@ Para repetir la última pregunta con otras opciones, cámbialas y pulsa **Search
 ## 2. Index
 
 <ThemeImage
-  dark="/images/shots/index-dark.png"
-  light="/images/shots/index-light.png"
+  dark="/images/shots/index-dark.webp"
+  light="/images/shots/index-light.webp"
   alt="Vista Index de aildb-desktop"
 />
 
@@ -83,8 +83,8 @@ Al final, **Last run** dice qué se indexó y lista los archivos que no se pudie
 ## 3. Browser
 
 <ThemeImage
-  dark="/images/shots/browser-dark.png"
-  light="/images/shots/browser-light.png"
+  dark="/images/shots/browser-dark.webp"
+  light="/images/shots/browser-light.webp"
   alt="Vista Browser de aildb-desktop"
 />
 
@@ -95,8 +95,8 @@ Los registros aparecen en páginas de 200. Haz clic en uno para ver su vista pre
 ## 4. Build
 
 <ThemeImage
-  dark="/images/shots/build-dark.png"
-  light="/images/shots/build-light.png"
+  dark="/images/shots/build-dark.webp"
+  light="/images/shots/build-light.webp"
   alt="Vista Build de aildb-desktop"
 />
 
@@ -112,8 +112,8 @@ El nuevo archivo pasa a ser la fuente activa. El formato de los registros está 
 ## 5. MCP
 
 <ThemeImage
-  dark="/images/shots/mcp-dark.png"
-  light="/images/shots/mcp-light.png"
+  dark="/images/shots/mcp-dark.webp"
+  light="/images/shots/mcp-light.webp"
   alt="Vista MCP de aildb-desktop"
 />
 

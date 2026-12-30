@@ -16,8 +16,8 @@ O **`aildb-installer`** instala o aplicativo desktop (`aildb-desktop`) e a linha
 O instalador tem seis etapas:
 
 <ThemeImage
-  dark="/images/shots/installer-welcome-dark.png"
-  light="/images/shots/installer-welcome-light.png"
+  dark="/images/shots/installer-welcome-dark.webp"
+  light="/images/shots/installer-welcome-light.webp"
   alt="Tela inicial do aildb-installer"
 />
 
@@ -38,14 +38,14 @@ O instalador tem seis etapas:
 6. **Install**: Extrai o payload verificado, valida a execução em GPU via `aildb devices` (fazendo rollback seguro para CPU caso a variante de GPU falhe ao iniciar), baixa os modelos escolhidos com retomada de download e permite abrir o `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-cuda-dark.png"
-  light="/images/shots/installer-cuda-light.png"
+  dark="/images/shots/installer-cuda-dark.webp"
+  light="/images/shots/installer-cuda-light.webp"
   alt="Seleção de placa de vídeo com CUDA no aildb-installer"
 />
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  light="/images/shots/installer-models-light.png"
+  dark="/images/shots/installer-models-dark.webp"
+  light="/images/shots/installer-models-light.webp"
   alt="Etapa Models do aildb-installer"
 />
 

@@ -16,8 +16,8 @@ description: "Instala aildb con el instalador guiado: sin administrador, detecci
 El instalador tiene seis pasos:
 
 <ThemeImage
-  dark="/images/shots/installer-welcome-dark.png"
-  light="/images/shots/installer-welcome-light.png"
+  dark="/images/shots/installer-welcome-dark.webp"
+  light="/images/shots/installer-welcome-light.webp"
   alt="Paso de bienvenida de aildb-installer"
 />
 
@@ -38,14 +38,14 @@ El instalador tiene seis pasos:
 6. **Install**: Desempaqueta el paquete verificado, comprueba la ejecución en GPU con `aildb devices` (revirtiendo de forma segura a CPU si la variante GPU falla), descarga los modelos elegidos con reanudación y permite lanzar `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-cuda-dark.png"
-  light="/images/shots/installer-cuda-light.png"
+  dark="/images/shots/installer-cuda-dark.webp"
+  light="/images/shots/installer-cuda-light.webp"
   alt="Selección de tarjeta gráfica con CUDA en aildb-installer"
 />
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  light="/images/shots/installer-models-light.png"
+  dark="/images/shots/installer-models-dark.webp"
+  light="/images/shots/installer-models-light.webp"
   alt="Paso Models de aildb-installer"
 />
 

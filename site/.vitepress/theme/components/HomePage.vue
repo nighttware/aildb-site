@@ -45,7 +45,7 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
     <section class="aildb-container hero">
       <div class="hero-text">
         <h1 class="hero-title">
-          <span v-for="line in heroLines" :key="line">{{ line.trim() }}&#32;</span>
+          <span v-for="line in heroLines" :key="line">{{ `${line.trim()} ` }}</span>
         </h1>
         <p class="hero-subtitle">{{ t.heroSubtitle }}</p>
 

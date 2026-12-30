@@ -16,8 +16,8 @@ description: "Install aildb with the guided installer: no administrator rights, 
 The installer has six steps:
 
 <ThemeImage
-  dark="/images/shots/installer-welcome-dark.png"
-  light="/images/shots/installer-welcome-light.png"
+  dark="/images/shots/installer-welcome-dark.webp"
+  light="/images/shots/installer-welcome-light.webp"
   alt="aildb-installer Welcome step"
 />
 
@@ -38,14 +38,14 @@ The installer has six steps:
 6. **Install**: Unpacks the verified payload, confirms GPU execution via `aildb devices` (rolling back safely to CPU if a GPU build fails to start), fetches the chosen models with resume support, and launches `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-cuda-dark.png"
-  light="/images/shots/installer-cuda-light.png"
+  dark="/images/shots/installer-cuda-dark.webp"
+  light="/images/shots/installer-cuda-light.webp"
   alt="aildb-installer Graphics card selection with CUDA"
 />
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  light="/images/shots/installer-models-light.png"
+  dark="/images/shots/installer-models-dark.webp"
+  light="/images/shots/installer-models-light.webp"
   alt="aildb-installer Models step"
 />
 

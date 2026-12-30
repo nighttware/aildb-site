@@ -64,6 +64,6 @@ since then, and aildb-desktop is to have the same.
 
 - The pages were seen in Chrome alone, on 2026-12-30.
 - The pictures of the window are those that `make shots` of
-  aildb-desktop wrote at `9c5c7a3` of its branch `version-0.3.0`, on
+  aildb-desktop wrote, as PNG, at `9c5c7a3` of its branch `version-0.3.0`, on
   2026-12-30. A change of the window before its release asks for them
   again.

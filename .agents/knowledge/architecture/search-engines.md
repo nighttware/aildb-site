@@ -1,6 +1,6 @@
 ---
 title: What a search engine is told of the site
-last-verified: 2026-12-20
+last-verified: 2026-12-30
 sources:
   - site/.vitepress/seo.mjs
   - site/.vitepress/config.mts
@@ -45,12 +45,21 @@ build writes the list of the pages. The choices wait for review.
 - 2026-12-20 — The first page of each language has an object of
   JSON-LD of the type `SoftwareApplication`. It names no version, so
   that a release changes nothing of it.
+- 2026-12-30 — Each address of `sitemap.xml` has the time of the last
+  commit of its page; the first page, of the components and the texts
+  it is drawn from. The workflow `deploy` checks out every commit for
+  it. Until then there was no time.
+- 2026-12-30 — The pictures of the window are WebP without loss, each
+  pixel that of the PNG `make shots` wrote: 914460 bytes for the
+  sixteen, where they were 3117245.
 
 ## Rejected
 
-- A time of the last change for each address of `sitemap.xml`
-  (`lastUpdated`): it is read from the history of git, and the
-  workflow that publishes checks out one commit.
+- `lastUpdated` of VitePress for the times of `sitemap.xml`: it
+  writes the time on the pages too, and gives the first page that of
+  a file with none of its text.
+- WebP with loss for the pictures of the window: at quality 90 the
+  sixteen are 1.4 MB, where without loss they are 0.9 MB.
 - A picture for each page: the pages of the documentation have none
   that says what the page is, and one drawn for each would be
   forty-eight files to keep.

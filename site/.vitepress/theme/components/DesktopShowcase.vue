@@ -12,24 +12,24 @@ const activeTab = ref<TabId>('search')
 
 const TAB_ASSETS: Record<TabId, { dark: string; light?: string }> = {
   search: {
-    dark: '/images/shots/search-feed-dark.png',
-    light: '/images/shots/search-feed-light.png',
+    dark: '/images/shots/search-feed-dark.webp',
+    light: '/images/shots/search-feed-light.webp',
   },
   index: {
-    dark: '/images/shots/index-dark.png',
-    light: '/images/shots/index-light.png',
+    dark: '/images/shots/index-dark.webp',
+    light: '/images/shots/index-light.webp',
   },
   browser: {
-    dark: '/images/shots/browser-dark.png',
-    light: '/images/shots/browser-light.png',
+    dark: '/images/shots/browser-dark.webp',
+    light: '/images/shots/browser-light.webp',
   },
   build: {
-    dark: '/images/shots/build-dark.png',
-    light: '/images/shots/build-light.png',
+    dark: '/images/shots/build-dark.webp',
+    light: '/images/shots/build-light.webp',
   },
   mcp: {
-    dark: '/images/shots/mcp-dark.png',
-    light: '/images/shots/mcp-light.png',
+    dark: '/images/shots/mcp-dark.webp',
+    light: '/images/shots/mcp-light.webp',
   },
 }
 
