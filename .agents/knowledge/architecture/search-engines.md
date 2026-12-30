@@ -36,10 +36,12 @@ build writes the list of the pages. The choices wait for review.
   the text of the menu stay as they were. A test holds their
   lengths and that no two pages of a language share one.
 - 2026-12-20 — One picture for every link, `images/social.png`, of
-  1200 by 630, drawn by `site/scripts/social-image.py` from the
-  picture of the Search view, with Pillow and the fonts of DejaVu
-  of the machine it is run on. It is committed, and the script is
-  run by hand when that picture changes: the build needs no Python.
+  1200 by 630. It is committed, and is drawn by hand when the mark
+  or the palette changes: the build needs no browser. Since
+  2026-12-30 it is the mark opened beside the name, drawn by
+  `site/scripts/social-image.mjs` with a Chrome of the machine, in
+  the fonts of the site ([identity](identity.md)); until then it was
+  a part of the picture of the Search view.
 - 2026-12-20 — The first page of each language has an object of
   JSON-LD of the type `SoftwareApplication`. It names no version, so
   that a release changes nothing of it.

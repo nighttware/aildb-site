@@ -186,7 +186,7 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
-    ['meta', { name: 'theme-color', content: '#1B1A18' }],
+    ['meta', { name: 'theme-color', content: '#1A1B16' }],
     ['script', {}, langRedirectScript],
   ],
 
@@ -276,7 +276,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: { src: '/favicon.svg', alt: 'aildb' },
+    logo: { light: '/mark-light.svg', dark: '/mark-dark.svg', alt: 'aildb' },
     siteTitle: 'aildb',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/nighttware/aildb-desktop' },

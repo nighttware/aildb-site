@@ -33,11 +33,10 @@ const src = computed(() => {
 }
 
 .aildb-theme-frame {
-  border-radius: 14px;
+  border-radius: 4px;
   overflow: hidden;
   border: 1px solid var(--aildb-border-strong);
   background: var(--aildb-surface);
-  box-shadow: 0 12px 32px var(--aildb-shadow);
 }
 
 .aildb-theme-frame img {
@@ -50,6 +49,5 @@ const src = computed(() => {
   margin-top: 10px;
   font-size: 0.85rem;
   color: var(--aildb-text-secondary);
-  text-align: center;
 }
 </style>

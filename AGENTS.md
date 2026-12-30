@@ -29,7 +29,7 @@ Where things are:
 - `site/.vitepress/config.mts` is the configuration: the address the site is served from, the languages, the menus and the script that takes a first visit to the language of its browser. `site/.vitepress/seo.mjs` is what each page says to a search engine in its head: its canonical address, the same page in the other languages, what a link to it is drawn with and, the first page, what the program is; the configuration asks it for every page and has VitePress write `sitemap.xml`.
 - `site/.vitepress/theme/` draws what VitePress has not: `components/` (the first page, the downloads, the pictures of the window), `i18n/ui.ts` (the texts of those in each language) and `composables/` (the releases of aildb-desktop and those of aildb, asked of GitHub by the browser, each with the list that is shown when it does not answer, and the version of the engine that each release of the desktop installs).
 - `site/.vitepress/theme/shots/` is the pictures of the window and of the installer. They are files of the theme, which `composables/shots.ts` gives the address of, so that the build names each with the hash of its bytes in `/assets/`: a picture that is drawn again has another address, and a browser does not show the one it kept. A page still writes one as `/images/shots/NAME.png`, and a name that is not there fails the build.
-- `site/public/` is what is served as it is, under the name it has: the icon, `robots.txt`, which names the list of the pages, and `images/social.png`, the picture a link to the site is shown with, which `site/scripts/social-image.py` draws.
+- `site/public/` is what is served as it is, under the name it has: the icon and the mark in each palette, the licence of the fonts, `robots.txt`, which names the list of the pages, and `images/social.png`, the picture a link to the site is shown with. The icon, the marks and that picture are written by `node site/scripts/social-image.mjs`, with a Chrome of the machine, from the mark, which is drawn in `site/.vitepress/theme/composables/mark.mjs`, and the palette of `style.css`.
 - `site/scripts/verify-site.mjs` is the tests, and `site/scripts/release-fixture.json` the version of the engine and that of the desktop that the pages are written for: a release changes it and the pages in one commit.
 
 ## Site
@@ -39,6 +39,7 @@ Where things are:
 - A link to a page of the site is written from its root (`/docs/...`), and a component gives one to `withBase`.
 - A page of the documentation begins with front matter that has its `title` and its `description`, in its language: what a search engine shows of it. A title is 20 to 65 characters and a description 110 to 170, and no two pages of a language have the same.
 - A page says what the programs do, and not since which version: no `(aildb 0.4.0)` beside an option and no `Since 0.2.0`. A version is written only where it is a part of a name that is typed or fetched: the file of a release, a tag, an image.
+- A color is one of the palette, a variable `--aildb-*` of `style.css`, and a corner has 4 px at most: no badge and no pill. The decisions are in `.agents/knowledge/architecture/identity.md`.
 - Every test is in `site/scripts/`. No test asks the network: what the site asks of GitHub is given to the test as a value.
 
 ## Rules

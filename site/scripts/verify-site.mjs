@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead } from '../.vitepress/seo.mjs'
+import { MARK, iconSvg, markSvg, openedMark, paletteOf } from '../.vitepress/theme/composables/mark.mjs'
 import {
   detectPlatformFromEnv,
   parseRelease,
@@ -549,4 +550,59 @@ test('the releases a page has without the network are those the pages name', () 
   assert.equal(FALLBACK_RELEASES[0].version, fixture.desktop)
   assert.equal(FALLBACK_ENGINE_RELEASES[0].version, fixture.engine)
   assert.equal(engineOfDesktop(FALLBACK_RELEASES[0].version), fixture.engine)
+})
+
+test('a text is read on what is under it, in both palettes', () => {
+  // the contrast of WCAG 2 for a text of its usual size, 4.5 to 1
+  const css = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/style.css'), 'utf8')
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const contrast = (a, b) => {
+    const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+    return (high + 0.05) / (low + 0.05)
+  }
+  for (const selector of [':root', '.dark']) {
+    const colors = paletteOf(css, selector)
+    const pairs = [['accent-text', 'accent'], ['accent-text', 'accent-hover'], ['text', 'surface-hover'], ['text-secondary', 'surface-hover']]
+    for (const text of ['text', 'text-secondary', 'text-muted', 'accent']) {
+      for (const under of ['canvas', 'sidebar', 'surface', 'surface-alt']) pairs.push([text, under])
+    }
+    for (const [text, under] of pairs) {
+      const found = contrast(colors[text], colors[under])
+      assert.ok(found >= 4.5, `${selector}: ${text} on ${under} is ${found.toFixed(2)}`)
+    }
+  }
+})
+
+test('the mark is one drawing wherever it is shown', async () => {
+  const css = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/style.css'), 'utf8')
+  const light = paletteOf(css, ':root')
+  const dark = paletteOf(css, '.dark')
+  const file = (name) => fs.readFileSync(path.join(siteRoot, 'public', name), 'utf8')
+  assert.equal(file('mark-light.svg'), markSvg(MARK, light.accent))
+  assert.equal(file('mark-dark.svg'), markSvg(MARK, dark.accent))
+  assert.equal(file('favicon.svg'), iconSvg(light.accent, dark.accent))
+  // opened, it has a layer for each thing that is named
+  assert.deepEqual(openedMark(['a', 'b', 'c']).layers.map((l) => l.label), ['a', 'b', 'c'])
+  // and the browser draws its own bar in the canvas of the page
+  const { default: config } = await import('../.vitepress/config.mts')
+  const bar = config.head.find(([, attrs]) => attrs.name === 'theme-color')
+  assert.equal(bar[1].content, dark.canvas)
+})
+
+test('no component has a color of its own or the shape of a pill', () => {
+  const dir = path.join(siteRoot, '.vitepress/theme/components')
+  for (const name of fs.readdirSync(dir)) {
+    const vue = fs.readFileSync(path.join(dir, name), 'utf8')
+    const style = vue.slice(vue.indexOf('<style'))
+    if (!vue.includes('<style')) continue
+    assert.doesNotMatch(style, /#[0-9a-fA-F]{3,8}\b|rgba?\(/, `${name}: a color that is not of the palette`)
+    for (const [, radius] of style.matchAll(/border-radius:\s*(\d+)px/g)) {
+      assert.ok(Number(radius) <= 4, `${name}: a corner of ${radius}px`)
+    }
+  }
 })

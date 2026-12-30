@@ -105,3 +105,10 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   0.2.0 (2026-12-20), with the bytes that GitHub lists of its
   release, which was published that day; a test holds that the first
   of each list is the version the pages name.
+- [x] An identity of its own (2026-12-30): a mark, a palette, the
+  fonts Fira served from the site, and the first page, the downloads
+  and the documentation drawn with lines in the place of cards and
+  badges. Tests hold the contrast of the palette, that the mark is
+  one drawing in every file, and that no component has a color of its
+  own or a pill
+  ([page](../.agents/knowledge/architecture/identity.md)).

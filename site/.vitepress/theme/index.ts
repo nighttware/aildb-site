@@ -1,6 +1,13 @@
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import type { Theme } from 'vitepress'
 import { watch } from 'vue'
+// Fira Sans and Fira Mono, served from here: a page asks no other site for them
+import '@fontsource/fira-sans/latin-400.css'
+import '@fontsource/fira-sans/latin-500.css'
+import '@fontsource/fira-sans/latin-ext-400.css'
+import '@fontsource/fira-sans/latin-ext-500.css'
+import '@fontsource/fira-mono/latin-400.css'
+import '@fontsource/fira-mono/latin-500.css'
 import './style.css'
 
 import BrandIcon from './components/BrandIcon.vue'

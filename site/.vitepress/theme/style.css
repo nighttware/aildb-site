@@ -1,25 +1,26 @@
-/* Warm minimalist theme palette mirrored directly from src/theme.rs */
+/* The palette of aildb: burnt amber on warm neutrals that lean to green. The
+   names are those of `src/theme.rs` of aildb-desktop. A test holds that each
+   text is read on what is under it. */
 
 :root {
-  --aildb-canvas: #FAF9F5;
-  --aildb-sidebar: #F2F0E8;
-  --aildb-surface: #FFFFFF;
-  --aildb-surface-alt: #F5F3EC;
-  --aildb-surface-hover: #EAE6DC;
-  --aildb-border: #E4DFD4;
-  --aildb-border-strong: #CCC5B8;
-  --aildb-text: #1C1B19;
-  --aildb-text-secondary: #635E56;
-  --aildb-text-muted: #958F86;
-  --aildb-accent: #C6613F;
-  --aildb-accent-hover: #B45333;
-  --aildb-accent-soft: rgba(198, 97, 63, 0.11);
-  --aildb-accent-text: #FFFFFF;
-  --aildb-success: #2E7D52;
-  --aildb-success-soft: rgba(46, 125, 82, 0.11);
-  --aildb-danger: #C23B3B;
-  --aildb-danger-soft: rgba(194, 59, 59, 0.10);
-  --aildb-shadow: rgba(28, 27, 25, 0.08);
+  --aildb-canvas: #F1F1E8;
+  --aildb-sidebar: #E5E5D8;
+  --aildb-surface: #FBFBF5;
+  --aildb-surface-alt: #EAEADF;
+  --aildb-surface-hover: #DBDBCB;
+  --aildb-border: #D2D2C1;
+  --aildb-border-strong: #9B9B86;
+  --aildb-text: #1F1F17;
+  --aildb-text-secondary: #505045;
+  --aildb-text-muted: #616154;
+  --aildb-accent: #835500;
+  --aildb-accent-hover: #6A4400;
+  --aildb-accent-soft: rgba(131, 85, 0, 0.12);
+  --aildb-accent-text: #FFFBEF;
+  --aildb-success: #2B6A48;
+  --aildb-success-soft: rgba(43, 106, 72, 0.12);
+  --aildb-danger: #A92A2A;
+  --aildb-danger-soft: rgba(169, 42, 42, 0.12);
 
   /* VitePress token mapping (Light) */
   --vp-c-bg: var(--aildb-canvas);
@@ -41,8 +42,8 @@
   --vp-c-brand-3: var(--aildb-accent);
   --vp-c-brand-soft: var(--aildb-accent-soft);
 
-  --vp-sidebar-bg-color: var(--aildb-sidebar);
-  --vp-nav-bg-color: rgba(250, 249, 245, 0.88);
+  --vp-sidebar-bg-color: var(--aildb-canvas);
+  --vp-nav-bg-color: var(--aildb-canvas);
   --vp-code-block-bg: var(--aildb-surface-alt);
   --vp-code-tab-bg: var(--aildb-surface-alt);
   --vp-code-copy-code-bg: var(--aildb-surface);
@@ -53,36 +54,38 @@
   --vp-custom-block-tip-bg: var(--aildb-success-soft);
   --vp-custom-block-tip-text: var(--aildb-text);
 
+  --vp-button-brand-bg: var(--aildb-accent);
+  --vp-button-brand-text: var(--aildb-accent-text);
+
   --vp-custom-block-info-border: var(--aildb-border-strong);
   --vp-custom-block-info-bg: var(--aildb-surface-alt);
 
   --vp-custom-block-warning-border: var(--aildb-accent);
   --vp-custom-block-warning-bg: var(--aildb-accent-soft);
 
-  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --vp-font-family-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --vp-font-family-base: "Fira Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --vp-font-family-mono: "Fira Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 .dark {
-  --aildb-canvas: #1B1A18;
-  --aildb-sidebar: #141312;
-  --aildb-surface: #24221F;
-  --aildb-surface-alt: #2B2824;
-  --aildb-surface-hover: #312E29;
-  --aildb-border: #34312C;
-  --aildb-border-strong: #4A453E;
-  --aildb-text: #EEECE7;
-  --aildb-text-secondary: #A9A39B;
-  --aildb-text-muted: #767068;
-  --aildb-accent: #D97757;
-  --aildb-accent-hover: #E28769;
-  --aildb-accent-soft: rgba(217, 119, 87, 0.16);
-  --aildb-accent-text: #FFFFFF;
-  --aildb-success: #6BBF8A;
-  --aildb-success-soft: rgba(107, 191, 138, 0.14);
-  --aildb-danger: #E06C6C;
-  --aildb-danger-soft: rgba(224, 108, 108, 0.14);
-  --aildb-shadow: rgba(0, 0, 0, 0.34);
+  --aildb-canvas: #1A1B16;
+  --aildb-sidebar: #12130F;
+  --aildb-surface: #23241E;
+  --aildb-surface-alt: #2B2D25;
+  --aildb-surface-hover: #35372D;
+  --aildb-border: #393B31;
+  --aildb-border-strong: #5C5F4E;
+  --aildb-text: #EDEDE2;
+  --aildb-text-secondary: #B5B6A5;
+  --aildb-text-muted: #989986;
+  --aildb-accent: #DFA63C;
+  --aildb-accent-hover: #EDBB5E;
+  --aildb-accent-soft: rgba(223, 166, 60, 0.16);
+  --aildb-accent-text: #221900;
+  --aildb-success: #7CC79B;
+  --aildb-success-soft: rgba(124, 199, 155, 0.16);
+  --aildb-danger: #F08A8A;
+  --aildb-danger-soft: rgba(240, 138, 138, 0.16);
 
   /* VitePress token mapping (Dark) */
   --vp-c-bg: var(--aildb-canvas);
@@ -104,8 +107,8 @@
   --vp-c-brand-3: var(--aildb-accent);
   --vp-c-brand-soft: var(--aildb-accent-soft);
 
-  --vp-sidebar-bg-color: var(--aildb-sidebar);
-  --vp-nav-bg-color: rgba(27, 26, 24, 0.88);
+  --vp-sidebar-bg-color: var(--aildb-canvas);
+  --vp-nav-bg-color: var(--aildb-canvas);
   --vp-code-block-bg: var(--aildb-surface-alt);
   --vp-code-tab-bg: var(--aildb-surface-alt);
   --vp-code-copy-code-bg: var(--aildb-surface);
@@ -113,160 +116,276 @@
   --vp-code-copy-code-border-color: var(--aildb-border);
 }
 
-/* Navbar polish */
-.VPNavBar {
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--aildb-border);
+/* Two weights are served, 400 and 500: a heavier one is not made up. */
+:root {
+  font-synthesis-weight: none;
+}
+
+h1, h2, h3, h4, h5, h6, strong, b, th {
+  font-weight: 500;
+}
+
+/* The bar at the top */
+.VPNavBar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 1px;
+  background: var(--aildb-border);
+}
+
+.VPNavBar .divider {
+  display: none;
 }
 
 .VPNavBarTitle .title {
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-bottom: 0 !important;
 }
 
 .VPNavBarTitle .logo {
-  height: 22px;
-  margin-right: 8px;
+  height: 26px;
+  margin-right: 10px;
 }
 
-/* Docs polish */
+.VPNavBarSearch .DocSearch-Button,
+.VPLocalSearchBox .shell,
+.VPLocalSearchBox .search-bar,
+.VPLocalSearchBox .result,
+.VPMenu,
+.VPMenuLink .link {
+  border-radius: 3px;
+}
+
+/* The menu of the documentation: the page that is open is the one that is
+   filled, as the view that is open is in the window. */
+.VPSidebar .VPSidebarItem.level-1 .item {
+  border-radius: 3px;
+  margin: 0 -10px;
+  padding: 0 10px;
+}
+
+.VPSidebar .VPSidebarItem.level-0 > .item .text {
+  font-weight: 500;
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item {
+  background: var(--aildb-surface-hover);
+}
+
+.VPSidebar .VPSidebarItem.level-1.is-active > .item .link > .text {
+  font-weight: 500;
+  color: var(--aildb-text);
+}
+
+/* The documentation */
+.vp-doc h1 {
+  font-size: 38px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc strong {
+  font-weight: 500;
+}
+
+.vp-doc div[class*='language-'],
+.vp-doc .custom-block,
+.vp-code-group .tabs {
+  border-radius: 4px;
+}
+
 .vp-doc div[class*='language-'] {
   border: 1px solid var(--aildb-border);
-  border-radius: 10px;
 }
 
-/* A table wider than the column of the page is scrolled sideways, as the
-   default theme has it: `overflow: hidden` would cut its last columns away. */
+.vp-doc .custom-block-title {
+  font-weight: 500;
+}
+
+/* A table is lines, with no box. One wider than the column of the page is
+   scrolled sideways, as the default theme has it: `overflow: hidden` would
+   cut its last columns away. */
 .vp-doc table {
-  border-radius: 10px;
   overflow-x: auto;
+}
+
+.vp-doc tr,
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+  border-top: 1px solid var(--aildb-border);
+}
+
+.vp-doc thead tr {
+  border-top: 0;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+  padding: 11px 18px 11px 0;
+}
+
+.vp-doc th {
+  background: transparent;
+  font-weight: 400;
+  color: var(--aildb-text-secondary);
 }
 
 .vp-doc :not(pre) > code {
   background: var(--aildb-surface-alt);
-  border: 1px solid var(--aildb-border);
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: 3px;
+  padding: 2px 5px;
   color: var(--aildb-text);
 }
 
-/* Shared custom layout utilities matching aildb-desktop */
+.vp-doc a > code {
+  color: var(--aildb-accent);
+}
+
+.VPDocFooter .pager-link {
+  border-radius: 3px;
+}
+
+/* What the first page and the downloads share */
 .aildb-home {
   color: var(--aildb-text);
   background: var(--aildb-canvas);
 }
 
 .aildb-container {
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 40px;
 }
 
 .aildb-section {
-  padding: 72px 0;
+  padding: 88px 0;
   border-top: 1px solid var(--aildb-border);
 }
 
-.aildb-section-header {
-  max-width: 680px;
-  margin: 0 auto 40px;
-  text-align: center;
+.aildb-section-alt {
+  background: var(--aildb-sidebar);
+}
+
+/* a heading at the left and what it is of at its right */
+.aildb-split {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 40px 72px;
 }
 
 .aildb-section-header h2 {
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  margin: 0 0 12px;
-  color: var(--aildb-text);
+  margin: 0;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .aildb-section-header p {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--aildb-text-secondary);
-  margin: 0;
-}
-
-/* Pills & Badges */
-.aildb-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  background: var(--aildb-surface-alt);
-  border: 1px solid var(--aildb-border);
+  margin: 14px 0 0;
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 25px;
   color: var(--aildb-text-secondary);
 }
 
-.aildb-pill-accent {
-  background: var(--aildb-accent-soft);
-  border-color: transparent;
+.aildb-link {
   color: var(--aildb-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.aildb-pill-success {
-  background: var(--aildb-success-soft);
-  border-color: transparent;
-  color: var(--aildb-success);
+.aildb-link:hover {
+  color: var(--aildb-accent-hover);
 }
 
-/* Buttons matching theme::accent_button and theme::secondary_button */
 .aildb-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 9px;
-  padding: 11px 20px;
-  border-radius: 10px;
-  font-size: 0.94rem;
-  font-weight: 550;
-  line-height: 1.2;
-  text-decoration: none !important;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--aildb-border-strong);
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--aildb-text);
+  text-decoration: none;
+}
+
+.aildb-btn:hover {
+  background: var(--aildb-surface-hover);
 }
 
 .aildb-btn-accent {
   background: var(--aildb-accent);
-  color: var(--aildb-accent-text) !important;
+  border-color: var(--aildb-accent);
+  color: var(--aildb-accent-text);
 }
 
 .aildb-btn-accent:hover {
   background: var(--aildb-accent-hover);
-}
-
-.aildb-btn-secondary {
-  background: var(--aildb-surface);
-  color: var(--aildb-text) !important;
-  border-color: var(--aildb-border);
-}
-
-.aildb-btn-secondary:hover {
-  background: var(--aildb-surface-hover);
-  border-color: var(--aildb-border-strong);
-}
-
-.aildb-btn-sm {
-  padding: 7px 13px;
-  font-size: 0.84rem;
-  border-radius: 9px;
-}
-
-.aildb-card {
-  background: var(--aildb-surface);
-  border: 1px solid var(--aildb-border);
-  border-radius: 12px;
-  padding: 20px;
+  border-color: var(--aildb-accent-hover);
 }
 
 .aildb-mono {
   font-family: var(--vp-font-family-mono);
+}
+
+/* the views of a block, by their names: the one that is open is underlined */
+.aildb-tabs {
+  display: flex;
+  gap: 0 26px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.aildb-tab {
+  flex-shrink: 0;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  color: var(--aildb-text-secondary);
+}
+
+.aildb-tab:hover {
+  color: var(--aildb-text);
+}
+
+.aildb-tab.active {
+  border-bottom-color: var(--aildb-accent);
+  font-weight: 500;
+  color: var(--aildb-text);
+}
+
+:is(.aildb-home, .dl-root) :is(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--aildb-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .aildb-container {
+    padding: 0 24px;
+  }
+
+  .aildb-section {
+    padding: 52px 0;
+  }
+
+  .aildb-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Subtle scrollbars, as theme::subtle_scrollable of aildb-desktop draws them
@@ -281,7 +400,7 @@
 }
 ::-webkit-scrollbar-thumb {
   background: var(--aildb-border);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
