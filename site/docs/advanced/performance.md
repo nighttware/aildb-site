@@ -18,7 +18,7 @@ A search maps the index from disk and scores the vectors on every core. Two opti
 
 ## Measured search benchmarks (`make bench`)
 
-All figures below were measured directly by `make bench` (`benches/search.rs`) on **2026-12-06** at revision `f68a310` with `rustc 1.99.0` on a **12th Gen Intel Core i7-12700H** (20 threads, 61 GB RAM, Linux), measure `cosine`, `D = 768` dimensions, `k = 10`, 200 warm queries (half near data centers, half uniform random).
+All figures below were measured directly by `make bench` (`benches/search.rs`) at revision `f68a310` with `rustc 1.99.0` on a **12th Gen Intel Core i7-12700H** (20 threads, 61 GB RAM, Linux), measure `cosine`, `D = 768` dimensions, `k = 10`, 200 warm queries (half near data centers, half uniform random).
 
 ### 1,000,000 records × 768 dimensions
 

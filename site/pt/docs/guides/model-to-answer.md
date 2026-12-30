@@ -82,7 +82,7 @@ Qualquer modelo que gera texto pode receber os mesmos trechos. O repositório do
 3. entrega os quatro trechos mais próximos ao `llama-completion` do llama.cpp;
 4. confere se cada resposta cita o trecho certo ou, sem evidência, é apenas "não sei".
 
-Com o Qwen3-4B (4 bits) como gerador no processador, em um Intel Core i7-12700H com uma NVIDIA GeForce RTX 3050 Laptop GPU de 4 GB (`docs/evaluation.md` do aildb, 2026-12-15):
+Com o Qwen3-4B (4 bits) como gerador no processador, em um Intel Core i7-12700H com uma NVIDIA GeForce RTX 3050 Laptop GPU de 4 GB (`docs/evaluation.md` do aildb):
 
 | Modelo de embedding | A busca achou o trecho de | Respostas que seguiram as instruções | Uma busca | Uma geração |
 |---|---|---|---|---|

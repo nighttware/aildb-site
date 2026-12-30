@@ -82,7 +82,7 @@ Cualquier modelo que genere texto puede recibir los mismos pasajes. El repositor
 3. entrega los cuatro pasajes más cercanos a `llama-completion` de llama.cpp;
 4. comprueba que cada respuesta cite el pasaje correcto o, sin evidencia, sea solo "no lo sé".
 
-Con Qwen3-4B (4 bits) como generador en el procesador, en un Intel Core i7-12700H con una NVIDIA GeForce RTX 3050 Laptop GPU de 4 GB (`docs/evaluation.md` de aildb, 2026-12-15):
+Con Qwen3-4B (4 bits) como generador en el procesador, en un Intel Core i7-12700H con una NVIDIA GeForce RTX 3050 Laptop GPU de 4 GB (`docs/evaluation.md` de aildb):
 
 | Modelo de embeddings | La búsqueda encontró el pasaje de | Respuestas que siguieron las instrucciones | Una búsqueda | Una generación |
 |---|---|---|---|---|

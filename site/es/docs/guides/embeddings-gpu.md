@@ -18,7 +18,7 @@ Funciona cualquier modelo GGUF de embeddings soportado por `llama.cpp`. `aildb-i
 
 Los dos son Apache-2.0. El SHA-256 de cada uno, en el orden de la tabla: `d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac` y `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`.
 
-Qwen3-Embedding encuentra más y tarda más, por eso se ofrece donde calcula una tarjeta gráfica. En la evaluación del motor, 24 preguntas en portugués escritas con otras palabras que las del texto (`docs/evaluation.md` de aildb, 2026-12-15):
+Qwen3-Embedding encuentra más y tarda más, por eso se ofrece donde calcula una tarjeta gráfica. En la evaluación del motor, 24 preguntas en portugués escritas con otras palabras que las del texto (`docs/evaluation.md` de aildb):
 
 | Modelo | Encontró en el primer lugar | Encontró entre los diez primeros | Una consulta en el procesador |
 |---|---|---|---|
@@ -117,7 +117,7 @@ aildb index ~/src/project
 
 ## Tiempos medidos: GPU vs CPU
 
-Medido el **2026-12-06** (`time`, Intel Core i7-12700H de 20 hilos + NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, Linux, indexando una copia de `docs/` y `src/` en la revisión `a0d3c3b`, 55 archivos / 381 fragmentos, `nomic-embed-text v1.5`):
+Medido con `time` (Intel Core i7-12700H de 20 hilos + NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, Linux, indexando una copia de `docs/` y `src/` en la revisión `a0d3c3b`, 55 archivos / 381 fragmentos, `nomic-embed-text v1.5`):
 
 | Build y Dispositivo | Tiempo (381 fragmentos) | Notas |
 |---|---|---|

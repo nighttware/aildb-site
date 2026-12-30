@@ -18,7 +18,7 @@ Uma busca mapeia o índice do disco e pontua os vetores em todos os núcleos. Du
 
 ## Benchmarks medidos (`make bench`)
 
-Todos os números abaixo foram medidos diretamente por `make bench` (`benches/search.rs`) em **2026-12-06**, revisão `f68a310`, `rustc 1.99.0`, em um **12th Gen Intel Core i7-12700H** (20 threads, 61 GB RAM, Linux), métrica `cosine`, `D = 768` dimensões, `k = 10`, 200 consultas warm (metade próxima aos centros, metade aleatória uniforme).
+Todos os números abaixo foram medidos diretamente por `make bench` (`benches/search.rs`), revisão `f68a310`, `rustc 1.99.0`, em um **12th Gen Intel Core i7-12700H** (20 threads, 61 GB RAM, Linux), métrica `cosine`, `D = 768` dimensões, `k = 10`, 200 consultas warm (metade próxima aos centros, metade aleatória uniforme).
 
 ### 1.000.000 de registros × 768 dimensões
 
