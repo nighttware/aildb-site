@@ -10,13 +10,12 @@ description: "How the aildb-desktop window is laid out, how folders and .aildb f
 ## Startup & layout
 
 - **Always starts on Search**: Whether or not a target is selected, the window opens on the **Search** view so you can begin typing immediately.
-- **Quick path entry**: When no source is active, pasting a valid directory or `.aildb` file path into the composer opens it directly.
+- **Quick path entry**: When no source is active, pasting a valid directory or `.aildb` file path into the field of the question opens it directly.
 - **Collapsible sidebar**: Toggle the left sidebar from the top bar. It holds:
-  - **New search** button to reset the conversational search feed.
-  - **SOURCES** list with icon actions to open a folder dialog, open an `.aildb` file dialog, or enter a path inline.
-  - **TOOLS** switcher for the five views: `Search`, `Index`, `Browser`, `Build`, and `MCP`.
-  - **Theme toggle** at the footer to switch between warm **Dark mode** and **Light mode**.
-- **Top bar**: Displays the active source breadcrumb, a compact status pill (`Working`, `Done`, or `Failed`), and a quick **New search** icon once a session has turns.
+  - **Tools**: the five views, `Search`, `Index`, `Browser`, `Build`, and `MCP`.
+  - **Sources**: the folders and files that are open, with icon actions to open a folder dialog, open an `.aildb` file dialog, or enter a path inline.
+  - **Theme switch** at the bottom, between **Dark mode** and **Light mode**, over the versions of the window and of the engine.
+- **Top bar**: The name and the path of the active source, and at the right what is being done or how it ended. When something fails, the whole reason is written under the bar.
 
 ## Managing sources
 
@@ -48,6 +47,7 @@ While an indexing or build job is running, buttons that launch conflicting work 
 - All **pinned** targets plus the **12 most recently opened** unpinned targets.
 - The active target path and UI theme (`light: true | false`).
 - An optional default `model` entry (`file`, `document_prefix`, `query_prefix`, and where the installer wrote them `name` and `card`) written by `aildb-installer` for the model it fetched or was given. It also has `projector`, the projector of a model that embeds images, and `speech_model`, the speech model the installer fetched.
+- `still`: write `"still": true` by hand to keep the light from passing over the words of a running job and over the theme switch. The window has no control for it.
 - `last`, the model and prefixes of the directory indexed last, and `device`, the device chosen in **Index**.
   - For a directory without an index yet, the **Index** view pre-fills its inputs from `model` (if the model file still exists on disk) and otherwise from `last`, and says which of the two it is.
   - For a directory that already has a `.aildb` index, the **Index** view displays the configuration stored inside that index instead.

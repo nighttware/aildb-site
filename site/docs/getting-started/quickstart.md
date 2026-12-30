@@ -17,9 +17,9 @@ Go from zero to local semantic search and MCP agent integration in five minutes.
    - To index pictures and the scenes of videos, name the projector of a model that embeds images; to index what is said in recordings and videos, name a `whisper.cpp` speech model. The installer fills in both when you ask for them in its **Models** step.
    - Click **Index directory** and watch live progress as files are chunked and embedded into `YOUR_FOLDER/.aildb`.
 4. **Search in plain words**: Return to **Search**, type a question (for example `"how does crash recovery work?"`), and press Enter.
-   - Click any result card to open the preview panel on the right: the text of a passage, a picture, the cells of a sheet, a passage of a Word document, or the frame of a video scene.
+   - Click any result to open the preview panel on the right: the text of a passage, a picture, the cells of a sheet, a passage of a Word document, or the frame of a video scene.
    - Open **Options** inside the composer to adjust the result limit (`-k`), add metadata filters (e.g. `language=rust`), set a `recall` target, or toggle `No refresh`.
-5. **Connect an AI agent**: Switch to the **MCP** tab in the sidebar and click **Copy** on the **Claude Code**, **Codex**, or **JSON (`mcpServers`)** card.
+5. **Connect an AI agent**: Switch to the **MCP** tab in the sidebar and click **Copy** on the **Claude Code**, **Codex**, or **JSON (`mcpServers`)** snippet.
 
 ## Path B: Command Line
 

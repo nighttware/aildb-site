@@ -112,3 +112,8 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   one drawing in every file, and that no component has a color of its
   own or a pill
   ([page](../.agents/knowledge/architecture/identity.md)).
+- [x] The pictures of the window and of the installer as they are in
+  aildb-desktop 0.3.0 (2026-12-30): the sixteen that `make shots`
+  wrote there at `9c5c7a3`, and the pages that tell of the window in
+  the three languages, which named its status pill, its cards and its
+  conversation.

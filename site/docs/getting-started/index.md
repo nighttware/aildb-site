@@ -30,7 +30,7 @@ Nothing from the storage or embedding engine is duplicated in `aildb-desktop`: t
 
 ## Four ways to use aildb
 
-- **Desktop App (`aildb-desktop`)**: Search folders in natural language with a conversational canvas and a preview of each result — text, a picture, the cells of a sheet, a passage of a document, or the frame of a video scene — configure and monitor indexing, browse and verify `.aildb` files, build custom vector indexes, and copy MCP snippets in one click.
+- **Desktop App (`aildb-desktop`)**: Search folders in natural language with a preview of each result — text, a picture, the cells of a sheet, a passage of a document, or the frame of a video scene — configure and monitor indexing, browse and verify `.aildb` files, build custom vector indexes, and copy MCP snippets in one click.
 - **Command Line (`aildb`)**: Scriptable JSON Lines commands (`index`, `search`, `build`, `embed`, `devices`, `check`, `compact`, `original`) designed for Unix pipelines and CI automation.
 - **MCP Server (`aildb mcp`)**: Expose any indexed folder or vector snapshot as a local `search` tool for AI coding agents such as **Claude Code** and **Codex** over standard I/O.
 - **Rust Library (`aildb`)**: Embed local vector search, directory indexing, and GGUF embedding directly inside your own Rust 2024 applications.

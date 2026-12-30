@@ -10,17 +10,16 @@ O `aildb-desktop` é um aplicativo desktop nativo construído com `iced`. Ele co
 ## Inicialização e layout
 
 - **Abre sempre em Search**: Com ou sem fonte selecionada, o aplicativo abre na tela **Search** pronto para digitar.
-- **Abertura rápida por caminho**: Quando não há nenhuma fonte selecionada, colar o caminho de uma pasta ou arquivo `.aildb` no composer abre o alvo diretamente.
+- **Abertura rápida por caminho**: Quando não há nenhuma fonte selecionada, colar o caminho de uma pasta ou arquivo `.aildb` no campo da pergunta abre o alvo diretamente.
 - **Barra lateral retrátil**: Pode ser ocultada/exibida pela barra superior. Reúne:
-  - Botão **New search** para limpar o feed conversacional.
-  - Lista **SOURCES** com botões para abrir pasta, abrir arquivo `.aildb` ou digitar um caminho inline.
-  - Seção **TOOLS** com acesso às cinco telas: `Search`, `Index`, `Browser`, `Build` e `MCP`.
-  - Alternador de tema no rodapé entre **Dark mode** e **Light mode**.
-- **Barra superior**: Mostra o breadcrumb da fonte ativa, uma pílula compacta de status (`Working`, `Done` ou `Failed`) e o atalho **New search** quando há resultados na sessão.
+  - **Tools**: as cinco telas, `Search`, `Index`, `Browser`, `Build` e `MCP`.
+  - **Sources**: as pastas e os arquivos abertos, com botões para abrir pasta, abrir arquivo `.aildb` ou digitar um caminho inline.
+  - Alternador de tema no rodapé, entre **Dark mode** e **Light mode**, acima das versões da janela e do motor.
+- **Barra superior**: O nome e o caminho da fonte ativa e, à direita, o que está sendo feito ou como terminou. Quando algo falha, o motivo inteiro aparece abaixo da barra.
 
 ## Gerenciando fontes (Sources)
 
-Cada item em **SOURCES** é:
+Cada item em **Sources** é:
 - **Um diretório** (ícone de pasta): Indexado com `aildb index` em `DIRETORIO/.aildb` e pesquisado por palavras.
 - **Um arquivo de índice** (ícone de banco de dados): Qualquer `.aildb` avulso (como um gerado via `aildb build`), pesquisado por vetor numérico.
 
@@ -48,6 +47,7 @@ O `aildb-desktop` persiste a lista de fontes, a fonte ativa, o tema e o modelo p
 - Todos os alvos **fixados (pinned)** mais os **12 alvos abertos mais recentemente**.
 - O alvo ativo e o tema (`light: true | false`).
 - Uma entrada opcional `model` (`file`, `document_prefix`, `query_prefix` e, quando o instalador os gravou, `name` e `card`) gravada pelo `aildb-installer` para o modelo que ele baixou ou recebeu. Ela também tem `projector`, o projetor de um modelo que calcula embeddings de imagens, e `speech_model`, o modelo de fala que o instalador baixou.
+- `still`: escreva `"still": true` à mão para a luz não passar sobre as palavras de um trabalho em andamento nem sobre o alternador de tema. A janela não tem controle para isso.
 - `last`, o modelo e os prefixos da pasta indexada por último, e `device`, o dispositivo escolhido em **Index**.
   - Para pastas sem índice, a tela **Index** pré-preenche os campos usando `model` (se o arquivo ainda existir no disco) e, se não, `last`, e diz qual dos dois é.
   - Para pastas que já possuem `.aildb`, a tela **Index** exibe a configuração gravada dentro do próprio índice.

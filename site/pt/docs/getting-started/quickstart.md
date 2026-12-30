@@ -17,9 +17,9 @@ Vá do zero até a busca semântica local e integração MCP com agentes de IA e
    - Para indexar imagens e as cenas de vídeos, informe o projetor de um modelo que calcula embeddings de imagens; para indexar o que é dito em gravações e vídeos, informe um modelo de fala do `whisper.cpp`. O instalador preenche os dois quando você os pede na etapa **Models**.
    - Clique em **Index directory** e acompanhe o progresso em tempo real enquanto os arquivos são fragmentados e salvos em `SUA_PASTA/.aildb`.
 4. **Pesquise em linguagem natural**: Volte para **Search**, digite uma pergunta (por exemplo `"how does crash recovery work?"`) e pressione Enter.
-   - Clique em qualquer card de resultado para abrir o preview no painel à direita: o texto de um trecho, uma imagem, as células de uma planilha, um trecho de um documento do Word ou o quadro de uma cena de vídeo.
+   - Clique em qualquer resultado para abrir o preview no painel à direita: o texto de um trecho, uma imagem, as células de uma planilha, um trecho de um documento do Word ou o quadro de uma cena de vídeo.
    - Abra **Options** dentro do composer para ajustar o limite (`-k`), filtros de metadados (ex.: `language=rust`), `recall` ou ativar `No refresh`.
-5. **Conecte a um agente de IA**: Acesse a aba **MCP** e clique em **Copy** no card do **Claude Code**, **Codex** ou **JSON (`mcpServers`)**.
+5. **Conecte a um agente de IA**: Acesse a aba **MCP** e clique em **Copy** no trecho do **Claude Code**, **Codex** ou **JSON (`mcpServers`)**.
 
 ## Caminho B: Linha de Comando (CLI)
 

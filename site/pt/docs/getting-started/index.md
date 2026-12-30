@@ -30,7 +30,7 @@ Nada do motor de armazenamento ou de embeddings é duplicado no `aildb-desktop`:
 
 ## Quatro formas de usar o aildb
 
-- **Aplicativo Desktop (`aildb-desktop`)**: Pesquise pastas em linguagem natural com interface conversacional e um preview de cada resultado — texto, uma imagem, as células de uma planilha, um trecho de um documento ou o quadro de uma cena de vídeo —, configure e monitore indexações, inspecione arquivos `.aildb`, compile índices vetoriais e copie configurações MCP com um clique.
+- **Aplicativo Desktop (`aildb-desktop`)**: Pesquise pastas em linguagem natural com um preview de cada resultado — texto, uma imagem, as células de uma planilha, um trecho de um documento ou o quadro de uma cena de vídeo —, configure e monitore indexações, inspecione arquivos `.aildb`, compile índices vetoriais e copie configurações MCP com um clique.
 - **Linha de Comando (`aildb`)**: Comandos com saída em JSON Lines (`index`, `search`, `build`, `embed`, `devices`, `check`, `compact`, `original`) prontos para scripts Unix e pipelines de CI.
 - **Servidor MCP (`aildb mcp`)**: Exponha qualquer pasta indexada ou snapshot vetorial como ferramenta local `search` para agentes de IA como **Claude Code** e **Codex** via stdio.
 - **Biblioteca Rust (`aildb`)**: Embuta busca vetorial local, indexação de diretórios e embeddings GGUF diretamente em suas aplicações Rust 2024.
