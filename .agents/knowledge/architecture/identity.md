@@ -42,6 +42,13 @@ since then, and aildb-desktop is to have the same.
   downloads are tables. A row of the downloads is a block of lines
   where the block is narrow, by its own width, since it is in the
   first page and in a column of the documentation.
+- **One width** (2026-12-30): the bar, the first page and the
+  documentation end at the same two lines, 1520 px apart at most with
+  32 px inside each, `--vp-layout-max-width`. The first page had 1200 px
+  of content under a bar of 1376, and a page of the documentation the
+  688 of VitePress; at a window of 1920 they have 1456 and 856. Wider
+  was rejected: a line of text is then too long to be read, and the
+  picture of the window taller than the screen.
 
 ## Rejected
 

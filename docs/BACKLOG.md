@@ -123,3 +123,8 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   guide of the views written again in short items and tables, in the
   three languages
   ([page](../.agents/knowledge/architecture/writing.md)).
+- [x] One width for the bar, the first page and the documentation
+  (2026-12-30), wider than each had: the first page is in line with
+  the bar, and the column of a page takes what the sidebar and the
+  outline leave
+  ([page](../.agents/knowledge/architecture/identity.md)).

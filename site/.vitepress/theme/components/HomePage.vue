@@ -182,7 +182,7 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
 <style scoped>
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(320px, 28vw, 420px));
   align-items: center;
   gap: 56px 80px;
   padding-top: 72px;
@@ -191,7 +191,7 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
 
 .hero-title {
   margin: 0;
-  font-size: clamp(36px, 4.4vw, 62px);
+  font-size: clamp(36px, 4.4vw, 70px);
   line-height: 1.08;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -203,7 +203,7 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
 
 .hero-subtitle {
   margin: 26px 0 32px;
-  max-width: 660px;
+  max-width: 760px;
   font-size: 18px;
   line-height: 28px;
   color: var(--aildb-text-secondary);

@@ -181,7 +181,18 @@ h1, h2, h3, h4, h5, h6, strong, b, th {
   color: var(--aildb-text);
 }
 
-/* The documentation */
+/* One width for the bar, the first page and the documentation. VitePress
+   uses it in windows of 1440px and more, and lays the page wrong where it is
+   wider than the window: it follows the window up to its limit. */
+:root {
+  --vp-layout-max-width: clamp(1440px, 100vw, 1520px);
+}
+
+/* The documentation: the column of a page takes what the sidebar and the outline leave */
+.VPDoc.has-aside .content .content-container {
+  max-width: 880px;
+}
+
 .vp-doc h1 {
   font-size: 38px;
   line-height: 44px;
@@ -261,9 +272,9 @@ h1, h2, h3, h4, h5, h6, strong, b, th {
 }
 
 .aildb-container {
-  max-width: 1280px;
+  max-width: var(--vp-layout-max-width);
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 32px;
 }
 
 .aildb-section {
@@ -278,7 +289,7 @@ h1, h2, h3, h4, h5, h6, strong, b, th {
 /* a heading at the left and what it is of at its right */
 .aildb-split {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   gap: 40px 72px;
 }
 
