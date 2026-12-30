@@ -75,7 +75,12 @@ Un nombre entre corchetes dice de dónde se tomó una afirmación, no que el pas
 
 ## 5. O genera con un modelo propio
 
-Los mismos pasajes se pueden entregar a cualquier modelo que genere texto. El repositorio del motor lo tiene como ejemplo: `make answer MODEL=… GENERATOR=… LLAMA=…` indexa 24 notas técnicas en portugués, busca en ellas siete preguntas, tres de las cuales ninguna nota responde, entrega los cuatro pasajes más cercanos a `llama-completion` de llama.cpp y comprueba que cada respuesta cite el pasaje correcto o, donde el generador no tiene evidencia, sea "no lo sé" y nada más, como piden las instrucciones.
+Cualquier modelo que genere texto puede recibir los mismos pasajes. El repositorio del motor tiene un ejemplo, `make answer MODEL=… GENERATOR=… LLAMA=…`, que:
+
+1. indexa 24 notas técnicas en portugués;
+2. busca en ellas siete preguntas, tres de las cuales ninguna nota responde;
+3. entrega los cuatro pasajes más cercanos a `llama-completion` de llama.cpp;
+4. comprueba que cada respuesta cite el pasaje correcto o, sin evidencia, sea solo "no lo sé".
 
 Con Qwen3-4B (4 bits) como generador en el procesador, en un Intel Core i7-12700H con una NVIDIA GeForce RTX 3050 Laptop GPU de 4 GB (`docs/evaluation.md` de aildb, 2026-12-15):
 
@@ -85,4 +90,6 @@ Con Qwen3-4B (4 bits) como generador en el procesador, en un Intel Core i7-12700
 | nomic-embed-text, 4 bits, procesador, generador instruido a no pensar antes | 2 de 4 | 6 de 7 | 14.4 ms | 12.2 s |
 | Qwen3-Embedding, 8 bits, tarjeta gráfica | 4 de 4 | 4 de 7 | 48.6 ms | 24.7 s |
 
-La recuperación tarda milisegundos y la generación tarda segundos. Las dos columnas miden cosas distintas. La primera es la búsqueda: si el pasaje que responde estaba entre los cuatro dados al generador. La segunda es el generador: si hizo lo que se le pidió. Toda pregunta cuyo pasaje encontró la búsqueda se respondió con el nombre de ese pasaje, en todas las ejecuciones. Donde no tenía evidencia, el generador nunca dio un dato por su cuenta, salvo una vez; pero el que piensa antes de responder casi siempre escribió "no lo sé" seguido de una frase que explica por qué, algo que las instrucciones no piden y la verificación no lee, y esas respuestas cuentan en su contra: es lo único que les falta a los 3 de 7 y a los 4 de 7. Lo que la búsqueda no encuentra, ningún generador lo responde: en el mejor caso lo dice, y en una ejecución respondió a partir de un pasaje sin relación y lo citó.
+- **La búsqueda**: cuando el pasaje correcto estaba entre los cuatro, la respuesta lo citó, en todas las ejecuciones.
+- **El generador**: lo que les falta a los 3 de 7 y a los 4 de 7 son respuestas que dijeron "no lo sé" y luego explicaron por qué, algo que las instrucciones no piden.
+- **Sin evidencia**: el generador dio un dato por su cuenta una vez. En una ejecución respondió a partir de un pasaje sin relación y lo citó, así que comprueba la cita de lo que importa.

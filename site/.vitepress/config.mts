@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { SITE, seoHead } from './seo.mjs'
+import { SITE, seoHead, withLastChange } from './seo.mjs'
 
 const BASE = '/'
 
@@ -174,8 +174,9 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
 
-  // the list of the pages for a search engine, which robots.txt names
-  sitemap: { hostname: SITE },
+  // the list of the pages for a search engine, which robots.txt names, each
+  // with the time of its last change
+  sitemap: { hostname: SITE, transformItems: (items) => withLastChange(items) },
 
   // each page says its own address, the same page in the other languages and
   // what a link to it is drawn with; a page that is not found is not listed
@@ -186,7 +187,7 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
-    ['meta', { name: 'theme-color', content: '#1B1A18' }],
+    ['meta', { name: 'theme-color', content: '#1A1B16' }],
     ['script', {}, langRedirectScript],
   ],
 
@@ -276,7 +277,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: { src: '/favicon.svg', alt: 'aildb' },
+    logo: { light: '/mark-light.svg', dark: '/mark-dark.svg', alt: 'aildb' },
     siteTitle: 'aildb',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/nighttware/aildb-desktop' },

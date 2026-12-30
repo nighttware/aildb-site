@@ -5,7 +5,7 @@ description: "Build the aildb container image and index, search and serve MCP fr
 
 # Docker & Podman
 
-The `aildb` repository includes a multi-stage `Containerfile` that builds `aildb` from source without requiring Rust on your host and produces a lightweight Debian 12 runtime image containing `git` and the `aildb` binary.
+The `Containerfile` of the `aildb` repository builds the executable without Rust on the host. The image is a Debian 12 with `git` and `aildb`.
 
 ## Building the image
 
@@ -92,7 +92,7 @@ Build a CUDA-enabled image using an NVIDIA CUDA devel base image:
 make image \
   FEATURES=llama,whisper,video,cuda \
   BASE=docker.io/nvidia/cuda:13.3.1-devel-rockylinux8 \
-  TAG=localhost/aildb-cuda:0.4.0
+  TAG=localhost/aildb-cuda:0.4.1
 ```
 
 Run with NVIDIA Container Toolkit GPU passthrough (`--gpus all` for Docker, `--device nvidia.com/gpu=all` for Podman):

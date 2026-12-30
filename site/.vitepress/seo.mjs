@@ -2,6 +2,10 @@
 // its address, the same page in the other languages, and what a link to it
 // is drawn with. It is apart from the configuration so that a test calls it.
 
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 export const SITE = 'https://aildb.org'
 
 // The languages of the site: where the pages of each begin, what a search
@@ -91,4 +95,32 @@ export function software({ url, description, locale }) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     sameAs: ['https://github.com/nighttware/aildb', 'https://github.com/nighttware/aildb-desktop'],
   }
+}
+
+// What the first page is drawn from: its own file has no text of it.
+const FIRST_PAGE = ['.vitepress/theme/components', '.vitepress/theme/i18n']
+
+/** The files whose last change is that of the page of an address, as a path or a whole address. */
+export function sourcesOf(url) {
+  const at = new URL(url, SITE).pathname.slice(1)
+  const file = at === '' || at.endsWith('/') ? `${at}index.md` : `${at}.md`
+  return localeOf(file).rest === 'index.md' ? [file, ...FIRST_PAGE] : [file]
+}
+
+/** The time of the last commit that changed one of the files, or nothing where git has none. */
+export function lastCommit(files) {
+  const site = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cI', '--', ...files], { cwd: site, encoding: 'utf8' }).trim()
+  } catch {
+    return ''
+  }
+}
+
+/** The addresses of `sitemap.xml`, each with the time of its last change where it is known. */
+export function withLastChange(items, changed = lastCommit) {
+  return items.map((item) => {
+    const lastmod = changed(sourcesOf(item.url))
+    return lastmod ? { ...item, lastmod } : item
+  })
 }

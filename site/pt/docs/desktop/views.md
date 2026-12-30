@@ -5,102 +5,122 @@ description: "As cinco telas do aildb-desktop: busca semântica com preview de t
 
 # Guia das Telas Desktop
 
-O `aildb-desktop` organiza todos os fluxos em cinco telas dedicadas na barra lateral esquerda.
-
 ## 1. Search
 
-A tela principal de busca conversacional.
-
 <ThemeImage
-  dark="/images/shots/search-feed-dark.png"
-  light="/images/shots/search-feed-light.png"
+  dark="/images/shots/search-feed-dark.webp"
+  light="/images/shots/search-feed-light.webp"
   alt="Tela Search do aildb-desktop com painel de preview"
-  caption="Tela Search nos modos escuro e claro, com cards ranqueados e painel lateral de visualização completa."
 />
 
-- **Alvos de diretório**: Digite perguntas em linguagem natural no composer flutuante. Por padrão, o app atualiza arquivos modificados antes de pontuar (como `aildb search DIRETORIO --text`) e mantém o modelo GGUF carregado em memória entre buscas no mesmo diretório.
-- **Alvos de arquivo (`.aildb`)**: Digite um vetor separado por vírgulas, como `0.25, -1.0, 0.5`.
-- **Linha de opções expansível (`Options`)**:
-  - **Limit (`-k`)**: Quantidade máxima de resultados.
-  - **Filters (`-f`)**: Um ou mais filtros de metadados (ex.: `language=rust`, `path^=src/`).
-  - **Recall (`-r`)**: Fração opcional `(0, 1]` para índices com grupos.
-  - **No refresh (`--stale`)**: Pula a verificação do disco e consulta o `.aildb` atual imediatamente.
-  - **Least score**: Opcional. Quando nenhum resultado a alcança, o turno diz isso, e **Show them anyway** lista os resultados abaixo dela.
-- **Quanto vale um resultado**: sob o último turno, uma linha nomeia o modelo e explica a pontuação — uma similaridade dentro de um modelo e de uma coleção, não uma probabilidade. O turno avisa quando o índice não pôde ser atualizado porque outro processo o estava escrevendo, e um resultado de um PDF com páginas não lidas diz quais. A pré-visualização junta linhas de prosa quebradas, rola código, e tem **Copy** (o trecho sob seu arquivo e intervalo de linhas ou página) e **Open file**.
-- **Histórico**: cada fonte guarda suas perguntas enquanto a janela está aberta; a lista acompanha um resultado novo só quando você está no fim dela; as opções ativas aparecem como etiquetas ao lado do campo, com um único **Clear**.
-- **Resultados e preview**: Cada consulta adiciona um turno ao feed com posição, pontuação, o arquivo, o lugar nele e a linguagem, e um trecho do texto. Clique em qualquer card para abrir ou atualizar o painel direito.
-- **Um preview para cada formato**: o lugar de um resultado é o que o motor diz do registro — as linhas de um texto, a página de um PDF, a planilha e as células de uma pasta de trabalho, o título e os parágrafos ou as linhas de tabela de um documento do Word, a largura e a altura de uma imagem. O preview o desenha de acordo: uma imagem ajustada ao painel, com **Zoom** e **Fit**; as linhas de uma planilha ou de uma tabela como uma grade cujos cabeçalhos ficam à vista; um trecho de um documento sob o seu título. O card de uma imagem a mostra pequena à esquerda. Tudo é lido da cópia do arquivo que o índice guarda, então um índice movido para longe do seu diretório continua mostrando.
-- **Gravações e vídeos**: um resultado tem um intervalo onde outro tem linhas — `speech, 0:01:05–0:01:20` com o que foi ouvido como texto, ou `scene, 0:02:00–0:02:30` com `frame at 0:02:01`. O preview de uma cena desenha o quadro dela como o vídeo é mostrado. Todos os quadros anteriores são decodificados, então o quadro de uma cena tardia de um vídeo longo demora um pouco.
-- **O que o índice deixou de fora**: o turno diz quantas imagens ficaram de fora porque o modelo não tem projetor, quantas gravações e vídeos porque o índice não tem modelo de fala, os arquivos que um leitor não conseguiu ler e as trilhas que não foram lidas por inteiro.
-- **Reexecução rápida**: Após alterar opções, enviar o composer vazio reexecuta a consulta anterior com os novos parâmetros.
+### Perguntar
+
+- **Um diretório** é pesquisado em linguagem natural. Os arquivos novos e modificados são lidos antes da busca.
+- **Um arquivo `.aildb`** aberto sozinho é pesquisado por um vetor: `0.25, -1.0, 0.5`.
+- **Uma imagem** pode ser a pergunta quando o diretório foi indexado com um projetor: escolha um arquivo PNG ou JPEG em **Picture**, ou solte-o na janela.
+- **New search** limpa as perguntas da fonte. Elas são guardadas só enquanto a janela está aberta.
+
+### Resultados
+
+A pergunta enviada vai para o topo, com os resultados abaixo dela. Cada um traz o arquivo, o lugar nele, um trecho e a pontuação. Clique em um resultado para abrir o preview.
+
+A pontuação compara resultados de um mesmo modelo em uma mesma coleção. Ela não é uma probabilidade.
+
+Um aviso aparece junto aos resultados quando:
+
+- o índice não pôde ser atualizado, porque outro processo o estava escrevendo;
+- imagens ficaram de fora por falta de projetor, ou gravações e vídeos por falta de modelo de fala;
+- um arquivo, uma página de PDF ou uma trilha de gravação ou vídeo não pôde ser lida.
+
+### Preview
+
+O preview vem da cópia do arquivo guardada no índice, então funciona mesmo que a pasta original não exista mais. Um índice feito sem o texto (`--store off`) não guarda cópia para mostrar.
+
+| Formato | O que mostra |
+|---|---|
+| Texto e código | O trecho e suas linhas |
+| PDF | O trecho e sua página |
+| Excel | As células, em uma grade com os cabeçalhos à vista |
+| Word | O trecho ou a tabela, sob o seu título |
+| Imagem | A imagem, com **Zoom** e **Fit** |
+| Gravação | O que foi dito e o intervalo, como `0:01:05–0:01:20` |
+| Vídeo | O quadro da cena. Pode demorar no fim de um vídeo longo |
+
+**Copy** copia o trecho com o arquivo e o lugar. **Open file** abre o arquivo.
+
+### Opções
+
+| Opção | O que faz | Na CLI |
+|---|---|---|
+| **Limit** | Quantidade máxima de resultados | `-k` |
+| **Filters** | Só resultados com estes metadados, como `language=rust` ou `path^=src/` | `-f` |
+| **Recall** | Em um índice com grupos, troca um pouco de precisão por velocidade. De 0 a 1 | `-r` |
+| **No refresh** | Busca sem ler os arquivos modificados | `--stale` |
+| **Least score** | Mostra só resultados com esta pontuação ou mais. Quando não há nenhum, **Show them anyway** lista os outros | `--min-score` |
+
+Para repetir a última pergunta com outras opções, mude-as e clique em **Search** com o campo vazio. **Clear** remove as opções.
 
 ## 2. Index
 
-Configure e acompanhe a indexação incremental de diretórios.
-
 <ThemeImage
-  dark="/images/shots/index-dark.png"
-  light="/images/shots/index-light.png"
+  dark="/images/shots/index-dark.webp"
+  light="/images/shots/index-light.webp"
   alt="Tela Index do aildb-desktop"
-  caption="Tela Index com configuração do modelo GGUF, o projetor e o modelo de fala, parâmetros de chunking e o que a última execução fez."
 />
 
-- **Embedding Model**: Informe ou clique em **Browse** para escolher um modelo GGUF, além de `Document prefix` e `Query prefix` (ex.: `search_document: ` e `search_query: ` para `nomic-embed-text`).
-- **Projector of a model of images** (opcional): com ele as imagens da pasta e as cenas dos seus vídeos são indexadas, como faz `--projector`.
-- **Model of speech of whisper.cpp** (opcional): com ele o que é dito em gravações e vídeos é indexado, como faz `--speech-model`. Enquanto uma gravação é ouvida, a linha de progresso diz quanto já foi, como `1:02:05 heard`.
-- **Computed on**: o dispositivo que calcula os embeddings, entre os que o motor encontra (como `aildb devices` lista), ou o que o llama.cpp escolher.
-- **Uma pasta sem índice** abre nesta tela, já preenchida com o modelo do instalador ou o usado por último, com uma linha dizendo qual e por quê.
-- **Chunking & Storage**:
-  - `Lines per chunk` (padrão `40`) e `Bytes per chunk` (padrão `1500`).
-  - **Keep text** (`--store`), **Groups** (`--groups`) e **8-bit integers** (`--int8`).
-- **Progresso ao vivo e Stop retomável**: Clique em **Index directory** para acompanhar barra de progresso e contadores de arquivos/chunks. Clicar em **Stop** interrompe antes do próximo lote de 1.024 chunks; tudo o que já foi publicado permanece íntegro no `.aildb` e a próxima execução continua de onde parou.
-- **Resumo da execução**: Ao terminar, a tela diz em frases o que foi feito: o dia da execução, os trechos e arquivos do índice e seu tamanho, o que era novo, mudou ou sumiu, o que o modelo calculou, os PDFs com páginas que não foram lidas e, os arquivos que não puderam ser lidos e por quê, por quanto tempo a execução ouviu, e as trilhas de gravações e vídeos que não foram lidas por inteiro.
+Um diretório sem índice abre aqui, já com o modelo do instalador ou o último usado preenchido.
+
+- **Embedding model**: o arquivo GGUF e os prefixos que ele pede. Para o `nomic-embed-text`, são `search_document: ` e `search_query: `.
+- **Projector of a model of images** (opcional): indexa também as imagens e as cenas dos vídeos.
+- **Model of speech of whisper.cpp** (opcional): indexa também o que é dito em gravações e vídeos.
+- **Computed on**: o dispositivo que calcula os embeddings.
+- **Chunking and storage**: o tamanho de cada trecho (`40` linhas e `1500` bytes por padrão) e se o índice guarda o texto, grupos e inteiros de 8 bits. Veja [Indexação de Diretórios](/pt/docs/cli/directory-indexing).
+
+**Index directory** inicia a execução. **Stop** a encerra antes do próximo lote de 1.024 trechos; o que já foi indexado fica, e a próxima execução continua dali.
+
+No fim, **Last run** diz o que foi indexado e lista os arquivos que não puderam ser lidos, com o motivo.
 
 ## 3. Browser
 
-Verifique a integridade do arquivo e navegue por todos os registros armazenados.
-
 <ThemeImage
-  dark="/images/shots/browser-dark.png"
-  light="/images/shots/browser-light.png"
+  dark="/images/shots/browser-dark.webp"
+  light="/images/shots/browser-light.webp"
   alt="Tela Browser do aildb-desktop"
-  caption="Tela Browser com relatório de integridade CRC-32 e listagem paginada de registros."
 />
 
-- Executa a mesma validação completa do `aildb check`, exibindo dimensão, métrica, registros ativos/removidos, segmentos, grupos, segmentos `int8`, número de sequência, bytes do arquivo, tail e seções de raiz.
-- Lista registros em páginas de **200 itens**, navegáveis pelas setas sem reexecutar a verificação.
-- Clique em qualquer registro para inspecioná-lo no painel direito, desenhado como em **Search**: texto, uma imagem, células, um trecho ou o quadro de uma cena. Clique em **Check file** para revalidar sob demanda.
+Abrir um índice aqui verifica o arquivo inteiro, como o `aildb check`, e mostra os números dele. **Check file** verifica de novo.
+
+Os registros aparecem em páginas de 200. Clique em um para ver o preview.
 
 ## 4. Build
 
-Compile arquivos `.aildb` portáteis a partir de vetores pré-calculados e metadados em JSON Lines.
-
 <ThemeImage
-  dark="/images/shots/build-dark.png"
-  light="/images/shots/build-light.png"
+  dark="/images/shots/build-dark.webp"
+  light="/images/shots/build-light.webp"
   alt="Tela Build do aildb-desktop"
-  caption="Tela Build para compilar arquivos .aildb a partir de registros JSONL e vetores binary32 opcionais."
 />
 
-- Selecione o arquivo **Records (JSON Lines)**, o arquivo opcional **Vectors (binary32)** e o caminho **Output index file**.
-- Configure **Dimension** (inferida dos registros quando há vetores inline), métrica **Measure** (`cosine`, `l2` ou `dot`) e marque **8-bit integers** e/ou **Groups**.
-- Ao finalizar, o novo arquivo `.aildb` torna-se automaticamente a fonte ativa na barra lateral.
+Cria um arquivo `.aildb` a partir de vetores que você já tem:
+
+1. Escolha o arquivo **Records (JSON Lines)** e, se os vetores não estiverem nele, o arquivo **Vectors (binary32)**.
+2. Escolha onde salvar, em **Output index file**.
+3. Defina a **Dimension**, que é inferida quando os vetores estão nos registros, e a **Measure**: `cosine`, `l2` ou `dot`.
+4. Para um índice grande, ative **8-bit integers** e **Groups**.
+
+O novo arquivo vira a fonte ativa. O formato dos registros está em [Índices Customizados e Filtros](/pt/docs/cli/custom-indexes).
 
 ## 5. MCP
 
-Conecte o diretório ou arquivo ativo a agentes de IA sem montar comandos manualmente.
-
 <ThemeImage
-  dark="/images/shots/mcp-dark.png"
-  light="/images/shots/mcp-light.png"
+  dark="/images/shots/mcp-dark.webp"
+  light="/images/shots/mcp-light.webp"
   alt="Tela MCP do aildb-desktop"
-  caption="Tela MCP gera configurações prontas para copiar para Claude Code, Codex e clientes JSON."
 />
 
-Oferece três cards prontos com botão **Copy** e confirmação visual:
+Copie a configuração do seu cliente:
 
-1. **Claude Code**: Comando `claude mcp add` devidamente escapado para o shell (aspas simples POSIX no Linux/macOS; aspas simples compatíveis com PowerShell no Windows preservando barras invertidas e `$`).
-2. **Codex (`~/.codex/config.toml`)**: Bloco TOML pronto para colar.
-3. **JSON (`mcpServers`)**: Configuração JSON padrão para outros clientes MCP.
+- **Claude Code**: o comando `claude mcp add`, para o shell do Linux e do macOS, ou para o PowerShell no Windows.
+- **Codex**: o bloco para `~/.codex/config.toml`.
+- **JSON (`mcpServers`)**: para outros clientes MCP.
 
-O comando aponta automaticamente para o binário `aildb` instalado ao lado do `aildb-desktop` quando presente, ou para `aildb` no `PATH`.
+O comando usa o `aildb` instalado ao lado da janela ou, sem ele, o do `PATH`.

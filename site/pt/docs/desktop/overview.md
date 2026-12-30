@@ -5,22 +5,21 @@ description: "Como a janela do aildb-desktop é organizada, como pastas e arquiv
 
 # Workspace e Configurações
 
-O `aildb-desktop` é um aplicativo desktop nativo construído com `iced`. Ele compila a biblioteca Rust `aildb` diretamente no executável — não inicia servidores em segundo plano e executa indexação, buscas, verificações e builds em threads dedicadas.
+O `aildb-desktop` é um aplicativo nativo que traz a biblioteca `aildb` dentro dele: não inicia servidor e não precisa da linha de comando instalada.
 
 ## Inicialização e layout
 
-- **Abre sempre em Search**: Com ou sem fonte selecionada, o aplicativo abre na tela **Search** pronto para digitar.
-- **Abertura rápida por caminho**: Quando não há nenhuma fonte selecionada, colar o caminho de uma pasta ou arquivo `.aildb` no composer abre o alvo diretamente.
-- **Barra lateral retrátil**: Pode ser ocultada/exibida pela barra superior. Reúne:
-  - Botão **New search** para limpar o feed conversacional.
-  - Lista **SOURCES** com botões para abrir pasta, abrir arquivo `.aildb` ou digitar um caminho inline.
-  - Seção **TOOLS** com acesso às cinco telas: `Search`, `Index`, `Browser`, `Build` e `MCP`.
-  - Alternador de tema no rodapé entre **Dark mode** e **Light mode**.
-- **Barra superior**: Mostra o breadcrumb da fonte ativa, uma pílula compacta de status (`Working`, `Done` ou `Failed`) e o atalho **New search** quando há resultados na sessão.
+A janela abre em **Search**. Sem nenhuma fonte aberta, cole o caminho de uma pasta ou de um arquivo `.aildb` no campo da pergunta para abri-lo.
+
+- **Barra lateral**, que a barra superior oculta e mostra:
+  - **Tools**: as cinco telas.
+  - **Sources**: as pastas e os arquivos abertos, com botões para abrir pasta, abrir arquivo `.aildb` ou digitar um caminho.
+  - O alternador de tema e, abaixo dele, as versões da janela e do motor.
+- **Barra superior**: a fonte ativa à esquerda e o estado do trabalho à direita. Um erro aparece inteiro abaixo dela.
 
 ## Gerenciando fontes (Sources)
 
-Cada item em **SOURCES** é:
+Cada item em **Sources** é:
 - **Um diretório** (ícone de pasta): Indexado com `aildb index` em `DIRETORIO/.aildb` e pesquisado por palavras.
 - **Um arquivo de índice** (ícone de banco de dados): Qualquer `.aildb` avulso (como um gerado via `aildb build`), pesquisado por vetor numérico.
 
@@ -30,7 +29,7 @@ Ações disponíveis por fonte:
 - **Remover (`×`)** para retirar da lista lateral — **nunca apaga arquivos do disco**.
 
 ::: info Proteção de concorrência
-Enquanto uma indexação ou build está em andamento, botões de novas operações ficam desabilitados. Trocar de fonte ou remover a fonte ativa interrompe a indexação de forma limpa antes do próximo lote, preservando os segmentos já publicados.
+Enquanto uma indexação ou build está em andamento, botões de novas operações ficam desabilitados. Trocar de fonte ou remover a fonte ativa interrompe a indexação antes do próximo lote, preservando os segmentos já publicados.
 :::
 
 ## Arquivo de configuração (`gui.json`)
@@ -48,15 +47,16 @@ O `aildb-desktop` persiste a lista de fontes, a fonte ativa, o tema e o modelo p
 - Todos os alvos **fixados (pinned)** mais os **12 alvos abertos mais recentemente**.
 - O alvo ativo e o tema (`light: true | false`).
 - Uma entrada opcional `model` (`file`, `document_prefix`, `query_prefix` e, quando o instalador os gravou, `name` e `card`) gravada pelo `aildb-installer` para o modelo que ele baixou ou recebeu. Ela também tem `projector`, o projetor de um modelo que calcula embeddings de imagens, e `speech_model`, o modelo de fala que o instalador baixou.
+- `still`: escreva `"still": true` à mão para a luz não passar sobre as palavras de um trabalho em andamento nem sobre o alternador de tema. A janela não tem controle para isso.
 - `last`, o modelo e os prefixos da pasta indexada por último, e `device`, o dispositivo escolhido em **Index**.
   - Para pastas sem índice, a tela **Index** pré-preenche os campos usando `model` (se o arquivo ainda existir no disco) e, se não, `last`, e diz qual dos dois é.
   - Para pastas que já possuem `.aildb`, a tela **Index** exibe a configuração gravada dentro do próprio índice.
 
-As atualizações no `gui.json` são escritas atomicamente via arquivo temporário vizinho. Se o arquivo estiver ausente ou inválido, o app inicia de forma segura como primeira execução.
+As atualizações no `gui.json` são escritas atomicamente via arquivo temporário vizinho. Se o arquivo estiver ausente ou inválido, a janela abre como na primeira execução.
 
 ## Flags de linha de comando
 
-O `aildb-desktop` é exclusivamente gráfico e aceita apenas duas flags informativas:
+O `aildb-desktop` aceita duas flags:
 
 ```bash
 aildb-desktop --version   # imprime a versão e sai com 0

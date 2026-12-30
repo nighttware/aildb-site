@@ -19,7 +19,7 @@ aildb mcp -s /caminho/para/index.aildb [-m MODELO [--query-prefix TEXTO]] [-t N]
 
 ### Estado mantido entre chamadas
 
-- O modelo GGUF é carregado **uma única vez na inicialização**, eliminando latência de carregamento a cada busca do agente.
+- O modelo GGUF é carregado **uma única vez, na inicialização**.
 - Antes de cada chamada, o servidor verifica se o arquivo mudou e remapeia automaticamente em caso de append, compactação ou reconstrução com novo modelo por outro processo.
 - No modo `-d` (sem `--stale`), cada consulta atualiza incrementalmente arquivos alterados antes de buscar. Se outro processo estiver com `.aildb.lock`, a chamada não bloqueia e busca a última raiz publicada.
 
@@ -121,4 +121,4 @@ O `aildb-installer` registra o `aildb` automaticamente nos CLIs `claude` e `code
 ./aildb-installer --silent --accept-licences --mcp ~/src/my-project
 ```
 
-O instalador usa `claude mcp add --scope user` / `codex mcp add` (sem editar arquivos internos do cliente manualmente) e remove esses registros de forma limpa ao rodar `--uninstall`.
+O instalador usa `claude mcp add --scope user` / `codex mcp add` (sem editar arquivos internos do cliente manualmente) e remove esses registros ao rodar `--uninstall`.

@@ -5,7 +5,7 @@ description: "Escolha um modelo GGUF de embedding para o aildb, um modelo que en
 
 # Motor de Embeddings, Modelos e GPU
 
-O aildb compila o `llama.cpp` a partir do código-fonte e o embute diretamente no executável. Ele nunca sobe um servidor de inferência nem faz chamadas de rede durante indexação ou busca — todos os embeddings são calculados localmente a partir de um arquivo **GGUF** no disco. O mesmo motor calcula embeddings de imagens com um modelo que tem projetor, e o `whisper.cpp`, também compilado no executável, ouve o que é dito em gravações e vídeos.
+O aildb calcula os embeddings a partir de um arquivo **GGUF** no disco, com o `llama.cpp` dentro do executável. Indexar e buscar não fazem chamadas de rede. Com um modelo que tem projetor ele também calcula embeddings de imagens, e com um modelo de fala o `whisper.cpp` transcreve gravações e vídeos.
 
 ## Escolhendo um modelo GGUF
 
@@ -16,7 +16,14 @@ Qualquer modelo GGUF de embeddings suportado pelo `llama.cpp` funciona. O `aildb
 | `cpu` | nomic-embed-text v1.5, 4 bits | `nomic-embed-text-v1.5.Q4_K_M.gguf` | 84.106.624 bytes | 768 | `search_document: ` | `search_query: ` |
 | `vulkan`, `cuda`, `metal` | Qwen3-Embedding-0.6B, 8 bits | `Qwen3-Embedding-0.6B-Q8_0.gguf` | 639.150.592 bytes | 1024 | nenhum | `Instruct: Given a web search query, retrieve relevant passages that answer the query` e, em uma linha própria, `Query:` |
 
-Os dois são Apache-2.0 e validados por SHA-256 (`d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac` e `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`). Na avaliação do motor com perguntas em português escritas com outras palavras que as do texto, o Qwen3-Embedding achou 7 de 24 na primeira posição e 19 entre as dez primeiras, contra 3 e 12 do nomic-embed-text, e uma consulta levou 151,7 ms no processador contra 17,1 ms (`docs/evaluation.md` do aildb, 2026-12-15) — por isso ele é oferecido onde uma placa de vídeo calcula.
+Os dois são Apache-2.0. O SHA-256 de cada um, na ordem da tabela: `d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac` e `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`.
+
+O Qwen3-Embedding acha mais e demora mais, por isso é oferecido onde uma placa de vídeo calcula. Na avaliação do motor, 24 perguntas em português escritas com outras palavras que as do texto (`docs/evaluation.md` do aildb, 2026-12-15):
+
+| Modelo | Achou na primeira posição | Achou entre as dez primeiras | Uma consulta no processador |
+|---|---|---|---|
+| nomic-embed-text | 3 | 12 | 17,1 ms |
+| Qwen3-Embedding | 7 | 19 | 151,7 ms |
 
 - **Identidade do modelo**: O aildb identifica modelos pelo **hash SHA-256 dos bytes**, não pelo nome do arquivo. Mover o modelo de pasta não dispara re-indexação.
 - **Prefixos de documento e consulta**: Muitos modelos exigem prefixos específicos (veja a tabela acima). O aildb não adiciona prefixos implícitos — passe-os com `--document-prefix` e `--query-prefix` na criação do índice.
@@ -50,7 +57,7 @@ Os dois são os modelos da OpenAI como os arquivos que o projeto `whisper.cpp` p
 
 ## Embeddings avulsos (`aildb embed`)
 
-Gere embeddings diretamente de scripts ou pipelines de dados:
+O `aildb embed` imprime um vetor para cada texto ou imagem:
 
 ```bash
 # Argumentos posicionais

@@ -105,3 +105,37 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   0.2.0 (2026-12-20), with the bytes that GitHub lists of its
   release, which was published that day; a test holds that the first
   of each list is the version the pages name.
+- [x] An identity of its own (2026-12-30): a mark, a palette, the
+  fonts Fira served from the site, and the first page, the downloads
+  and the documentation drawn with lines in the place of cards and
+  badges. Tests hold the contrast of the palette, that the mark is
+  one drawing in every file, and that no component has a color of its
+  own or a pill
+  ([page](../.agents/knowledge/architecture/identity.md)).
+- [x] The pictures of the window and of the installer as they are in
+  aildb-desktop 0.3.0 (2026-12-30): the sixteen that `make shots`
+  wrote there at `9c5c7a3`, and the pages that tell of the window in
+  the three languages, which named its status pill, its cards and its
+  conversation.
+- [x] The sentences that said nothing taken out of the pages
+  (2026-12-30): the openings that repeated a heading, the captions
+  that repeated a picture and the slogans of the first page, and the
+  guide of the views written again in short items and tables, in the
+  three languages
+  ([page](../.agents/knowledge/architecture/writing.md)).
+- [x] One width for the bar, the first page and the documentation
+  (2026-12-30), wider than each had: the first page is in line with
+  the bar, and the column of a page takes what the sidebar and the
+  outline leave
+  ([page](../.agents/knowledge/architecture/identity.md)).
+- [x] What a search engine reads of the site (2026-12-30): the time of
+  the last change of each page in `sitemap.xml`, a space between the
+  lines of the title of the first page, whose words were joined, and
+  the pictures of the window in WebP without loss, 0.9 MB where they
+  were 3.1
+  ([page](../.agents/knowledge/architecture/search-engines.md)).
+- [x] The pages for aildb 0.4.1 and aildb-desktop 0.3.0 (2026-12-30):
+  the search by a picture, the installer for Windows, which is an
+  `.msi` and was an `.exe`, and how it is run without a window, the
+  names of the files, and the lists of the releases without the
+  network, with the bytes that GitHub lists of each.

@@ -5,27 +5,27 @@ description: "Index a folder and search it in plain words in five minutes, from 
 
 # Quick Start
 
-Go from zero to local semantic search and MCP agent integration in five minutes.
+Index a folder, search it, and connect it to an AI agent, from the desktop app (path A) or from the command line (path B).
 
 ## Path A: Desktop App
 
-1. **Launch `aildb-desktop`** from your application menu or terminal. It opens directly on the **Search** canvas.
-2. **Open a project folder**: Click **Open folder** (or paste an existing folder path directly into the composer and press Enter).
+1. **Launch `aildb-desktop`** from your application menu or terminal.
+2. **Open a project folder**: Click **Open folder**, or paste the path of the folder into the question field and press Enter.
 3. **Index the folder**: Switch to the **Index** tab in the left sidebar.
    - If you let `aildb-installer` download the default GGUF model, the model path and its prefixes are already filled in, and a line above them says which model it is (Qwen3-Embedding-0.6B with a graphics card, nomic-embed-text v1.5 with the processor alone).
    - Otherwise, click **Browse** to select any local GGUF embedding model.
    - To index pictures and the scenes of videos, name the projector of a model that embeds images; to index what is said in recordings and videos, name a `whisper.cpp` speech model. The installer fills in both when you ask for them in its **Models** step.
-   - Click **Index directory** and watch live progress as files are chunked and embedded into `YOUR_FOLDER/.aildb`.
+   - Click **Index directory**. The index is saved in `YOUR_FOLDER/.aildb`.
 4. **Search in plain words**: Return to **Search**, type a question (for example `"how does crash recovery work?"`), and press Enter.
-   - Click any result card to open the preview panel on the right: the text of a passage, a picture, the cells of a sheet, a passage of a Word document, or the frame of a video scene.
-   - Open **Options** inside the composer to adjust the result limit (`-k`), add metadata filters (e.g. `language=rust`), set a `recall` target, or toggle `No refresh`.
-5. **Connect an AI agent**: Switch to the **MCP** tab in the sidebar and click **Copy** on the **Claude Code**, **Codex**, or **JSON (`mcpServers`)** card.
+   - Click a result to see its preview on the right.
+   - Open **Options** to set the limit, metadata filters (for example `language=rust`), the recall, or `No refresh`.
+5. **Connect an AI agent**: Switch to the **MCP** tab in the sidebar and click **Copy** on the **Claude Code**, **Codex**, or **JSON (`mcpServers`)** snippet.
 
 ## Path B: Command Line
 
 ### 1. Index a directory
 
-Point `aildb index` at any code repository or document folder and specify your GGUF model once:
+Name the folder and, the first time, the GGUF model:
 
 ```bash
 aildb index ~/src/project \
@@ -44,7 +44,7 @@ The index is stored in `~/src/project/.aildb`, including the model path, prefixe
 
 ### 2. Search in natural language
 
-You do not need to pass the model path again. Every search automatically refreshes modified or new files before scoring:
+The index knows its model. Every search reads new and changed files before scoring:
 
 ```bash
 aildb search ~/src/project \
@@ -81,6 +81,7 @@ aildb index ~/media \
   --speech-model ~/models/ggml-small.bin
 
 aildb search ~/media --text "a boat at sunset" -k 5
+aildb search ~/media --image photo.jpg -k 5
 ```
 
 A picture is found by what it shows, a scene by one frame of it, and a recording by what was said. The `source` of a picture has its `width` and `height` and no interval; that of a scene and of what is said has the interval in milliseconds, `start_ms` and `end_ms`, and a scene has `frame_ms` too.
@@ -95,7 +96,7 @@ aildb check ~/src/project/.aildb
 
 ### 5. Expose to Claude Code or Codex via MCP
 
-Connect the same indexed directory to your AI coding agent with zero extra setup:
+The client starts `aildb mcp` when a session begins:
 
 ::: code-group
 

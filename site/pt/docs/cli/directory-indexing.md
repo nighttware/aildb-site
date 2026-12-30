@@ -5,7 +5,7 @@ description: "O aildb index indexa uma pasta de código, textos, PDF, Excel, Wor
 
 # Indexação de Diretórios e Busca Semântica
 
-`aildb index DIRETORIO` cria e mantém incrementalmente um índice semântico em arquivo único em `DIRETORIO/.aildb` usando o motor `llama.cpp` embutido. Toda configuração — caminho do modelo, prefixos e manifesto de arquivos — fica salva nas seções da raiz do `.aildb`, assim como uma cópia de cada arquivo indexado, de modo que copiar o arquivo copia o índice inteiro.
+O `aildb index DIRETORIO` cria o índice em `DIRETORIO/.aildb`. As execuções seguintes leem só o que mudou. O arquivo guarda também a configuração e uma cópia de cada arquivo indexado, então copiá-lo copia o índice inteiro.
 
 ## Criando e atualizando um índice
 
@@ -129,3 +129,11 @@ aildb search DIRETORIO --text "where is the file lock acquired?" -k 5 --data
 - Use `--stale` para pular a atualização e consultar o `.aildb` atual imediatamente (útil se outro processo detiver `.aildb.lock` ou em volumes somente leitura).
 - Combine livremente com [filtros de metadados](/pt/docs/cli/custom-indexes#filtros-de-metadados--f), `-r / --recall`, `-p / --probes`, `--device` ou `--threads`.
 - `--min-score PONTUAÇÃO` imprime apenas os registros com pelo menos essa pontuação, para índices de cosseno ou produto interno. É opcional e não tem valor padrão: a pontuação é uma similaridade que compara resultados de um mesmo modelo e de uma mesma coleção, não uma probabilidade, e a avaliação do motor não encontrou um limiar que separe uma pergunta sem resposta de uma com resposta.
+
+## Pesquisando um diretório por imagem
+
+```bash
+aildb search DIRETORIO --image photo.jpg -k 5
+```
+
+A imagem é um arquivo PNG ou JPEG de até 64 MiB. O índice precisa de um projetor (`--projector`), e os resultados são as imagens, as cenas de vídeo e os textos mais próximos dela. As outras opções são as de `--text`, e uma busca aceita só uma das duas.

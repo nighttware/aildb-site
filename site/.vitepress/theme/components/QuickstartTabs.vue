@@ -28,16 +28,16 @@ async function copyCode() {
 </script>
 
 <template>
-  <div class="qs-card">
+  <div>
     <div class="qs-header">
-      <div class="qs-tabs" role="tablist">
+      <div class="aildb-tabs" role="tablist">
         <button
           v-for="tab in t.quickstartTabs"
           :key="tab.id"
           type="button"
           role="tab"
           :aria-selected="activeId === tab.id"
-          class="qs-tab"
+          class="aildb-tab"
           :class="{ active: activeId === tab.id }"
           @click="activeId = tab.id"
         >
@@ -46,102 +46,55 @@ async function copyCode() {
       </div>
 
       <button type="button" class="qs-copy" @click="copyCode">
-        <BrandIcon :name="copiedId === currentTab.id ? 'check' : 'copy'" :size="14" />
+        <BrandIcon :name="copiedId === currentTab.id ? 'check' : 'copy'" :size="15" />
         <span>{{ copiedId === currentTab.id ? t.copied : t.copy }}</span>
       </button>
     </div>
 
-    <div class="qs-note">{{ currentTab.note }}</div>
+    <pre class="qs-pre" tabindex="0"><code>{{ currentTab.code }}</code></pre>
 
-    <pre class="qs-pre"><code>{{ currentTab.code }}</code></pre>
+    <p class="qs-note">{{ currentTab.note }}</p>
   </div>
 </template>
 
 <style scoped>
-.qs-card {
-  background: var(--aildb-surface);
-  border: 1px solid var(--aildb-border);
-  border-radius: 14px;
-  overflow: hidden;
-  max-width: 880px;
-  margin: 0 auto;
-}
-
 .qs-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  background: var(--aildb-sidebar);
+  gap: 20px;
   border-bottom: 1px solid var(--aildb-border);
-}
-
-.qs-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.qs-tab {
-  padding: 6px 12px;
-  border-radius: 9px;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--aildb-text-secondary);
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.qs-tab:hover {
-  background: var(--aildb-surface-alt);
-  color: var(--aildb-text);
-}
-
-.qs-tab.active {
-  background: var(--aildb-surface-hover);
-  color: var(--aildb-text);
-  border-color: var(--aildb-border);
 }
 
 .qs-copy {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 9px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--aildb-text);
-  background: var(--aildb-surface);
-  border: 1px solid var(--aildb-border);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.qs-copy:hover {
-  background: var(--aildb-surface-hover);
-}
-
-.qs-note {
-  padding: 12px 18px 0;
-  font-size: 0.88rem;
+  gap: 7px;
+  min-height: 44px;
+  font-size: 14px;
   color: var(--aildb-text-secondary);
 }
 
+.qs-copy:hover {
+  color: var(--aildb-text);
+}
+
 .qs-pre {
-  margin: 12px 16px 16px;
-  padding: 16px 18px;
-  border-radius: 10px;
-  background: var(--aildb-surface-alt);
-  border: 1px solid var(--aildb-border);
+  margin: 0;
+  padding: 24px 0;
   overflow-x: auto;
   font-family: var(--vp-font-family-mono);
-  font-size: 0.85rem;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 23px;
   color: var(--aildb-text);
+}
+
+.qs-note {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--aildb-border);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--aildb-text-secondary);
 }
 </style>

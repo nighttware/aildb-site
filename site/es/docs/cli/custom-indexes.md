@@ -5,7 +5,7 @@ description: "Crea un índice vectorial de un solo archivo desde tus registros J
 
 # Índices Vectoriales Personalizados y Filtros
 
-Más allá de la indexación de carpetas, `aildb` funciona como una base de datos vectorial de propósito general en un único archivo para cualquier dataset — embeddings externos, características multimodales, catálogos de productos o pipelines de documentos.
+`aildb build` crea un índice a partir de vectores que ya tienes: embeddings de otro programa, un catálogo de productos o cualquier otro conjunto de registros.
 
 ## Compilar un índice (`aildb build`)
 

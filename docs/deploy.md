@@ -66,6 +66,9 @@ its own. What is of this site there:
   an address that is no file is answered 404 with the page
   `404.html` of the site, and a file of `/assets/`, whose name has
   the hash of its bytes, is kept by a browser for a year.
+  `/docs/`, `/pt/docs/` and `/es/docs/`, which are directories
+  without a page and were answered 403, are redirected to their
+  `getting-started/` since 2026-12-30.
   `www.aildb.org` is answered with a redirection to
   `https://aildb.org`, and so is every address of HTTP.
 - The certificate `aildb.org` of Let's Encrypt, for the two names,
@@ -106,3 +109,9 @@ the key of the workflow:
 
 The workflow `deploy` itself runs when its branch is merged into
 `main`, and was not run before that.
+
+On 2026-12-30, after the redirection of `/docs/` was added to the
+file of the site, from a copy of it, with `nginx -t` and a reload:
+`/docs`, `/docs/`, `/pt/docs/` and `/es/docs` are answered 301 to the
+`getting-started/` of their language, which is answered 200,
+`/docs/cli/commands` and `/pt/` 200 and `/nope` 404.

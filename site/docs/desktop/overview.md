@@ -5,18 +5,17 @@ description: "How the aildb-desktop window is laid out, how folders and .aildb f
 
 # Workspace & Settings
 
-`aildb-desktop` is a native desktop application built with `iced`. It links the `aildb` Rust library directly into the binary — it spawns no background server and executes indexing, searching, verification, and builds on dedicated worker threads.
+`aildb-desktop` is a native application that has the `aildb` library inside it: it starts no server and does not need the command line installed.
 
 ## Startup & layout
 
-- **Always starts on Search**: Whether or not a target is selected, the window opens on the **Search** view so you can begin typing immediately.
-- **Quick path entry**: When no source is active, pasting a valid directory or `.aildb` file path into the composer opens it directly.
-- **Collapsible sidebar**: Toggle the left sidebar from the top bar. It holds:
-  - **New search** button to reset the conversational search feed.
-  - **SOURCES** list with icon actions to open a folder dialog, open an `.aildb` file dialog, or enter a path inline.
-  - **TOOLS** switcher for the five views: `Search`, `Index`, `Browser`, `Build`, and `MCP`.
-  - **Theme toggle** at the footer to switch between warm **Dark mode** and **Light mode**.
-- **Top bar**: Displays the active source breadcrumb, a compact status pill (`Working`, `Done`, or `Failed`), and a quick **New search** icon once a session has turns.
+The window opens on **Search**. With no source open, paste the path of a folder or of an `.aildb` file into the question field to open it.
+
+- **Sidebar**, which the top bar hides and shows:
+  - **Tools**: the five views.
+  - **Sources**: the open folders and files, with buttons to open a folder, open an `.aildb` file, or type a path.
+  - The theme switch and, under it, the versions of the window and of the engine.
+- **Top bar**: the active source at the left and the status of the work at the right. An error is written in full under it.
 
 ## Managing sources
 
@@ -30,7 +29,7 @@ Actions on each source item:
 - **Remove (`×`)** to drop it from the sidebar list. This **never deletes files from disk**.
 
 ::: info Concurrency guard
-While an indexing or build job is running, buttons that launch conflicting work are disabled. Opening another source or removing the active source cleanly signals the running index job to stop at its next checkpoint so already-published segments remain intact.
+While an indexing or build job is running, buttons that launch conflicting work are disabled. Opening another source or removing the active source signals the running index job to stop at its next checkpoint so already-published segments remain intact.
 :::
 
 ## Configuration file (`gui.json`)
@@ -48,15 +47,16 @@ While an indexing or build job is running, buttons that launch conflicting work 
 - All **pinned** targets plus the **12 most recently opened** unpinned targets.
 - The active target path and UI theme (`light: true | false`).
 - An optional default `model` entry (`file`, `document_prefix`, `query_prefix`, and where the installer wrote them `name` and `card`) written by `aildb-installer` for the model it fetched or was given. It also has `projector`, the projector of a model that embeds images, and `speech_model`, the speech model the installer fetched.
+- `still`: write `"still": true` by hand to keep the light from passing over the words of a running job and over the theme switch. The window has no control for it.
 - `last`, the model and prefixes of the directory indexed last, and `device`, the device chosen in **Index**.
   - For a directory without an index yet, the **Index** view pre-fills its inputs from `model` (if the model file still exists on disk) and otherwise from `last`, and says which of the two it is.
   - For a directory that already has a `.aildb` index, the **Index** view displays the configuration stored inside that index instead.
 
-Updates to `gui.json` are written atomically via a sibling temporary file. If the file is missing or corrupt, `aildb-desktop` safely treats the launch as a first run.
+Updates to `gui.json` are written atomically via a sibling temporary file. If the file is missing or corrupt, the window opens as on its first run.
 
 ## Command-line flags
 
-`aildb-desktop` is strictly a GUI binary and exposes only two informational flags:
+`aildb-desktop` takes two flags:
 
 ```bash
 aildb-desktop --version   # print version and exit 0

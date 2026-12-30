@@ -5,7 +5,7 @@ description: "Install aildb with the guided installer: no administrator rights, 
 
 # Installation
 
-The recommended way to install aildb is **`aildb-installer`**, which installs both the desktop client (`aildb-desktop`) and the command-line / MCP executable (`aildb`) into your user directory. It requires **no administrator privileges** and automatically selects the best GPU backend for your hardware.
+**`aildb-installer`** installs the desktop app (`aildb-desktop`) and the command line with the MCP server (`aildb`) in your user directory. It asks for no administrator privileges and chooses the variant that fits your graphics card.
 
 ## Download installer
 
@@ -13,17 +13,16 @@ The recommended way to install aildb is **`aildb-installer`**, which installs bo
 
 ## Guided installer (GUI)
 
-Launch the downloaded installer to walk through six steps:
+The installer has six steps:
 
 <ThemeImage
-  dark="/images/shots/installer-welcome-dark.png"
-  light="/images/shots/installer-welcome-light.png"
+  dark="/images/shots/installer-welcome-dark.webp"
+  light="/images/shots/installer-welcome-light.webp"
   alt="aildb-installer Welcome step"
-  caption="The guided installer matches aildb-desktop's dark and light themes."
 />
 
 1. **Welcome**: Summarizes what will be installed (or detects an existing installation to upgrade or uninstall).
-2. **Licences**: Displays licenses for `aildb` / `aildb-desktop` (Apache-2.0), what `NOTICE` names — `llama.cpp` and `whisper.cpp` (MIT), Symphonia (MPL-2.0), OpenH264 (BSD 2-Clause) and libvpx (BSD 3-Clause) — and all compiled Rust crates (`THIRD-PARTY`). Nothing is written before you agree.
+2. **Licences**: Displays licenses for `aildb` / `aildb-desktop` (Apache-2.0), what `NOTICE` names — `llama.cpp` and `whisper.cpp` (MIT), Symphonia (MPL-2.0), OpenH264 (BSD 2-Clause), libvpx (BSD 3-Clause) and the Fira fonts (SIL OFL 1.1) — and all compiled Rust crates (`THIRD-PARTY`). Nothing is written before you agree.
 3. **Graphics card**: Probes your machine on a background thread (`nvidia-smi -L` for NVIDIA CUDA and `aildb devices` for Vulkan/Metal) and pre-selects the best working variant:
    - `metal` on Apple Silicon macOS
    - `cuda` on Linux/Windows with an NVIDIA GPU (downloaded on demand with SHA-256 verification and NVIDIA CUDA EULA prompt, or loaded offline via a local payload file)
@@ -39,22 +38,20 @@ Launch the downloaded installer to walk through six steps:
 6. **Install**: Unpacks the verified payload, confirms GPU execution via `aildb devices` (rolling back safely to CPU if a GPU build fails to start), fetches the chosen models with resume support, and launches `aildb-desktop`.
 
 <ThemeImage
-  dark="/images/shots/installer-cuda-dark.png"
-  light="/images/shots/installer-cuda-light.png"
+  dark="/images/shots/installer-cuda-dark.webp"
+  light="/images/shots/installer-cuda-light.webp"
   alt="aildb-installer Graphics card selection with CUDA"
-  caption="Automatic hardware detection recommends the best backend and validates it after installation."
 />
 
 <ThemeImage
-  dark="/images/shots/installer-models-dark.png"
-  light="/images/shots/installer-models-light.png"
+  dark="/images/shots/installer-models-dark.webp"
+  light="/images/shots/installer-models-light.webp"
   alt="aildb-installer Models step"
-  caption="The Models step asks what will be indexed and fetches the models for it."
 />
 
 ## Silent & automated installation
 
-For scripts, dotfiles, or CI runners, `aildb-installer` supports fully non-interactive execution:
+With `--silent` the installer opens no window:
 
 ```bash
 # Inspect detected hardware and available variants without installing
@@ -78,13 +75,20 @@ For scripts, dotfiles, or CI runners, `aildb-installer` supports fully non-inter
 # Air-gapped CUDA installation using the offline payload archive
 ./aildb-installer --silent --accept-licences \
   --variant cuda \
-  --payload ./aildb-payload-0.2.0-x86_64-linux-cuda.tar.gz \
+  --payload ./aildb-payload-0.3.0-x86_64-linux-cuda.tar.gz \
   --no-model
+```
+
+On Windows, unpack the `.msi` without a window and then run the installer it leaves:
+
+```powershell
+Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.0-x86_64-windows.msi /qn'
+& "$env:LOCALAPPDATA\aildb-setup\aildb-installer.exe" --silent --accept-licences
 ```
 
 ## Where files are installed
 
-Everything stays inside your user profile and is recorded in `installed.json` so uninstallation reverses every change cleanly.
+Everything is inside your user profile. `installed.json` lists each change, and the uninstaller undoes them from it.
 
 | System | Binaries & manifest | Model directory | Commands / shortcuts |
 |---|---|---|---|
@@ -113,9 +117,9 @@ Only files and entries recorded in `installed.json` are removed; user indexes (`
 If you only need the `aildb` CLI and MCP server without the desktop UI (for example on a headless server), download the standalone archive from [`nighttware/aildb/releases`](https://github.com/nighttware/aildb/releases):
 
 ```bash
-sha256sum -c aildb-0.4.0-x86_64-linux.tar.gz.sha256
-tar -xzf aildb-0.4.0-x86_64-linux.tar.gz
-./aildb-0.4.0-x86_64-linux/aildb --version
+sha256sum -c aildb-0.4.1-x86_64-linux.tar.gz.sha256
+tar -xzf aildb-0.4.1-x86_64-linux.tar.gz
+./aildb-0.4.1-x86_64-linux/aildb --version
 ```
 
 The archives are built for the processor, with the speech engine and the video decoders; a graphics card needs the installer or a build from source with its feature.

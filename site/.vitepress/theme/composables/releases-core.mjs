@@ -16,6 +16,7 @@ export const ENGINE_OF_DESKTOP = {
   '0.1.1': '0.3.1',
   '0.1.2': '0.3.2',
   '0.2.0': '0.4.0',
+  '0.3.0': '0.4.1',
 }
 
 /** The version of the engine in a release of aildb-desktop, or '' when it is not known. */
@@ -60,7 +61,7 @@ export const PLATFORM_META = {
     arch: 'x86_64',
     shortLabel: 'Windows (x86_64)',
     archLabel: 'x86_64',
-    ext: '.exe',
+    ext: '.msi',
     backends: ['CPU', 'Vulkan', 'CUDA*'],
     verifyCmd: (name) => `Get-FileHash .\\${name} -Algorithm SHA256`,
     installHintKey: 'windowsHint',
@@ -203,7 +204,7 @@ export function detectPlatformFromEnv(env = {}) {
   }
 }
 
-const INSTALLER_RE = /^aildb-installer-(.+)-(x86_64|aarch64)-(linux\.tar\.gz|windows\.exe|macos\.dmg)$/
+const INSTALLER_RE = /^aildb-installer-(.+)-(x86_64|aarch64)-(linux\.tar\.gz|windows\.(?:msi|exe)|macos\.dmg)$/
 const CUDA_PAYLOAD_RE = /^aildb-payload-(.+)-(x86_64|aarch64)-(linux|windows)-cuda\.tar\.gz$/
 
 /**
@@ -348,6 +349,13 @@ function makeFallbackEngineRelease(version, publishedAt, sizes) {
 
 // The bytes are those GitHub lists for the assets of each release.
 export const FALLBACK_ENGINE_RELEASES = [
+  makeFallbackEngineRelease('0.4.1', '2026-12-30T05:19:09Z', {
+    'linux-x86_64': 7691326,
+    'linux-aarch64': 6843289,
+    'windows-x86_64': 6372569,
+    'macos-aarch64': 7148194,
+    'macos-x86_64': 7631737,
+  }),
   makeFallbackEngineRelease('0.4.0', '2026-12-20T02:35:31Z', {
     'linux-x86_64': 7689905,
     'linux-aarch64': 6833596,
@@ -380,7 +388,8 @@ export function formatBytes(bytes) {
   return `${mb.toFixed(1)} MB`
 }
 
-function makeFallbackRelease(version, publishedAt, sizes) {
+// The installer for Windows is an .msi, and was an .exe until 0.2.0.
+function makeFallbackRelease(version, publishedAt, sizes, windowsExt = 'exe') {
   const tag = `v${version}`
   const base = `${RELEASES_PAGE}/download/${tag}`
   const makeInst = (platformId, file, size) => ({
@@ -410,7 +419,7 @@ function makeFallbackRelease(version, publishedAt, sizes) {
     installers: {
       'linux-x86_64': makeInst('linux-x86_64', `aildb-installer-${version}-x86_64-linux.tar.gz`, sizes.linuxX64),
       'linux-aarch64': makeInst('linux-aarch64', `aildb-installer-${version}-aarch64-linux.tar.gz`, sizes.linuxArm64),
-      'windows-x86_64': makeInst('windows-x86_64', `aildb-installer-${version}-x86_64-windows.exe`, sizes.winX64),
+      'windows-x86_64': makeInst('windows-x86_64', `aildb-installer-${version}-x86_64-windows.${windowsExt}`, sizes.winX64),
       'macos-aarch64': makeInst('macos-aarch64', `aildb-installer-${version}-aarch64-macos.dmg`, sizes.macArm64),
       'macos-x86_64': makeInst('macos-x86_64', `aildb-installer-${version}-x86_64-macos.dmg`, sizes.macX64),
     },
@@ -422,6 +431,15 @@ function makeFallbackRelease(version, publishedAt, sizes) {
 }
 
 export const FALLBACK_RELEASES = [
+  makeFallbackRelease('0.3.0', '2026-12-30T15:29:15Z', {
+    linuxX64: 72071011,
+    linuxArm64: 68473818,
+    winX64: 80740352,
+    macArm64: 25817902,
+    macX64: 27309403,
+    cudaLinux: 1035766375,
+    cudaWin: 670892971,
+  }, 'msi'),
   makeFallbackRelease('0.2.0', '2026-12-20T05:45:49Z', {
     linuxX64: 70820833,
     linuxArm64: 67021625,

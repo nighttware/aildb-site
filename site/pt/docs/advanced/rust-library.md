@@ -5,7 +5,7 @@ description: "Use o aildb como crate Rust: abra e busque um índice vetorial de 
 
 # Biblioteca Rust (API)
 
-O `aildb` foi projetado como uma biblioteca Rust 2024 limpa (versão mínima `1.90`). Nada na biblioteca imprime em stdout/stderr ou encerra o processo — toda operação retorna `aildb::error::Result<T>`. O próprio `aildb-desktop` é construído integralmente sobre esses módulos públicos.
+A crate `aildb` exige Rust `1.90` ou mais novo (edição 2024). Ela não imprime nada e nunca encerra o processo: toda operação retorna `aildb::error::Result<T>`. O `aildb-desktop` usa esses mesmos módulos.
 
 ## Adicionando `aildb` ao `Cargo.toml`
 
@@ -13,7 +13,7 @@ Referencie o repositório `aildb` pela tag de release:
 
 ```toml
 [dependencies]
-aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
+aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.1" }
 ```
 
 ### Feature flags
@@ -33,19 +33,14 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
 - `aildb::store` — Leitor `Index` via `mmap`, `verify()`, `Writer` atômico e `compact()`.
 - `aildb::search` — `search()` exato ou com recall, `Query`, `Hit` e `filter::Filter`.
 - `aildb::build` — Construtor streaming (`build()`, `Input`, `Built`) a partir de JSONL e vetores binary32 opcionais.
-- `aildb::index` — Indexador de diretórios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` dá o arquivo, o formato e o lugar de um registro, e `index::original()` os bytes que o índice guarda de um arquivo.
+- `aildb::index` — Indexador de diretórios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` dá o arquivo, o formato e o lugar de um registro, e `index::original()` os bytes que o índice guarda de um arquivo; `index::Texts` calcula o embedding de uma pergunta, de palavras ou uma imagem, com o modelo de um índice.
 - `aildb::transcribe` — Trait `Transcriber` e `open()` para um modelo de fala do `whisper.cpp`.
 - `aildb::embed` — Trait `Embedder`, `open()`, `devices()`, `Options` e `Kind`.
 - `aildb::format` — Tipos do formato binário v1 (`Header`, `Measure`, `Record`, `Value`).
 
 ## Atualizando da versão anterior
 
-O que é público pode mudar de uma versão para a outra; o `docs/install.md` do aildb tem a tabela completa. Um programa escrito para a versão anterior muda nestes pontos:
-
-- `index::Options` também tem `projector`, `speech_model` e `scene_window_ms`, e `embed::Options` tem `projector` e `image_tokens`: `None` para cada um, ou `..Default::default()`.
-- `index::Progress` tem `transcribed_ms`, e `index::Summary` tem `skipped`, `incomplete`, `originals`, `images_skipped`, `speech_skipped` e `transcribed_ms`; `store::Report` tem `attachments`, `attached` e `detached`.
-- Nem todo registro de um índice de diretório tem `start` e `end`: uma imagem tem `width` e `height`, e uma gravação ou um vídeo, um intervalo. `index::source::of()` diz o lugar de qualquer registro, e `index::source::Place` tem a variante `Interval`.
-- `error::Error` tem o tipo `Image`, uma imagem que o motor não conseguiu ler como figura (status `3`).
+Um programa escrito para a versão anterior não precisa de mudanças. Para uma mais antiga, o `docs/install.md` do aildb tem a tabela do que mudou.
 
 ## Exemplo 1: Abrir, validar e pesquisar um índice
 

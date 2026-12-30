@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead } from '../.vitepress/seo.mjs'
+import { SITE, LOCALES, SOCIAL_IMAGE, pagePath, seoHead, sourcesOf, withLastChange } from '../.vitepress/seo.mjs'
+import { MARK, iconSvg, markSvg, openedMark, paletteOf } from '../.vitepress/theme/composables/mark.mjs'
 import {
   detectPlatformFromEnv,
   parseRelease,
@@ -151,6 +152,17 @@ test('parseRelease extracts all 5 installers, checksums, and 2 CUDA payloads', (
   assert.equal(formatBytes(2 * 1024 * 1024 * 1024), '2.00 GB')
 })
 
+test('the installer for Windows is read as an .msi and as the .exe of before', () => {
+  for (const ext of ['msi', 'exe']) {
+    const name = `aildb-installer-0.3.0-x86_64-windows.${ext}`
+    const { installers } = parseRelease({ tag_name: 'v0.3.0', assets: [{ name, size: 1, browser_download_url: `https://example/${name}` }] })
+    assert.equal(installers['windows-x86_64']?.name, name)
+  }
+  const names = Object.fromEntries(FALLBACK_RELEASES.map((r) => [r.version, r.installers['windows-x86_64'].name]))
+  assert.ok(names['0.3.0'].endsWith('.msi'))
+  assert.ok(names['0.2.0'].endsWith('.exe'))
+})
+
 test('fallback releases contain every platform', () => {
   assert.ok(FALLBACK_RELEASES.length >= 2)
   for (const rel of FALLBACK_RELEASES) {
@@ -166,15 +178,15 @@ test('the releases of the engine are read apart from those of the desktop', () =
     { name: `${name}.sha256`, size: 99, browser_download_url: `https://example/${name}.sha256` },
   ]
   const whole = {
-    tag_name: 'v0.4.0',
-    published_at: '2026-12-20T02:35:31Z',
-    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.0',
+    tag_name: 'v0.4.1',
+    published_at: '2026-12-30T05:19:09Z',
+    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.1',
     assets: [
-      ...asset('aildb-0.4.0-x86_64-linux.tar.gz', 7689905),
-      ...asset('aildb-0.4.0-aarch64-linux.tar.gz', 6833596),
-      ...asset('aildb-0.4.0-x86_64-windows.tar.gz', 6382215),
-      ...asset('aildb-0.4.0-aarch64-macos.tar.gz', 7135181),
-      ...asset('aildb-0.4.0-x86_64-macos.tar.gz', 7631919),
+      ...asset('aildb-0.4.1-x86_64-linux.tar.gz', 7691326),
+      ...asset('aildb-0.4.1-aarch64-linux.tar.gz', 6843289),
+      ...asset('aildb-0.4.1-x86_64-windows.tar.gz', 6372569),
+      ...asset('aildb-0.4.1-aarch64-macos.tar.gz', 7148194),
+      ...asset('aildb-0.4.1-x86_64-macos.tar.gz', 7631737),
     ],
   }
   // a version before 0.3.0, which had no archive for three of the platforms
@@ -183,23 +195,23 @@ test('the releases of the engine are read apart from those of the desktop', () =
     assets: [...asset('aildb-0.2.3-x86_64-linux.tar.gz', 221007), ...asset('aildb-0.2.3-x86_64-windows.tar.gz', 256295)],
   }
   const parsed = parseEngineRelease(whole)
-  assert.equal(parsed.version, '0.4.0')
+  assert.equal(parsed.version, '0.4.1')
   for (const pid of PLATFORM_ORDER) {
     assert.ok(parsed.archives[pid], `missing archive for ${pid}`)
     assert.ok(parsed.archives[pid].sha256Url.endsWith('.sha256'))
   }
-  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.0-aarch64-macos.tar.gz')
-  assert.equal(parsed.archives['linux-x86_64'].size, 7689905)
+  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.1-aarch64-macos.tar.gz')
+  assert.equal(parsed.archives['linux-x86_64'].size, 7691326)
 
   const draft = { ...whole, tag_name: 'v9.9.9', draft: true }
   assert.deepEqual(
     engineReleases([draft, whole, older]).map((r) => r.tag),
-    ['v0.4.0'],
+    ['v0.4.1'],
   )
   assert.deepEqual(engineReleases(null), [])
 
   // what the page shows when GitHub does not answer is what it would have said
-  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.0'
+  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.1'
   for (const pid of PLATFORM_ORDER) {
     const { name, size } = parsed.archives[pid]
     assert.deepEqual(FALLBACK_ENGINE_RELEASES[0].archives[pid], {
@@ -219,6 +231,7 @@ test('each release of the desktop names the engine it installs', () => {
   }
   assert.equal(engineOfDesktop('v0.1.1'), '0.3.1')
   assert.equal(engineOfDesktop('0.2.0'), '0.4.0')
+  assert.equal(engineOfDesktop('0.3.0'), '0.4.1')
   assert.equal(engineOfDesktop('9.9.9'), '')
 })
 
@@ -482,6 +495,28 @@ test('a search engine is given the list of the pages', async () => {
   assert.ok(!config.head.some(([tag, attrs]) => tag === 'meta' && String(attrs.property).startsWith('og:')))
 })
 
+test('the list of the pages says when each was changed', () => {
+  // the text of the first page is in the components and not in its file
+  assert.deepEqual(sourcesOf('docs/cli/commands'), ['docs/cli/commands.md'])
+  assert.deepEqual(sourcesOf('https://aildb.org/es/docs/getting-started/'), ['es/docs/getting-started/index.md'])
+  for (const [url, file] of [['', 'index.md'], ['pt/', 'pt/index.md']]) {
+    const files = sourcesOf(url)
+    assert.equal(files[0], file)
+    assert.ok(files.length > 1)
+    for (const f of files) assert.ok(fs.existsSync(path.join(siteRoot, f)), f)
+  }
+  const items = withLastChange([{ url: 'docs/a' }, { url: 'docs/b' }], ([f]) => (f === 'docs/a.md' ? '2026-12-30T00:00:00Z' : ''))
+  assert.deepEqual(items, [{ url: 'docs/a', lastmod: '2026-12-30T00:00:00Z' }, { url: 'docs/b' }])
+  // a checkout of one commit gives every page the time of that commit
+  const deploy = fs.readFileSync(path.join(siteRoot, '../.github/workflows/deploy.yml'), 'utf8')
+  assert.match(deploy, /actions\/checkout@v5\n\s+with:\n\s+fetch-depth: 0/)
+})
+
+test('the lines of the title of the first page are apart in its text', () => {
+  const vue = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/HomePage.vue'), 'utf8')
+  assert.ok(vue.includes('{{ `${line.trim()} ` }}</span>'))
+})
+
 test('a picture of the window has an address of its bytes', () => {
   // a file of `public/` is served under its name, and a browser that kept it
   // shows the old one after it is drawn again: the pictures are files of the
@@ -502,11 +537,11 @@ test('a picture of the window has an address of its bytes', () => {
     for (const file of walkMarkdown(root)) {
       const text = fs.readFileSync(path.join(root, file), 'utf8')
       assert.doesNotMatch(text, /!\[[^\]]*\]\(\/images\/shots\//, `${locale}/${file}: a picture outside ThemeImage`)
-      for (const m of text.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push([`${locale}/${file}`, m[1]])
+      for (const m of text.matchAll(/\/images\/shots\/([\w.-]+\.webp)/g)) named.push([`${locale}/${file}`, m[1]])
     }
   }
   const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
-  for (const m of showcase.matchAll(/\/images\/shots\/([\w.-]+\.png)/g)) named.push(['DesktopShowcase.vue', m[1]])
+  for (const m of showcase.matchAll(/\/images\/shots\/([\w.-]+\.webp)/g)) named.push(['DesktopShowcase.vue', m[1]])
   assert.ok(named.length >= 30, `${named.length} pictures named`)
   for (const [where, name] of named) assert.ok(there.has(name), `${where} names ${name}, which is not there`)
 })
@@ -517,7 +552,7 @@ test('every picture of the window is shown in the palette of the page', () => {
   const shots = path.join(siteRoot, '.vitepress/theme/shots')
   const there = new Set(fs.readdirSync(shots))
   for (const name of there) {
-    const pair = name.replace(/-(dark|light)\.png$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.png`)
+    const pair = name.replace(/-(dark|light)\.webp$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.webp`)
     assert.notEqual(pair, name, `${name} says no palette`)
     assert.ok(there.has(pair), `${name} has no ${pair}`)
   }
@@ -527,8 +562,8 @@ test('every picture of the window is shown in the palette of the page', () => {
     for (const file of walkMarkdown(root)) {
       const text = fs.readFileSync(path.join(root, file), 'utf8')
       for (const [block] of text.matchAll(/<ThemeImage\n[\s\S]*?\/>/g)) {
-        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.png"/.exec(block)
-        const light = /light="\/images\/shots\/([\w-]+)-light\.png"/.exec(block)
+        const dark = /dark="\/images\/shots\/([\w-]+)-dark\.webp"/.exec(block)
+        const light = /light="\/images\/shots\/([\w-]+)-light\.webp"/.exec(block)
         assert.ok(dark && light && dark[1] === light[1], `${locale}/${file}: ${block.split('\n')[1].trim()}`)
         drawn += 1
       }
@@ -536,8 +571,8 @@ test('every picture of the window is shown in the palette of the page', () => {
   }
   assert.ok(drawn >= 24, `${drawn} pictures drawn`)
   const showcase = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DesktopShowcase.vue'), 'utf8')
-  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.png'/g)].map((m) => m[1])
-  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.png'/g)].map((m) => m[1])
+  const darks = [...showcase.matchAll(/dark: '\/images\/shots\/([\w-]+)-dark\.webp'/g)].map((m) => m[1])
+  const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.webp'/g)].map((m) => m[1])
   assert.equal(darks.length, 5)
   assert.deepEqual(lights, darks)
 })
@@ -549,4 +584,59 @@ test('the releases a page has without the network are those the pages name', () 
   assert.equal(FALLBACK_RELEASES[0].version, fixture.desktop)
   assert.equal(FALLBACK_ENGINE_RELEASES[0].version, fixture.engine)
   assert.equal(engineOfDesktop(FALLBACK_RELEASES[0].version), fixture.engine)
+})
+
+test('a text is read on what is under it, in both palettes', () => {
+  // the contrast of WCAG 2 for a text of its usual size, 4.5 to 1
+  const css = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/style.css'), 'utf8')
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const contrast = (a, b) => {
+    const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+    return (high + 0.05) / (low + 0.05)
+  }
+  for (const selector of [':root', '.dark']) {
+    const colors = paletteOf(css, selector)
+    const pairs = [['accent-text', 'accent'], ['accent-text', 'accent-hover'], ['text', 'surface-hover'], ['text-secondary', 'surface-hover']]
+    for (const text of ['text', 'text-secondary', 'text-muted', 'accent']) {
+      for (const under of ['canvas', 'sidebar', 'surface', 'surface-alt']) pairs.push([text, under])
+    }
+    for (const [text, under] of pairs) {
+      const found = contrast(colors[text], colors[under])
+      assert.ok(found >= 4.5, `${selector}: ${text} on ${under} is ${found.toFixed(2)}`)
+    }
+  }
+})
+
+test('the mark is one drawing wherever it is shown', async () => {
+  const css = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/style.css'), 'utf8')
+  const light = paletteOf(css, ':root')
+  const dark = paletteOf(css, '.dark')
+  const file = (name) => fs.readFileSync(path.join(siteRoot, 'public', name), 'utf8')
+  assert.equal(file('mark-light.svg'), markSvg(MARK, light.accent))
+  assert.equal(file('mark-dark.svg'), markSvg(MARK, dark.accent))
+  assert.equal(file('favicon.svg'), iconSvg(light.accent, dark.accent))
+  // opened, it has a layer for each thing that is named
+  assert.deepEqual(openedMark(['a', 'b', 'c']).layers.map((l) => l.label), ['a', 'b', 'c'])
+  // and the browser draws its own bar in the canvas of the page
+  const { default: config } = await import('../.vitepress/config.mts')
+  const bar = config.head.find(([, attrs]) => attrs.name === 'theme-color')
+  assert.equal(bar[1].content, dark.canvas)
+})
+
+test('no component has a color of its own or the shape of a pill', () => {
+  const dir = path.join(siteRoot, '.vitepress/theme/components')
+  for (const name of fs.readdirSync(dir)) {
+    const vue = fs.readFileSync(path.join(dir, name), 'utf8')
+    const style = vue.slice(vue.indexOf('<style'))
+    if (!vue.includes('<style')) continue
+    assert.doesNotMatch(style, /#[0-9a-fA-F]{3,8}\b|rgba?\(/, `${name}: a color that is not of the palette`)
+    for (const [, radius] of style.matchAll(/border-radius:\s*(\d+)px/g)) {
+      assert.ok(Number(radius) <= 4, `${name}: a corner of ${radius}px`)
+    }
+  }
 })

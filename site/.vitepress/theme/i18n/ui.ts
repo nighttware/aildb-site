@@ -1,7 +1,6 @@
 export type LocaleKey = 'en' | 'pt' | 'es'
 
 export interface UiStrings {
-  badge: string
   heroTitle: string
   heroSubtitle: string
   downloadFor: string
@@ -16,10 +15,11 @@ export interface UiStrings {
     label: string
     caption: string
   }[]
+  volumeLabel: string
+  volumeLayers: string[]
   featuresHeading: string
   featuresSubtitle: string
   features: {
-    icon: string
     title: string
     body: string
   }[]
@@ -33,10 +33,10 @@ export interface UiStrings {
   }[]
   copy: string
   copied: string
-  perfBadge: string
   perfHeading: string
   perfSubtitle: string
-  perfStats: { value: string; label: string; detail: string }[]
+  perfColumns: string[]
+  perfStats: { vectors: string; result: string; value: string }[]
   perfFootnote: string
   perfLink: string
   downloadsHeading: string
@@ -44,8 +44,12 @@ export interface UiStrings {
   versionLabel: string
   latestTag: string
   allReleasesLink: string
-  detectedBadge: string
-  downloadBtn: string
+  detected: string
+  platformColumn: string
+  computesColumn: string
+  fileColumn: string
+  sizeColumn: string
+  checksumColumn: string
   sha256Label: string
   verifyLabel: string
   cudaNote: string
@@ -68,18 +72,13 @@ export interface UiStrings {
   desktopRepoTitle: string
   desktopRepoDesc: string
   viewOnGithub: string
-  startBuilding: string
   docsPath: string
-  installDocsPath: string
   perfDocsPath: string
-  mcpDocsPath: string
-  formatDocsPath: string
 }
 
 export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
   en: {
-    badge: 'Local · Portable · Apache-2.0',
-    heroTitle: 'One portable file. Zero daemons. Local vector search.',
+    heroTitle: 'Local vector search. One portable file. Zero daemons.',
     heroSubtitle:
       'aildb indexes folders of text, documents, pictures, recordings and videos, and your own vectors, into a single crash-safe .aildb file, for local semantic search and retrieval-augmented generation (RAG), with embeddings and speech recognition built in. It is available as a desktop app, a command-line tool, an MCP server, and a Rust library.',
     downloadFor: 'Download for',
@@ -116,43 +115,39 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
         caption: 'One-click snippets to connect your indexed directory to Claude Code, Codex, or any MCP client.',
       },
     ],
-    featuresHeading: 'Engineered for local-first developers',
+    volumeLabel: 'One .aildb file holds the vectors, the metadata, the text chunks, the original files and the manifest',
+    volumeLayers: ['Vectors', 'Metadata', 'Text chunks', 'The original files', 'The manifest'],
+    featuresHeading: 'What aildb has',
     featuresSubtitle:
-      'No Docker stack to babysit, no background service eating RAM, and no cloud API keys required.',
+      'It runs on your machine, without Docker, a background service or an API key.',
     features: [
       {
-        icon: 'database',
         title: 'One portable .aildb file',
         body: 'Vectors, metadata, text chunks, the original files, and the manifest live in a single append-only file verified by CRC-32 checksums. Copy it anywhere.',
       },
       {
-        icon: 'layers',
         title: 'Built-in llama.cpp engine',
         body: 'Computes embeddings of texts and pictures locally from GGUF model files with CPU, Vulkan, CUDA, or Apple Metal acceleration, and hears speech with whisper.cpp.',
       },
       {
-        icon: 'folder',
         title: 'Git-aware directory indexing',
         body: 'Tracks text, PDF, Excel and Word files, pictures, recordings and videos incrementally via SHA-256, respects .gitignore, and refreshes automatically before each search.',
       },
       {
-        icon: 'plug',
         title: 'Native MCP server',
         body: 'Expose any codebase or document folder to Claude Code, Codex, or other AI agents over stdio while keeping the model warm: local retrieval for RAG, each passage with its source.',
       },
       {
-        icon: 'search',
         title: 'Exact & tunable vector search',
         body: 'Memory-mapped scans with int8 pruning and IVF groups deliver exact results in milliseconds or sub-2ms recall-tuned search.',
       },
       {
-        icon: 'terminal',
         title: 'Desktop, CLI & Rust crate',
-        body: 'The iced desktop client and the aildb CLI share the exact same Rust engine and file format with zero server overhead.',
+        body: 'The iced desktop client and the aildb CLI share the same Rust engine and the same file format.',
       },
     ],
-    quickstartHeading: 'Start in under a minute',
-    quickstartSubtitle: 'Use the same portable index file from your terminal, your AI coding agent, or your Rust code.',
+    quickstartHeading: 'How to use it',
+    quickstartSubtitle: 'The same index file serves the terminal, an AI agent and Rust code.',
     quickstartTabs: [
       {
         id: 'cli',
@@ -196,7 +191,7 @@ aildb search index.aildb -x 2,1 -f 'kind=wind' -k 2 --data`,
       {
         id: 'rust',
         label: 'Rust Library',
-        note: 'Embed aildb directly inside any Rust 2024 application.',
+        note: 'Search inside your own program.',
         code: `use aildb::search::{self, Query, filter::Filter};
 use aildb::store::Index;
 
@@ -215,27 +210,31 @@ let hits = search::search(&index, &Query {
     ],
     copy: 'Copy',
     copied: 'Copied',
-    perfBadge: 'Measured Benchmarks',
-    perfHeading: 'Fast on disk. Predictable in memory.',
+    perfHeading: 'Search times',
     perfSubtitle:
-      'Memory-mapped reads with 8-bit integer pruning and IVF groups keep exact search snappy even at one million 768-dimensional vectors.',
+      'The median time to find the ten nearest vectors, with 8-bit integers and groups.',
+    perfColumns: ['Vectors', 'Result', 'Median (p50)'],
     perfStats: [
-      { value: '1.16 ms', label: '1M vectors (p50)', detail: '768-dim · int8 + groups · recall 0.95' },
-      { value: '29.81 ms', label: '1M vectors exact (p50)', detail: '768-dim · int8 + groups · 100% exact' },
-      { value: '3.45 ms', label: '100k vectors exact (p50)', detail: '768-dim · int8 + groups · 100% exact' },
-      { value: '0.54 ms', label: '10k vectors exact (p50)', detail: '768-dim · int8 + groups · 100% exact' },
+      { vectors: '1M', result: 'recall 0.95', value: '1.16 ms' },
+      { vectors: '1M', result: '100% exact', value: '29.81 ms' },
+      { vectors: '100k', result: '100% exact', value: '3.45 ms' },
+      { vectors: '10k', result: '100% exact', value: '0.54 ms' },
     ],
     perfFootnote:
-      'Measured via make bench on 2026-12-06 (revision f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
-    perfLink: 'Explore full benchmarks & tuning',
+      '768-dim, int8 + groups. Measured via make bench on 2026-12-06 (revision f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
+    perfLink: 'All the benchmarks',
     downloadsHeading: 'Download aildb',
     downloadsSubtitle:
       'The guided installer installs both aildb-desktop and the aildb CLI/MCP binary in your user directory — no admin rights required.',
     versionLabel: 'Version',
     latestTag: 'Latest',
     allReleasesLink: 'All GitHub releases',
-    detectedBadge: 'Detected',
-    downloadBtn: 'Download',
+    platformColumn: 'Platform',
+    computesColumn: 'Computes on',
+    fileColumn: 'File',
+    sizeColumn: 'Size',
+    checksumColumn: 'Checksum',
+    detected: 'Detected',
     sha256Label: 'SHA-256',
     verifyLabel: 'Verify checksum',
     cudaNote: '* NVIDIA CUDA payload is automatically offered and downloaded on demand by the installer when a supported GPU is detected.',
@@ -249,26 +248,21 @@ let hits = search::search(&index, &Query {
     engineName: 'aildb',
     installsEngine: 'installs the engine',
     linuxHint: 'Extract the archive and run ./aildb-installer',
-    windowsHint: 'Run the .exe to launch the guided setup wizard',
+    windowsHint: 'Open the file and follow the installer',
     macosHint: 'Open the .dmg and launch Install aildb.app',
-    ecosystemHeading: 'Two focused repositories. One shared engine.',
-    ecosystemSubtitle: 'aildb keeps the storage & embedding engine decoupled from the graphical client.',
+    ecosystemHeading: 'Source code',
+    ecosystemSubtitle: 'The engine and the desktop app are two repositories, both under the Apache License 2.0.',
     engineRepoTitle: 'nighttware/aildb',
     engineRepoDesc: 'Core Rust library, single-file binary format, llama.cpp embedding engine, CLI, MCP server, and Containerfile.',
     desktopRepoTitle: 'nighttware/aildb-desktop',
-    desktopRepoDesc: 'Cross-platform iced desktop application, multi-platform GPU-aware installer, and this documentation site.',
+    desktopRepoDesc: 'Cross-platform iced desktop application, and its installer for Linux, Windows and macOS.',
     viewOnGithub: 'View on GitHub',
-    startBuilding: 'Get Started Guide',
     docsPath: '/docs/getting-started/',
-    installDocsPath: '/docs/getting-started/installation',
     perfDocsPath: '/docs/advanced/performance',
-    mcpDocsPath: '/docs/guides/mcp-integration',
-    formatDocsPath: '/docs/advanced/format-durability',
   },
 
   pt: {
-    badge: 'Local · Portátil · Apache-2.0',
-    heroTitle: 'Um arquivo portátil. Zero daemons. Busca vetorial local.',
+    heroTitle: 'Busca vetorial local. Um arquivo portátil. Zero daemons.',
     heroSubtitle:
       'O aildb indexa pastas contendo textos, documentos, imagens, gravações e vídeos, e também vetores personalizados, em um único arquivo .aildb resistente a falhas, para busca semântica local e RAG (geração aumentada por recuperação), com embeddings e reconhecimento de fala integrados. Está disponível como aplicativo desktop, linha de comando (CLI), servidor MCP e biblioteca Rust.',
     downloadFor: 'Baixar para',
@@ -305,43 +299,39 @@ let hits = search::search(&index, &Query {
         caption: 'Comandos prontos para copiar e conectar seu diretório indexado ao Claude Code, Codex ou qualquer cliente MCP.',
       },
     ],
-    featuresHeading: 'Feito para desenvolvedores local-first',
+    volumeLabel: 'Um arquivo .aildb guarda os vetores, os metadados, os trechos de texto, os arquivos originais e o manifesto',
+    volumeLayers: ['Vetores', 'Metadados', 'Trechos de texto', 'Arquivos originais', 'Manifesto'],
+    featuresHeading: 'O que o aildb tem',
     featuresSubtitle:
-      'Sem pilhas Docker para manter, sem serviço em segundo plano consumindo RAM e sem chaves de API na nuvem.',
+      'Roda na sua máquina, sem Docker, sem serviço em segundo plano e sem chave de API.',
     features: [
       {
-        icon: 'database',
         title: 'Um único arquivo .aildb',
         body: 'Vetores, metadados, trechos de texto, os arquivos originais e o manifesto ficam em um arquivo append-only verificado por CRC-32. Copie para qualquer máquina.',
       },
       {
-        icon: 'layers',
         title: 'Motor llama.cpp embutido',
         body: 'Calcula embeddings de textos e imagens localmente a partir de arquivos GGUF com aceleração por CPU, Vulkan, CUDA ou Apple Metal, e ouve a fala com whisper.cpp.',
       },
       {
-        icon: 'folder',
         title: 'Indexação integrada ao Git',
         body: 'Acompanha textos, PDF, Excel e Word, imagens, gravações e vídeos incrementalmente via SHA-256, respeita .gitignore e atualiza automaticamente antes da busca.',
       },
       {
-        icon: 'plug',
         title: 'Servidor MCP nativo',
         body: 'Exponha qualquer repositório ou pasta de documentos para Claude Code, Codex ou agentes de IA via stdio mantendo o modelo carregado: recuperação local para RAG, cada trecho com a sua fonte.',
       },
       {
-        icon: 'search',
         title: 'Busca exata e ajustável',
         body: 'Leitura via mmap com poda int8 e grupos IVF entrega resultados exatos em milissegundos ou busca com recall abaixo de 2 ms.',
       },
       {
-        icon: 'terminal',
         title: 'Desktop, CLI e crate Rust',
-        body: 'O cliente desktop em iced e a CLI aildb compartilham exatamente o mesmo motor Rust e o mesmo formato de arquivo.',
+        body: 'O cliente desktop em iced e a CLI aildb compartilham o mesmo motor Rust e o mesmo formato de arquivo.',
       },
     ],
-    quickstartHeading: 'Comece em menos de um minuto',
-    quickstartSubtitle: 'Use o mesmo arquivo de índice portátil no terminal, no seu agente de IA ou no código Rust.',
+    quickstartHeading: 'Como usar',
+    quickstartSubtitle: 'O mesmo arquivo de índice serve ao terminal, a um agente de IA e ao código Rust.',
     quickstartTabs: [
       {
         id: 'cli',
@@ -385,7 +375,7 @@ aildb search index.aildb -x 2,1 -f 'kind=wind' -k 2 --data`,
       {
         id: 'rust',
         label: 'Biblioteca Rust',
-        note: 'Embuta o aildb diretamente em qualquer aplicação Rust 2024.',
+        note: 'Busque dentro do seu próprio programa.',
         code: `use aildb::search::{self, Query, filter::Filter};
 use aildb::store::Index;
 
@@ -404,27 +394,31 @@ let hits = search::search(&index, &Query {
     ],
     copy: 'Copiar',
     copied: 'Copiado',
-    perfBadge: 'Benchmarks Medidos',
-    perfHeading: 'Rápido no disco. Previsível na memória.',
+    perfHeading: 'Tempos de busca',
     perfSubtitle:
-      'Leitura mapeada em memória com poda por inteiros de 8 bits e grupos IVF mantém a busca exata ágil mesmo com 1 milhão de vetores de 768 dimensões.',
+      'O tempo mediano para achar os dez vetores mais próximos, com inteiros de 8 bits e grupos.',
+    perfColumns: ['Vetores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
-      { value: '1,16 ms', label: '1M vetores (p50)', detail: '768-dim · int8 + grupos · recall 0.95' },
-      { value: '29,81 ms', label: '1M vetores exato (p50)', detail: '768-dim · int8 + grupos · 100% exato' },
-      { value: '3,45 ms', label: '100k vetores exato (p50)', detail: '768-dim · int8 + grupos · 100% exato' },
-      { value: '0,54 ms', label: '10k vetores exato (p50)', detail: '768-dim · int8 + grupos · 100% exato' },
+      { vectors: '1M', result: 'recall 0.95', value: '1,16 ms' },
+      { vectors: '1M', result: '100% exato', value: '29,81 ms' },
+      { vectors: '100k', result: '100% exato', value: '3,45 ms' },
+      { vectors: '10k', result: '100% exato', value: '0,54 ms' },
     ],
     perfFootnote:
-      'Medido via make bench em 2026-12-06 (revisão f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
-    perfLink: 'Ver benchmarks completos e otimização',
+      '768 dimensões, int8 + grupos. Medido via make bench em 2026-12-06 (revisão f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+    perfLink: 'Todos os benchmarks',
     downloadsHeading: 'Baixar o aildb',
     downloadsSubtitle:
       'O instalador guiado instala tanto o aildb-desktop quanto o binário CLI/MCP aildb na pasta do usuário — sem precisar de administrador.',
     versionLabel: 'Versão',
     latestTag: 'Mais recente',
     allReleasesLink: 'Todas as releases no GitHub',
-    detectedBadge: 'Detectado',
-    downloadBtn: 'Baixar',
+    platformColumn: 'Plataforma',
+    computesColumn: 'Calcula em',
+    fileColumn: 'Arquivo',
+    sizeColumn: 'Tamanho',
+    checksumColumn: 'Checksum',
+    detected: 'Detectado',
     sha256Label: 'SHA-256',
     verifyLabel: 'Verificar checksum',
     cudaNote: '* O payload NVIDIA CUDA é oferecido e baixado sob demanda pelo instalador quando uma GPU compatível é detectada.',
@@ -438,26 +432,21 @@ let hits = search::search(&index, &Query {
     engineName: 'aildb',
     installsEngine: 'instala o motor',
     linuxHint: 'Extraia o arquivo e execute ./aildb-installer',
-    windowsHint: 'Execute o .exe para abrir o assistente de instalação',
+    windowsHint: 'Abra o arquivo e siga o instalador',
     macosHint: 'Abra o .dmg e execute Install aildb.app',
-    ecosystemHeading: 'Dois repositórios focados. Um motor compartilhado.',
-    ecosystemSubtitle: 'O aildb mantém o motor de armazenamento e embeddings desacoplado da interface gráfica.',
+    ecosystemHeading: 'Código-fonte',
+    ecosystemSubtitle: 'O motor e o aplicativo desktop são dois repositórios, os dois sob a Apache License 2.0.',
     engineRepoTitle: 'nighttware/aildb',
     engineRepoDesc: 'Biblioteca Rust, formato binário de arquivo único, motor llama.cpp, CLI, servidor MCP e Containerfile.',
     desktopRepoTitle: 'nighttware/aildb-desktop',
-    desktopRepoDesc: 'Aplicativo desktop em iced, instalador multiplataforma com detecção de GPU e este portal de documentação.',
+    desktopRepoDesc: 'Aplicativo desktop em iced, e seu instalador para Linux, Windows e macOS.',
     viewOnGithub: 'Ver no GitHub',
-    startBuilding: 'Guia Primeiros Passos',
     docsPath: '/pt/docs/getting-started/',
-    installDocsPath: '/pt/docs/getting-started/installation',
     perfDocsPath: '/pt/docs/advanced/performance',
-    mcpDocsPath: '/pt/docs/guides/mcp-integration',
-    formatDocsPath: '/pt/docs/advanced/format-durability',
   },
 
   es: {
-    badge: 'Local · Portátil · Apache-2.0',
-    heroTitle: 'Un archivo portátil. Cero daemons. Búsqueda vectorial local.',
+    heroTitle: 'Búsqueda vectorial local. Un archivo portátil. Cero daemons.',
     heroSubtitle:
       'aildb indexa carpetas con textos, documentos, imágenes, grabaciones y videos, y también vectores personalizados, en un solo archivo .aildb tolerante a fallos, para búsqueda semántica local y RAG (generación aumentada por recuperación), con embeddings y reconocimiento de voz integrados. Está disponible como aplicación de escritorio, línea de comandos (CLI), servidor MCP y librería Rust.',
     downloadFor: 'Descargar para',
@@ -494,43 +483,39 @@ let hits = search::search(&index, &Query {
         caption: 'Fragmentos listos para copiar y conectar tu directorio indexado a Claude Code, Codex o cualquier cliente MCP.',
       },
     ],
-    featuresHeading: 'Diseñado para desarrolladores local-first',
+    volumeLabel: 'Un archivo .aildb guarda los vectores, los metadatos, los fragmentos de texto, los archivos originales y el manifiesto',
+    volumeLayers: ['Vectores', 'Metadatos', 'Fragmentos de texto', 'Archivos originales', 'Manifiesto'],
+    featuresHeading: 'Qué tiene aildb',
     featuresSubtitle:
-      'Sin pilas Docker que administrar, sin servicios en segundo plano consumiendo RAM y sin claves API en la nube.',
+      'Funciona en tu máquina, sin Docker, sin servicios en segundo plano y sin clave de API.',
     features: [
       {
-        icon: 'database',
         title: 'Un único archivo .aildb',
         body: 'Vectores, metadatos, fragmentos de texto, los archivos originales y el manifiesto viven en un archivo append-only verificado por CRC-32. Cópialo donde quieras.',
       },
       {
-        icon: 'layers',
         title: 'Motor llama.cpp integrado',
         body: 'Calcula embeddings de textos e imágenes localmente desde archivos GGUF con aceleración por CPU, Vulkan, CUDA o Apple Metal, y escucha la voz con whisper.cpp.',
       },
       {
-        icon: 'folder',
         title: 'Indexación integrada con Git',
         body: 'Rastrea textos, PDF, Excel y Word, imágenes, grabaciones y videos de forma incremental con SHA-256, respeta .gitignore y se actualiza automáticamente antes de cada búsqueda.',
       },
       {
-        icon: 'plug',
         title: 'Servidor MCP nativo',
         body: 'Conecta cualquier repositorio o carpeta de documentos a Claude Code, Codex u otros agentes de IA vía stdio manteniendo el modelo cargado: recuperación local para RAG, cada pasaje con su fuente.',
       },
       {
-        icon: 'search',
         title: 'Búsqueda exacta y ajustable',
         body: 'Lecturas mmap con poda int8 y grupos IVF ofrecen resultados exactos en milisegundos o búsqueda con recall en menos de 2 ms.',
       },
       {
-        icon: 'terminal',
         title: 'Escritorio, CLI y crate Rust',
-        body: 'La app de escritorio en iced y la CLI aildb comparten exactamente el mismo motor Rust y el mismo formato de archivo.',
+        body: 'La app de escritorio en iced y la CLI aildb comparten el mismo motor Rust y el mismo formato de archivo.',
       },
     ],
-    quickstartHeading: 'Empieza en menos de un minuto',
-    quickstartSubtitle: 'Usa el mismo archivo de índice portátil desde tu terminal, tu agente de IA o tu código Rust.',
+    quickstartHeading: 'Cómo se usa',
+    quickstartSubtitle: 'El mismo archivo de índice sirve a la terminal, a un agente de IA y al código Rust.',
     quickstartTabs: [
       {
         id: 'cli',
@@ -574,7 +559,7 @@ aildb search index.aildb -x 2,1 -f 'kind=wind' -k 2 --data`,
       {
         id: 'rust',
         label: 'Librería Rust',
-        note: 'Integra aildb directamente dentro de cualquier aplicación Rust 2024.',
+        note: 'Busca dentro de tu propio programa.',
         code: `use aildb::search::{self, Query, filter::Filter};
 use aildb::store::Index;
 
@@ -593,27 +578,31 @@ let hits = search::search(&index, &Query {
     ],
     copy: 'Copiar',
     copied: 'Copiado',
-    perfBadge: 'Benchmarks Medidos',
-    perfHeading: 'Rápido en disco. Predecible en memoria.',
+    perfHeading: 'Tiempos de búsqueda',
     perfSubtitle:
-      'Lecturas mapeadas en memoria con poda int8 y grupos IVF mantienen las búsquedas exactas ágiles incluso con un millón de vectores de 768 dimensiones.',
+      'El tiempo mediano para encontrar los diez vectores más cercanos, con enteros de 8 bits y grupos.',
+    perfColumns: ['Vectores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
-      { value: '1.16 ms', label: '1M vectores (p50)', detail: '768-dim · int8 + grupos · recall 0.95' },
-      { value: '29.81 ms', label: '1M vectores exacto (p50)', detail: '768-dim · int8 + grupos · 100% exacto' },
-      { value: '3.45 ms', label: '100k vectores exacto (p50)', detail: '768-dim · int8 + grupos · 100% exacto' },
-      { value: '0.54 ms', label: '10k vectores exacto (p50)', detail: '768-dim · int8 + grupos · 100% exacto' },
+      { vectors: '1M', result: 'recall 0.95', value: '1.16 ms' },
+      { vectors: '1M', result: '100% exacto', value: '29.81 ms' },
+      { vectors: '100k', result: '100% exacto', value: '3.45 ms' },
+      { vectors: '10k', result: '100% exacto', value: '0.54 ms' },
     ],
     perfFootnote:
-      'Medido mediante make bench el 2026-12-06 (revisión f68a310, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
-    perfLink: 'Ver benchmarks completos y ajustes',
+      '768 dimensiones, int8 + grupos. Medido mediante make bench el 2026-12-06 (revisión f68a310, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+    perfLink: 'Todos los benchmarks',
     downloadsHeading: 'Descargar aildb',
     downloadsSubtitle:
       'El instalador guiado instala tanto aildb-desktop como el binario CLI/MCP aildb en tu carpeta de usuario — sin permisos de administrador.',
     versionLabel: 'Versión',
     latestTag: 'Última',
     allReleasesLink: 'Todas las releases en GitHub',
-    detectedBadge: 'Detectado',
-    downloadBtn: 'Descargar',
+    platformColumn: 'Plataforma',
+    computesColumn: 'Calcula en',
+    fileColumn: 'Archivo',
+    sizeColumn: 'Tamaño',
+    checksumColumn: 'Checksum',
+    detected: 'Detectado',
     sha256Label: 'SHA-256',
     verifyLabel: 'Verificar checksum',
     cudaNote: '* El paquete NVIDIA CUDA se ofrece y descarga bajo demanda desde el instalador cuando se detecta una GPU compatible.',
@@ -627,21 +616,17 @@ let hits = search::search(&index, &Query {
     engineName: 'aildb',
     installsEngine: 'instala el motor',
     linuxHint: 'Extrae el archivo y ejecuta ./aildb-installer',
-    windowsHint: 'Ejecuta el .exe para iniciar el asistente de instalación',
+    windowsHint: 'Abre el archivo y sigue el instalador',
     macosHint: 'Abre el .dmg y ejecuta Install aildb.app',
-    ecosystemHeading: 'Dos repositorios enfocados. Un motor compartido.',
-    ecosystemSubtitle: 'aildb mantiene el motor de almacenamiento y embeddings desacoplado del cliente gráfico.',
+    ecosystemHeading: 'Código fuente',
+    ecosystemSubtitle: 'El motor y la aplicación de escritorio son dos repositorios, ambos bajo la Apache License 2.0.',
     engineRepoTitle: 'nighttware/aildb',
     engineRepoDesc: 'Librería Rust, formato binario de archivo único, motor llama.cpp, CLI, servidor MCP y Containerfile.',
     desktopRepoTitle: 'nighttware/aildb-desktop',
-    desktopRepoDesc: 'Aplicación de escritorio en iced, instalador multiplataforma con detección de GPU y este portal de documentación.',
+    desktopRepoDesc: 'Aplicación de escritorio en iced, y su instalador para Linux, Windows y macOS.',
     viewOnGithub: 'Ver en GitHub',
-    startBuilding: 'Guía de Primeros Pasos',
     docsPath: '/es/docs/getting-started/',
-    installDocsPath: '/es/docs/getting-started/installation',
     perfDocsPath: '/es/docs/advanced/performance',
-    mcpDocsPath: '/es/docs/guides/mcp-integration',
-    formatDocsPath: '/es/docs/advanced/format-durability',
   },
 }
 

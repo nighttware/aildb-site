@@ -5,102 +5,122 @@ description: "A tour of the five views of aildb-desktop: semantic search with pr
 
 # Desktop Views Guide
 
-`aildb-desktop` organizes every workflow into five dedicated views accessible from the left sidebar.
-
 ## 1. Search
 
-The primary conversational search canvas.
-
 <ThemeImage
-  dark="/images/shots/search-feed-dark.png"
-  light="/images/shots/search-feed-light.png"
+  dark="/images/shots/search-feed-dark.webp"
+  light="/images/shots/search-feed-light.webp"
   alt="aildb-desktop Search view with document preview"
-  caption="Search view in dark and light modes, showing ranked result cards and the collapsible preview pane."
 />
 
-- **Directory targets**: Enter plain words in the floating composer. By default, `aildb-desktop` refreshes changed files in the directory before scoring (matching `aildb search DIRECTORY --text`) and keeps the GGUF model loaded in memory between searches of the same directory.
-- **File targets (`.aildb`)**: Enter a comma-separated query vector such as `0.25, -1.0, 0.5`.
-- **Collapsible Options row**: Toggle the sliders button inside the composer to configure:
-  - **Limit (`-k`)**: Maximum hits returned.
-  - **Filters (`-f`)**: One or more metadata filter expressions (e.g. `language=rust`, `path^=src/`).
-  - **Recall (`-r`)**: Optional recall share `(0, 1]` for grouped indexes.
-  - **No refresh (`--stale`)**: Skip filesystem checks and search the existing `.aildb` immediately.
-  - **Least score**: Optional. When no result reaches it the turn says so, and **Show them anyway** lists the ranked results below it.
-- **What a result is worth**: under the last turn, a line names the model and explains the score — a similarity within one model and one collection, not a probability. A turn says when the index could not be refreshed because another writer held it, and a result from a PDF file with unread pages says which pages. The preview joins wrapped prose lines, scrolls code, and has **Copy** (the passage under its file and line or page range) and **Open file**.
-- **History**: each source keeps its own questions while the window is open; the feed follows a new result only when you are at its end; active options show as chips beside the composer with one **Clear**.
-- **Interactive results & preview**: Each query appends a turn to the feed with rank, score badge, the file, its place and its language, and a text snippet. Click any card to open or update the right-hand preview pane.
-- **A preview for each format**: the place of a result is what the engine says of the record — the lines of a text, the page of a PDF file, the sheet and cells of a workbook, the heading and paragraphs or table rows of a Word document, the width and height of a picture. The preview draws it accordingly: a picture fitted to the pane, with **Zoom** and **Fit**; the rows of a sheet or of a table as a grid whose headings stay in view; a passage of a document under its heading. The card of a picture has it small at its left. They are read from the copy of the file that the index keeps, so an index moved away from its directory still shows them.
-- **Recordings and videos**: a result has an interval where another has lines — `speech, 0:01:05–0:01:20` with what was heard as its text, or `scene, 0:02:00–0:02:30` with `frame at 0:02:01`. The preview of a scene draws its frame as the video is shown. Every frame before it is decoded, so the frame of a late scene of a long video takes a while.
-- **What the index left out**: a turn says how many pictures were left out because the model has no projector, how many recordings and videos because the index has no speech model, the files a reader could not read, and the tracks that were not read whole.
-- **Re-run with updated options**: Submit an empty composer after modifying options to re-run your last query.
+### Ask
+
+- **A directory** is searched in plain words. New and changed files are read before the search.
+- **An `.aildb` file** opened on its own is searched by a vector: `0.25, -1.0, 0.5`.
+- **A picture** can be the question when the directory was indexed with a projector: choose a PNG or JPEG file with **Picture**, or drop it on the window.
+- **New search** clears the questions of the source. They are kept only while the window is open.
+
+### Results
+
+The question you send goes to the top, with its results under it. Each one has the file, the place in it, a snippet and the score. Click a result to open its preview.
+
+The score compares results of one model in one collection. It is not a probability.
+
+A notice appears with the results when:
+
+- the index could not be refreshed, because another process was writing it;
+- pictures were left out for lack of a projector, or recordings and videos for lack of a speech model;
+- a file, a page of a PDF file or a track of a recording or video could not be read.
+
+### Preview
+
+The preview comes from the copy of the file kept in the index, so it works even when the original folder is gone. An index made with the text off (`--store off`) keeps no copy to show.
+
+| Format | What it shows |
+|---|---|
+| Text and code | The passage and its lines |
+| PDF | The passage and its page |
+| Excel | The cells, in a grid with the headings in view |
+| Word | The passage or the table, under its heading |
+| Picture | The picture, with **Zoom** and **Fit** |
+| Recording | What was said and its interval, such as `0:01:05–0:01:20` |
+| Video | The frame of the scene. It can take a while late in a long video |
+
+**Copy** copies the passage with its file and place. **Open file** opens the file.
+
+### Options
+
+| Option | What it does | In the CLI |
+|---|---|---|
+| **Limit** | The most results shown | `-k` |
+| **Filters** | Only results with these metadata, such as `language=rust` or `path^=src/` | `-f` |
+| **Recall** | On an index with groups, trades some accuracy for speed. From 0 to 1 | `-r` |
+| **No refresh** | Searches without reading the changed files | `--stale` |
+| **Least score** | Shows only results with this score or more. When there are none, **Show them anyway** lists the others | `--min-score` |
+
+To repeat the last question with other options, change them and press **Search** with the field empty. **Clear** removes the options.
 
 ## 2. Index
 
-Configure and run incremental directory indexing.
-
 <ThemeImage
-  dark="/images/shots/index-dark.png"
-  light="/images/shots/index-light.png"
+  dark="/images/shots/index-dark.webp"
+  light="/images/shots/index-light.webp"
   alt="aildb-desktop Index view"
-  caption="Index view with GGUF model settings, the projector and the speech model, chunking parameters, and what the last run did."
 />
 
-- **Embedding Model**: Enter or **Browse** for a GGUF model file, plus optional `Document prefix` and `Query prefix` (e.g. `search_document: ` and `search_query: ` for `nomic-embed-text`).
-- **Projector of a model of images** (optional): with it the pictures of the directory and the scenes of its videos are indexed, as `--projector` does.
-- **Model of speech of whisper.cpp** (optional): with it what is said in recordings and videos is indexed, as `--speech-model` does. While a recording is heard the progress line says how much was, as `1:02:05 heard`.
-- **Computed on**: the device that embeds, among those the engine finds (as `aildb devices` lists them), or the one llama.cpp chooses.
-- **A directory without an index** opens on this view, pre-filled with the installer's model or the one used last, with a line saying which and why.
-- **Chunking & Storage**:
-  - `Lines per chunk` (default `40`) and `Bytes per chunk` (default `1500`).
-  - **Keep text** (`--store`), **Groups** (`--groups`), and **8-bit integers** (`--int8`).
-- **Live progress & resumable Stop**: Click **Index directory** to embed files with a live progress bar and file/chunk counters. Clicking **Stop** halts cleanly before the next 1,024-chunk batch; everything already published remains valid in `.aildb`, and the next run resumes from the remaining files.
-- **Run summary**: Once complete, the view says in sentences what the run did: the day of the run, the passages and files of the index and its size, what was new, changed and gone, what the model embedded, the PDF files some of whose pages were not read and the files that could not be read with why, for how long the run heard, and the tracks of recordings and videos that were not read whole.
+A directory without an index opens here, with the model of the installer or the one used last already filled in.
+
+- **Embedding model**: the GGUF file and the prefixes it asks for. For `nomic-embed-text` they are `search_document: ` and `search_query: `.
+- **Projector of a model of images** (optional): also indexes the pictures and the scenes of videos.
+- **Model of speech of whisper.cpp** (optional): also indexes what is said in recordings and videos.
+- **Computed on**: the device that computes the embeddings.
+- **Chunking and storage**: the size of each chunk (`40` lines and `1500` bytes by default), and whether the index keeps the text, groups and 8-bit integers. See [Directory Indexing](/docs/cli/directory-indexing).
+
+**Index directory** starts the run. **Stop** ends it before the next batch of 1,024 chunks; what was indexed is kept, and the next run goes on from there.
+
+At the end, **Last run** says what was indexed and lists the files that could not be read, with the reason.
 
 ## 3. Browser
 
-Verify file integrity and inspect every record inside an index.
-
 <ThemeImage
-  dark="/images/shots/browser-dark.png"
-  light="/images/shots/browser-light.png"
+  dark="/images/shots/browser-dark.webp"
+  light="/images/shots/browser-light.webp"
   alt="aildb-desktop Browser view"
-  caption="Browser view displaying full CRC-32 validation stats alongside paginated record inspection."
 />
 
-- Runs the exact same full-file validation as `aildb check`, displaying dimension, measure, active/removed records, segment count, groups, `int8` segments, sequence number, file bytes, tail bytes, and root section sizes.
-- Lists records **200 per page** with chevron navigation controls that page smoothly without re-running the integrity check.
-- Click any record to inspect it in the right-hand preview pane, drawn as in **Search**: text, a picture, cells, a passage, or the frame of a scene. Click **Check file** to re-verify on demand.
+Opening an index here checks the whole file, as `aildb check` does, and shows its numbers. **Check file** checks it again.
+
+The records are listed 200 to a page. Click one to see its preview.
 
 ## 4. Build
 
-Create standalone `.aildb` files from precomputed vectors and JSON Lines metadata.
-
 <ThemeImage
-  dark="/images/shots/build-dark.png"
-  light="/images/shots/build-light.png"
+  dark="/images/shots/build-dark.webp"
+  light="/images/shots/build-light.webp"
   alt="aildb-desktop Build view"
-  caption="Build view for compiling portable .aildb files from JSONL records and optional binary32 vectors."
 />
 
-- Choose a **Records (JSON Lines)** file, an optional **Vectors (binary32)** file, and the **Output index file** path using file picker buttons.
-- Select vector **Dimension** (inferred from records when inline vectors are present), distance **Measure** (`cosine`, `l2`, or `dot`), and enable **8-bit integers** and/or **Groups**.
-- Once built, the new `.aildb` file automatically becomes the active target in the sidebar.
+Makes an `.aildb` file from vectors you already have:
+
+1. Choose the **Records (JSON Lines)** file and, if the vectors are not in it, the **Vectors (binary32)** file.
+2. Choose where to save it, in **Output index file**.
+3. Set the **Dimension**, which is inferred when the vectors are in the records, and the **Measure**: `cosine`, `l2` or `dot`.
+4. For a large index, turn on **8-bit integers** and **Groups**.
+
+The new file becomes the active source. The format of the records is in [Custom Indexes & Filters](/docs/cli/custom-indexes).
 
 ## 5. MCP
 
-Connect the active directory or index file to AI coding agents without typing paths by hand.
-
 <ThemeImage
-  dark="/images/shots/mcp-dark.png"
-  light="/images/shots/mcp-light.png"
+  dark="/images/shots/mcp-dark.webp"
+  light="/images/shots/mcp-light.webp"
   alt="aildb-desktop MCP view"
-  caption="MCP view generates shell-safe copyable configurations for Claude Code, Codex, and generic MCP clients."
 />
 
-Provides three ready-to-copy cards with instant check confirmation:
+Copy the configuration of your client:
 
-1. **Claude Code**: A shell-escaped `claude mcp add` command (POSIX single quotes on Linux/macOS; PowerShell-safe single quotes on Windows so backslashes and `$` are preserved).
-2. **Codex (`~/.codex/config.toml`)**: Ready-to-paste TOML block.
-3. **JSON (`mcpServers`)**: Standard JSON configuration block for other MCP-compatible clients.
+- **Claude Code**: the `claude mcp add` command, for the shell of Linux and macOS, or for PowerShell on Windows.
+- **Codex**: the block for `~/.codex/config.toml`.
+- **JSON (`mcpServers`)**: for other MCP clients.
 
-The generated command automatically resolves the sibling `aildb` executable installed next to `aildb-desktop` when present, falling back to `aildb` on `PATH`.
+The command uses the `aildb` installed beside the window or, without it, the one on `PATH`.

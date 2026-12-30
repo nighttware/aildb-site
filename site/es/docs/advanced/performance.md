@@ -5,7 +5,7 @@ description: "Latencia medida de la búsqueda de aildb con 10.000, 100.000 y un 
 
 # Rendimiento y Benchmarks
 
-aildb consigue búsquedas en milisegundos directamente desde disco sin servidor combinando **E/S mapeada en memoria sin copias (`mmap`)**, **poda exacta con enteros de 8 bits (`--int8`)**, **agrupación IVF (`-g`)** y **puntuación multinúcleo** mediante Rayon.
+Una búsqueda mapea el índice desde el disco y puntúa los vectores en todos los núcleos. Dos opciones hacen que lea menos: enteros de 8 bits (`--int8`) y grupos (`-g`).
 
 ## Cómo funcionan las opciones de optimización
 

@@ -3,7 +3,6 @@ import { ref, computed } from 'vue'
 import { useData } from 'vitepress'
 import { shot } from '../composables/shots'
 import { UI_STRINGS, getLocaleKey } from '../i18n/ui'
-import BrandIcon from './BrandIcon.vue'
 
 const { lang, isDark } = useData()
 const t = computed(() => UI_STRINGS[getLocaleKey(lang.value)])
@@ -11,31 +10,26 @@ const t = computed(() => UI_STRINGS[getLocaleKey(lang.value)])
 type TabId = 'search' | 'index' | 'browser' | 'build' | 'mcp'
 const activeTab = ref<TabId>('search')
 
-const TAB_ASSETS: Record<TabId, { icon: string; dark: string; light?: string }> = {
+const TAB_ASSETS: Record<TabId, { dark: string; light?: string }> = {
   search: {
-    icon: 'search',
-    dark: '/images/shots/search-feed-dark.png',
-    light: '/images/shots/search-feed-light.png',
+    dark: '/images/shots/search-feed-dark.webp',
+    light: '/images/shots/search-feed-light.webp',
   },
   index: {
-    icon: 'layers',
-    dark: '/images/shots/index-dark.png',
-    light: '/images/shots/index-light.png',
+    dark: '/images/shots/index-dark.webp',
+    light: '/images/shots/index-light.webp',
   },
   browser: {
-    icon: 'list',
-    dark: '/images/shots/browser-dark.png',
-    light: '/images/shots/browser-light.png',
+    dark: '/images/shots/browser-dark.webp',
+    light: '/images/shots/browser-light.webp',
   },
   build: {
-    icon: 'hammer',
-    dark: '/images/shots/build-dark.png',
-    light: '/images/shots/build-light.png',
+    dark: '/images/shots/build-dark.webp',
+    light: '/images/shots/build-light.webp',
   },
   mcp: {
-    icon: 'plug',
-    dark: '/images/shots/mcp-dark.png',
-    light: '/images/shots/mcp-light.png',
+    dark: '/images/shots/mcp-dark.webp',
+    light: '/images/shots/mcp-light.webp',
   },
 }
 
@@ -51,95 +45,50 @@ const currentImage = computed(() => {
 </script>
 
 <template>
-  <div class="showcase-wrap">
-    <div class="showcase-tabs" role="tablist" :aria-label="t.showcaseLabel">
-      <button
-        v-for="tab in t.showcaseTabs"
-        :key="tab.id"
-        type="button"
-        role="tab"
-        :aria-selected="activeTab === tab.id"
-        class="showcase-tab"
-        :class="{ active: activeTab === tab.id }"
-        @click="activeTab = tab.id"
-      >
-        <BrandIcon :name="TAB_ASSETS[tab.id].icon" :size="15" />
-        <span>{{ tab.label }}</span>
-      </button>
+  <div class="aildb-split">
+    <div class="aildb-section-header">
+      <h2>{{ t.showcaseLabel }}</h2>
+      <p>{{ currentMeta.caption }}</p>
     </div>
 
-    <div class="showcase-window">
+    <div>
+      <div class="aildb-tabs showcase-tabs" role="tablist" :aria-label="t.showcaseLabel">
+        <button
+          v-for="tab in t.showcaseTabs"
+          :key="tab.id"
+          type="button"
+          role="tab"
+          :aria-selected="activeTab === tab.id"
+          class="aildb-tab"
+          :class="{ active: activeTab === tab.id }"
+          @click="activeTab = tab.id"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+
       <img
         :src="currentImage"
         :alt="`aildb-desktop — ${currentMeta.label}`"
+        width="2400"
+        height="1560"
         class="showcase-img"
       />
     </div>
-
-    <p class="showcase-caption">{{ currentMeta.caption }}</p>
   </div>
 </template>
 
 <style scoped>
-.showcase-wrap {
-  margin-top: 44px;
-}
-
 .showcase-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.showcase-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  background: var(--aildb-surface-alt);
-  border: 1px solid var(--aildb-border);
-  color: var(--aildb-text-secondary);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.showcase-tab:hover {
-  background: var(--aildb-surface-hover);
-  border-color: var(--aildb-border-strong);
-  color: var(--aildb-text);
-}
-
-.showcase-tab.active {
-  background: var(--aildb-accent-soft);
-  border-color: var(--aildb-accent);
-  color: var(--aildb-accent);
-}
-
-.showcase-window {
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--aildb-border-strong);
-  background: var(--aildb-surface);
-  box-shadow: 0 22px 54px var(--aildb-shadow);
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--aildb-border);
 }
 
 .showcase-img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.showcase-caption {
-  margin: 14px auto 0;
-  max-width: 660px;
-  text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--aildb-text-secondary);
+  border: 1px solid var(--aildb-border-strong);
+  border-radius: 4px;
 }
 </style>

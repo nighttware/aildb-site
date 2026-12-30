@@ -5,7 +5,7 @@ description: "aildb index indexes a folder of code, text, PDF, Excel, Word, pict
 
 # Directory Indexing & Semantic Search
 
-`aildb index DIRECTORY` creates and incrementally maintains a single-file semantic index at `DIRECTORY/.aildb` using the built-in `llama.cpp` embedding engine. Every piece of metadata — configuration, model path, prefixes, and tracked file manifest — is stored inside root sections of `.aildb`, and so is a copy of each indexed file, so copying that file copies the entire index.
+`aildb index DIRECTORY` creates the index at `DIRECTORY/.aildb`. The next runs read only what changed. The file also keeps the configuration and a copy of each indexed file, so copying it copies the whole index.
 
 ## Creating and refreshing an index
 
@@ -129,3 +129,11 @@ aildb search DIRECTORY --text "where is the file lock acquired?" -k 5 --data
 - Pass `--stale` to skip the refresh and query the currently published `.aildb` as-is (useful when another writer holds `.aildb.lock` or for read-only mounts).
 - Combine with any [metadata filter](/docs/cli/custom-indexes#metadata-filters), `-r / --recall`, `-p / --probes`, `--device`, or `--threads`.
 - `--min-score SCORE` prints only the records of at least this score, for a cosine or dot-product index. It is opt-in and has no default: a score is a similarity that compares the results of one model and one collection, not a probability, and the engine's evaluation found no threshold that tells an unanswerable question from an answerable one.
+
+## Searching a directory by picture
+
+```bash
+aildb search DIRECTORY --image photo.jpg -k 5
+```
+
+The picture is a PNG or JPEG file of up to 64 MiB. The index needs a projector (`--projector`), and the results are the pictures, video scenes and texts nearest to it. The other options are those of `--text`, and a search takes only one of the two.
