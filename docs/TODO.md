@@ -26,6 +26,10 @@ What is left to do. What is done is in [BACKLOG.md](BACKLOG.md).
   publication. The file of nginx is to say `no-cache` of what is not
   in `/assets/`, by which a browser asks whether its copy is the one
   that is served.
+- [ ] The site given to Google Search Console and to Bing Webmaster
+  Tools, with `https://aildb.org/sitemap.xml`: each asks for an
+  account and for a proof of the domain, and until then nothing says
+  which pages are in their indexes.
 - [ ] The server has no address of IPv6 for `aildb.org`: the name has
   no record AAAA.
 
