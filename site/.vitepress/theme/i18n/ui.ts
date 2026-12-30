@@ -117,9 +117,9 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
     ],
     volumeLabel: 'One .aildb file holds the vectors, the metadata, the text chunks, the original files and the manifest',
     volumeLayers: ['Vectors', 'Metadata', 'Text chunks', 'The original files', 'The manifest'],
-    featuresHeading: 'Engineered for local-\u2060first developers',
+    featuresHeading: 'What aildb has',
     featuresSubtitle:
-      'No Docker stack to babysit, no background service eating RAM, and no cloud API keys required.',
+      'It runs on your machine, without Docker, a background service or an API key.',
     features: [
       {
         title: 'One portable .aildb file',
@@ -143,11 +143,11 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
       },
       {
         title: 'Desktop, CLI & Rust crate',
-        body: 'The iced desktop client and the aildb CLI share the exact same Rust engine and file format with zero server overhead.',
+        body: 'The iced desktop client and the aildb CLI share the same Rust engine and the same file format.',
       },
     ],
-    quickstartHeading: 'Start in under a minute',
-    quickstartSubtitle: 'Use the same portable index file from your terminal, your AI coding agent, or your Rust code.',
+    quickstartHeading: 'How to use it',
+    quickstartSubtitle: 'The same index file serves the terminal, an AI agent and Rust code.',
     quickstartTabs: [
       {
         id: 'cli',
@@ -191,7 +191,7 @@ aildb search index.aildb -x 2,1 -f 'kind=wind' -k 2 --data`,
       {
         id: 'rust',
         label: 'Rust Library',
-        note: 'Embed aildb directly inside any Rust 2024 application.',
+        note: 'Search inside your own program.',
         code: `use aildb::search::{self, Query, filter::Filter};
 use aildb::store::Index;
 
@@ -210,9 +210,9 @@ let hits = search::search(&index, &Query {
     ],
     copy: 'Copy',
     copied: 'Copied',
-    perfHeading: 'Fast on disk. Predictable in memory.',
+    perfHeading: 'Search times',
     perfSubtitle:
-      'Memory-mapped reads with 8-bit integer pruning and IVF groups keep exact search snappy even at one million 768-dimensional vectors.',
+      'The median time to find the ten nearest vectors, with 8-bit integers and groups.',
     perfColumns: ['Vectors', 'Result', 'Median (p50)'],
     perfStats: [
       { vectors: '1M', result: 'recall 0.95', value: '1.16 ms' },
@@ -222,7 +222,7 @@ let hits = search::search(&index, &Query {
     ],
     perfFootnote:
       '768-dim, int8 + groups. Measured via make bench on 2026-12-06 (revision f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
-    perfLink: 'Explore full benchmarks & tuning',
+    perfLink: 'All the benchmarks',
     downloadsHeading: 'Download aildb',
     downloadsSubtitle:
       'The guided installer installs both aildb-desktop and the aildb CLI/MCP binary in your user directory — no admin rights required.',
@@ -250,12 +250,12 @@ let hits = search::search(&index, &Query {
     linuxHint: 'Extract the archive and run ./aildb-installer',
     windowsHint: 'Run the .exe to launch the guided setup wizard',
     macosHint: 'Open the .dmg and launch Install aildb.app',
-    ecosystemHeading: 'Two focused repositories. One shared engine.',
-    ecosystemSubtitle: 'aildb keeps the storage & embedding engine decoupled from the graphical client.',
+    ecosystemHeading: 'Source code',
+    ecosystemSubtitle: 'The engine and the desktop app are two repositories, both under the Apache License 2.0.',
     engineRepoTitle: 'nighttware/aildb',
     engineRepoDesc: 'Core Rust library, single-file binary format, llama.cpp embedding engine, CLI, MCP server, and Containerfile.',
     desktopRepoTitle: 'nighttware/aildb-desktop',
-    desktopRepoDesc: 'Cross-platform iced desktop application, multi-platform GPU-aware installer, and this documentation site.',
+    desktopRepoDesc: 'Cross-platform iced desktop application, and its installer for Linux, Windows and macOS.',
     viewOnGithub: 'View on GitHub',
     docsPath: '/docs/getting-started/',
     perfDocsPath: '/docs/advanced/performance',
@@ -301,9 +301,9 @@ let hits = search::search(&index, &Query {
     ],
     volumeLabel: 'Um arquivo .aildb guarda os vetores, os metadados, os trechos de texto, os arquivos originais e o manifesto',
     volumeLayers: ['Vetores', 'Metadados', 'Trechos de texto', 'Arquivos originais', 'Manifesto'],
-    featuresHeading: 'Feito para desenvolvedores local-\u2060first',
+    featuresHeading: 'O que o aildb tem',
     featuresSubtitle:
-      'Sem pilhas Docker para manter, sem serviço em segundo plano consumindo RAM e sem chaves de API na nuvem.',
+      'Roda na sua máquina, sem Docker, sem serviço em segundo plano e sem chave de API.',
     features: [
       {
         title: 'Um único arquivo .aildb',
@@ -327,11 +327,11 @@ let hits = search::search(&index, &Query {
       },
       {
         title: 'Desktop, CLI e crate Rust',
-        body: 'O cliente desktop em iced e a CLI aildb compartilham exatamente o mesmo motor Rust e o mesmo formato de arquivo.',
+        body: 'O cliente desktop em iced e a CLI aildb compartilham o mesmo motor Rust e o mesmo formato de arquivo.',
       },
     ],
-    quickstartHeading: 'Comece em menos de um minuto',
-    quickstartSubtitle: 'Use o mesmo arquivo de índice portátil no terminal, no seu agente de IA ou no código Rust.',
+    quickstartHeading: 'Como usar',
+    quickstartSubtitle: 'O mesmo arquivo de índice serve ao terminal, a um agente de IA e ao código Rust.',
     quickstartTabs: [
       {
         id: 'cli',
@@ -375,7 +375,7 @@ aildb search index.aildb -x 2,1 -f 'kind=wind' -k 2 --data`,
       {
         id: 'rust',
         label: 'Biblioteca Rust',
-        note: 'Embuta o aildb diretamente em qualquer aplicação Rust 2024.',
+        note: 'Busque dentro do seu próprio programa.',
         code: `use aildb::search::{self, Query, filter::Filter};
 use aildb::store::Index;
 
@@ -394,9 +394,9 @@ let hits = search::search(&index, &Query {
     ],
     copy: 'Copiar',
     copied: 'Copiado',
-    perfHeading: 'Rápido no disco. Previsível na memória.',
+    perfHeading: 'Tempos de busca',
     perfSubtitle:
-      'Leitura mapeada em memória com poda por inteiros de 8 bits e grupos IVF mantém a busca exata ágil mesmo com 1 milhão de vetores de 768 dimensões.',
+      'O tempo mediano para achar os dez vetores mais próximos, com inteiros de 8 bits e grupos.',
     perfColumns: ['Vetores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
       { vectors: '1M', result: 'recall 0.95', value: '1,16 ms' },
@@ -406,7 +406,7 @@ let hits = search::search(&index, &Query {
     ],
     perfFootnote:
       '768 dimensões, int8 + grupos. Medido via make bench em 2026-12-06 (revisão f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
-    perfLink: 'Ver benchmarks completos e otimização',
+    perfLink: 'Todos os benchmarks',
     downloadsHeading: 'Baixar o aildb',
     downloadsSubtitle:
       'O instalador guiado instala tanto o aildb-desktop quanto o binário CLI/MCP aildb na pasta do usuário — sem precisar de administrador.',
@@ -434,12 +434,12 @@ let hits = search::search(&index, &Query {
     linuxHint: 'Extraia o arquivo e execute ./aildb-installer',
     windowsHint: 'Execute o .exe para abrir o assistente de instalação',
     macosHint: 'Abra o .dmg e execute Install aildb.app',
-    ecosystemHeading: 'Dois repositórios focados. Um motor compartilhado.',
-    ecosystemSubtitle: 'O aildb mantém o motor de armazenamento e embeddings desacoplado da interface gráfica.',
+    ecosystemHeading: 'Código-fonte',
+    ecosystemSubtitle: 'O motor e o aplicativo desktop são dois repositórios, os dois sob a Apache License 2.0.',
     engineRepoTitle: 'nighttware/aildb',
     engineRepoDesc: 'Biblioteca Rust, formato binário de arquivo único, motor llama.cpp, CLI, servidor MCP e Containerfile.',
     desktopRepoTitle: 'nighttware/aildb-desktop',
-    desktopRepoDesc: 'Aplicativo desktop em iced, instalador multiplataforma com detecção de GPU e este portal de documentação.',
+    desktopRepoDesc: 'Aplicativo desktop em iced, e seu instalador para Linux, Windows e macOS.',
     viewOnGithub: 'Ver no GitHub',
     docsPath: '/pt/docs/getting-started/',
     perfDocsPath: '/pt/docs/advanced/performance',
@@ -485,9 +485,9 @@ let hits = search::search(&index, &Query {
     ],
     volumeLabel: 'Un archivo .aildb guarda los vectores, los metadatos, los fragmentos de texto, los archivos originales y el manifiesto',
     volumeLayers: ['Vectores', 'Metadatos', 'Fragmentos de texto', 'Archivos originales', 'Manifiesto'],
-    featuresHeading: 'Diseñado para desarrolladores local-\u2060first',
+    featuresHeading: 'Qué tiene aildb',
     featuresSubtitle:
-      'Sin pilas Docker que administrar, sin servicios en segundo plano consumiendo RAM y sin claves API en la nube.',
+      'Funciona en tu máquina, sin Docker, sin servicios en segundo plano y sin clave de API.',
     features: [
       {
         title: 'Un único archivo .aildb',
@@ -511,11 +511,11 @@ let hits = search::search(&index, &Query {
       },
       {
         title: 'Escritorio, CLI y crate Rust',
-        body: 'La app de escritorio en iced y la CLI aildb comparten exactamente el mismo motor Rust y el mismo formato de archivo.',
+        body: 'La app de escritorio en iced y la CLI aildb comparten el mismo motor Rust y el mismo formato de archivo.',
       },
     ],
-    quickstartHeading: 'Empieza en menos de un minuto',
-    quickstartSubtitle: 'Usa el mismo archivo de índice portátil desde tu terminal, tu agente de IA o tu código Rust.',
+    quickstartHeading: 'Cómo se usa',
+    quickstartSubtitle: 'El mismo archivo de índice sirve a la terminal, a un agente de IA y al código Rust.',
     quickstartTabs: [
       {
         id: 'cli',
@@ -559,7 +559,7 @@ aildb search index.aildb -x 2,1 -f 'kind=wind' -k 2 --data`,
       {
         id: 'rust',
         label: 'Librería Rust',
-        note: 'Integra aildb directamente dentro de cualquier aplicación Rust 2024.',
+        note: 'Busca dentro de tu propio programa.',
         code: `use aildb::search::{self, Query, filter::Filter};
 use aildb::store::Index;
 
@@ -578,9 +578,9 @@ let hits = search::search(&index, &Query {
     ],
     copy: 'Copiar',
     copied: 'Copiado',
-    perfHeading: 'Rápido en disco. Predecible en memoria.',
+    perfHeading: 'Tiempos de búsqueda',
     perfSubtitle:
-      'Lecturas mapeadas en memoria con poda int8 y grupos IVF mantienen las búsquedas exactas ágiles incluso con un millón de vectores de 768 dimensiones.',
+      'El tiempo mediano para encontrar los diez vectores más cercanos, con enteros de 8 bits y grupos.',
     perfColumns: ['Vectores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
       { vectors: '1M', result: 'recall 0.95', value: '1.16 ms' },
@@ -590,7 +590,7 @@ let hits = search::search(&index, &Query {
     ],
     perfFootnote:
       '768 dimensiones, int8 + grupos. Medido mediante make bench el 2026-12-06 (revisión f68a310, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
-    perfLink: 'Ver benchmarks completos y ajustes',
+    perfLink: 'Todos los benchmarks',
     downloadsHeading: 'Descargar aildb',
     downloadsSubtitle:
       'El instalador guiado instala tanto aildb-desktop como el binario CLI/MCP aildb en tu carpeta de usuario — sin permisos de administrador.',
@@ -618,12 +618,12 @@ let hits = search::search(&index, &Query {
     linuxHint: 'Extrae el archivo y ejecuta ./aildb-installer',
     windowsHint: 'Ejecuta el .exe para iniciar el asistente de instalación',
     macosHint: 'Abre el .dmg y ejecuta Install aildb.app',
-    ecosystemHeading: 'Dos repositorios enfocados. Un motor compartido.',
-    ecosystemSubtitle: 'aildb mantiene el motor de almacenamiento y embeddings desacoplado del cliente gráfico.',
+    ecosystemHeading: 'Código fuente',
+    ecosystemSubtitle: 'El motor y la aplicación de escritorio son dos repositorios, ambos bajo la Apache License 2.0.',
     engineRepoTitle: 'nighttware/aildb',
     engineRepoDesc: 'Librería Rust, formato binario de archivo único, motor llama.cpp, CLI, servidor MCP y Containerfile.',
     desktopRepoTitle: 'nighttware/aildb-desktop',
-    desktopRepoDesc: 'Aplicación de escritorio en iced, instalador multiplataforma con detección de GPU y este portal de documentación.',
+    desktopRepoDesc: 'Aplicación de escritorio en iced, y su instalador para Linux, Windows y macOS.',
     viewOnGithub: 'Ver en GitHub',
     docsPath: '/es/docs/getting-started/',
     perfDocsPath: '/es/docs/advanced/performance',

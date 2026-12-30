@@ -5,27 +5,27 @@ description: "Indexe uma pasta e busque em linguagem natural em cinco minutos, p
 
 # Início Rápido
 
-Vá do zero até a busca semântica local e integração MCP com agentes de IA em cinco minutos.
+Indexe uma pasta, busque nela e conecte-a a um agente de IA, pelo aplicativo desktop (caminho A) ou pela linha de comando (caminho B).
 
 ## Caminho A: Aplicativo Desktop
 
-1. **Abra o `aildb-desktop`** pelo menu do sistema ou terminal. A janela abre diretamente na tela **Search**.
-2. **Abra uma pasta de projeto**: Clique em **Open folder** (ou cole o caminho de uma pasta existente diretamente no campo de busca e pressione Enter).
+1. **Abra o `aildb-desktop`** pelo menu do sistema ou terminal.
+2. **Abra uma pasta de projeto**: Clique em **Open folder**, ou cole o caminho da pasta no campo da pergunta e pressione Enter.
 3. **Indexe a pasta**: Vá até a aba **Index** na barra lateral esquerda.
    - Se você baixou o modelo padrão pelo `aildb-installer`, o caminho do modelo e seus prefixos já virão preenchidos, e uma linha acima deles diz qual é o modelo (Qwen3-Embedding-0.6B com placa de vídeo, nomic-embed-text v1.5 só com o processador).
    - Caso contrário, clique em **Browse** para escolher qualquer modelo GGUF de embedding local.
    - Para indexar imagens e as cenas de vídeos, informe o projetor de um modelo que calcula embeddings de imagens; para indexar o que é dito em gravações e vídeos, informe um modelo de fala do `whisper.cpp`. O instalador preenche os dois quando você os pede na etapa **Models**.
-   - Clique em **Index directory** e acompanhe o progresso em tempo real enquanto os arquivos são fragmentados e salvos em `SUA_PASTA/.aildb`.
+   - Clique em **Index directory**. O índice é salvo em `SUA_PASTA/.aildb`.
 4. **Pesquise em linguagem natural**: Volte para **Search**, digite uma pergunta (por exemplo `"how does crash recovery work?"`) e pressione Enter.
-   - Clique em qualquer resultado para abrir o preview no painel à direita: o texto de um trecho, uma imagem, as células de uma planilha, um trecho de um documento do Word ou o quadro de uma cena de vídeo.
-   - Abra **Options** dentro do composer para ajustar o limite (`-k`), filtros de metadados (ex.: `language=rust`), `recall` ou ativar `No refresh`.
+   - Clique em um resultado para ver o preview à direita.
+   - Abra **Options** para definir o limite, filtros de metadados (ex.: `language=rust`), o recall ou `No refresh`.
 5. **Conecte a um agente de IA**: Acesse a aba **MCP** e clique em **Copy** no trecho do **Claude Code**, **Codex** ou **JSON (`mcpServers`)**.
 
 ## Caminho B: Linha de Comando (CLI)
 
 ### 1. Indexe um diretório
 
-Aponte o `aildb index` para qualquer repositório ou pasta de documentos informando o modelo GGUF uma única vez:
+Informe a pasta e, na primeira vez, o modelo GGUF:
 
 ```bash
 aildb index ~/src/project \
@@ -44,7 +44,7 @@ O índice fica gravado em `~/src/project/.aildb`, já com o caminho do modelo, o
 
 ### 2. Pesquise em palavras
 
-Não é necessário passar o modelo novamente. Toda busca atualiza automaticamente arquivos novos ou modificados antes de pontuar:
+O índice sabe qual é o seu modelo. Toda busca lê os arquivos novos e modificados antes de pontuar:
 
 ```bash
 aildb search ~/src/project \
@@ -95,7 +95,7 @@ aildb check ~/src/project/.aildb
 
 ### 5. Conecte ao Claude Code ou Codex via MCP
 
-Exponha o mesmo diretório indexado ao seu agente de IA sem configuração extra:
+O cliente inicia o `aildb mcp` quando uma sessão começa:
 
 ::: code-group
 

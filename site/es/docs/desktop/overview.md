@@ -5,17 +5,17 @@ description: "Cómo se organiza la ventana de aildb-desktop, cómo se añaden ca
 
 # Espacio de Trabajo y Ajustes
 
-`aildb-desktop` es una aplicación de escritorio nativa creada con `iced`. Enlaza la librería Rust `aildb` directamente dentro del binario — no lanza servidores en segundo plano y ejecuta indexación, búsquedas, comprobaciones y compilaciones en hilos dedicados.
+`aildb-desktop` es una aplicación nativa que lleva dentro la librería `aildb`: no inicia ningún servidor ni necesita la línea de comandos instalada.
 
 ## Inicio y distribución
 
-- **Siempre abre en Search**: Haya o no una fuente activa, la ventana se abre en la vista **Search** lista para escribir.
-- **Apertura rápida por ruta**: Sin fuente activa, pegar una ruta válida de carpeta o archivo `.aildb` en el campo de la pregunta la abre directamente.
-- **Barra lateral plegable**: Se muestra u oculta desde la barra superior e incluye:
-  - **Tools**: las cinco vistas, `Search`, `Index`, `Browser`, `Build` y `MCP`.
-  - **Sources**: las carpetas y los archivos abiertos, con iconos para abrir carpeta, abrir archivo `.aildb` o escribir una ruta inline.
-  - Conmutador de tema al pie, entre **Dark mode** y **Light mode**, sobre las versiones de la ventana y del motor.
-- **Barra superior**: El nombre y la ruta de la fuente activa y, a la derecha, lo que se está haciendo o cómo terminó. Cuando algo falla, el motivo completo aparece bajo la barra.
+La ventana se abre en **Search**. Sin ninguna fuente abierta, pega la ruta de una carpeta o de un archivo `.aildb` en el campo de la pregunta para abrirlo.
+
+- **Barra lateral**, que la barra superior oculta y muestra:
+  - **Tools**: las cinco vistas.
+  - **Sources**: las carpetas y los archivos abiertos, con botones para abrir carpeta, abrir archivo `.aildb` o escribir una ruta.
+  - El conmutador de tema y, debajo, las versiones de la ventana y del motor.
+- **Barra superior**: la fuente activa a la izquierda y el estado del trabajo a la derecha. Un error aparece completo debajo de ella.
 
 ## Gestión de fuentes (Sources)
 
@@ -29,7 +29,7 @@ Acciones en cada fuente:
 - **Quitar (`×`)** para sacarla de la lista — **nunca borra archivos del disco**.
 
 ::: info Control de concurrencia
-Mientras una indexación o compilación está en curso, los botones de nuevas operaciones se desactivan. Cambiar de fuente o quitar la fuente activa detiene limpiamente el trabajo antes del siguiente lote, conservando todos los segmentos ya publicados.
+Mientras una indexación o compilación está en curso, los botones de nuevas operaciones se desactivan. Cambiar de fuente o quitar la fuente activa detiene el trabajo antes del siguiente lote, conservando todos los segmentos ya publicados.
 :::
 
 ## Archivo de configuración (`gui.json`)
@@ -52,11 +52,11 @@ Mientras una indexación o compilación está en curso, los botones de nuevas op
   - Para carpetas sin índice, la vista **Index** rellena los campos desde `model` (si el archivo existe en disco) y, si no, desde `last`, y dice cuál de los dos es.
   - Para carpetas que ya tienen `.aildb`, la vista **Index** refleja la configuración almacenada en ese índice.
 
-Las actualizaciones de `gui.json` se escriben de forma atómica mediante un archivo temporal contiguo. Si falta o está dañado, la aplicación inicia limpiamente como primera ejecución.
+Las actualizaciones de `gui.json` se escriben de forma atómica mediante un archivo temporal contiguo. Si falta o está dañado, la ventana se abre como en la primera ejecución.
 
 ## Opciones de línea de comandos
 
-`aildb-desktop` es un ejecutable puramente gráfico y admite solo dos opciones informativas:
+`aildb-desktop` admite dos opciones:
 
 ```bash
 aildb-desktop --version   # imprime la versión y sale con 0

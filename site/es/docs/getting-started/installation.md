@@ -5,7 +5,7 @@ description: "Instala aildb con el instalador guiado: sin administrador, detecci
 
 # Instalación
 
-La forma recomendada de instalar aildb es mediante **`aildb-installer`**, que instala tanto la aplicación de escritorio (`aildb-desktop`) como el ejecutable de línea de comandos y servidor MCP (`aildb`) en tu directorio de usuario. **No requiere permisos de administrador** y selecciona automáticamente el mejor backend de GPU para tu hardware.
+**`aildb-installer`** instala la aplicación de escritorio (`aildb-desktop`) y la línea de comandos con el servidor MCP (`aildb`) en tu directorio de usuario. No pide permisos de administrador y elige la variante adecuada para tu tarjeta gráfica.
 
 ## Descargar instalador
 
@@ -13,13 +13,12 @@ La forma recomendada de instalar aildb es mediante **`aildb-installer`**, que in
 
 ## Instalador guiado (GUI)
 
-Ejecuta el instalador descargado para completar seis pasos:
+El instalador tiene seis pasos:
 
 <ThemeImage
   dark="/images/shots/installer-welcome-dark.png"
   light="/images/shots/installer-welcome-light.png"
   alt="Paso de bienvenida de aildb-installer"
-  caption="El instalador guiado sigue exactamente los temas oscuro y claro de aildb-desktop."
 />
 
 1. **Welcome**: Resume lo que se instalará (o detecta una instalación previa para actualizar o desinstalar).
@@ -42,19 +41,17 @@ Ejecuta el instalador descargado para completar seis pasos:
   dark="/images/shots/installer-cuda-dark.png"
   light="/images/shots/installer-cuda-light.png"
   alt="Selección de tarjeta gráfica con CUDA en aildb-installer"
-  caption="La detección automática de hardware recomienda el mejor backend y valida su funcionamiento tras instalar."
 />
 
 <ThemeImage
   dark="/images/shots/installer-models-dark.png"
   light="/images/shots/installer-models-light.png"
   alt="Paso Models de aildb-installer"
-  caption="El paso Models pregunta qué se va a indexar y descarga los modelos necesarios."
 />
 
 ## Instalación silenciosa y automatizada
 
-Para scripts, dotfiles o runners CI, `aildb-installer` admite ejecución sin ventana:
+Con `--silent` el instalador no abre ventana:
 
 ```bash
 # Inspeccionar el hardware detectado y variantes sin instalar
@@ -84,7 +81,7 @@ Para scripts, dotfiles o runners CI, `aildb-installer` admite ejecución sin ven
 
 ## Dónde se instalan los archivos
 
-Todo permanece dentro de tu perfil de usuario y queda registrado en `installed.json` para que la desinstalación revierta cada cambio limpiamente.
+Todo queda dentro de tu perfil de usuario. `installed.json` lista cada cambio, y el desinstalador los deshace a partir de él.
 
 | Sistema | Binarios y manifiesto | Directorio de modelos | Comandos / accesos |
 |---|---|---|---|

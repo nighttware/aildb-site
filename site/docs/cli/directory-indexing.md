@@ -5,7 +5,7 @@ description: "aildb index indexes a folder of code, text, PDF, Excel, Word, pict
 
 # Directory Indexing & Semantic Search
 
-`aildb index DIRECTORY` creates and incrementally maintains a single-file semantic index at `DIRECTORY/.aildb` using the built-in `llama.cpp` embedding engine. Every piece of metadata — configuration, model path, prefixes, and tracked file manifest — is stored inside root sections of `.aildb`, and so is a copy of each indexed file, so copying that file copies the entire index.
+`aildb index DIRECTORY` creates the index at `DIRECTORY/.aildb`. The next runs read only what changed. The file also keeps the configuration and a copy of each indexed file, so copying it copies the whole index.
 
 ## Creating and refreshing an index
 

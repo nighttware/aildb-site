@@ -5,7 +5,7 @@ description: "Install aildb with the guided installer: no administrator rights, 
 
 # Installation
 
-The recommended way to install aildb is **`aildb-installer`**, which installs both the desktop client (`aildb-desktop`) and the command-line / MCP executable (`aildb`) into your user directory. It requires **no administrator privileges** and automatically selects the best GPU backend for your hardware.
+**`aildb-installer`** installs the desktop app (`aildb-desktop`) and the command line with the MCP server (`aildb`) in your user directory. It asks for no administrator privileges and chooses the variant that fits your graphics card.
 
 ## Download installer
 
@@ -13,13 +13,12 @@ The recommended way to install aildb is **`aildb-installer`**, which installs bo
 
 ## Guided installer (GUI)
 
-Launch the downloaded installer to walk through six steps:
+The installer has six steps:
 
 <ThemeImage
   dark="/images/shots/installer-welcome-dark.png"
   light="/images/shots/installer-welcome-light.png"
   alt="aildb-installer Welcome step"
-  caption="The guided installer matches aildb-desktop's dark and light themes."
 />
 
 1. **Welcome**: Summarizes what will be installed (or detects an existing installation to upgrade or uninstall).
@@ -42,19 +41,17 @@ Launch the downloaded installer to walk through six steps:
   dark="/images/shots/installer-cuda-dark.png"
   light="/images/shots/installer-cuda-light.png"
   alt="aildb-installer Graphics card selection with CUDA"
-  caption="Automatic hardware detection recommends the best backend and validates it after installation."
 />
 
 <ThemeImage
   dark="/images/shots/installer-models-dark.png"
   light="/images/shots/installer-models-light.png"
   alt="aildb-installer Models step"
-  caption="The Models step asks what will be indexed and fetches the models for it."
 />
 
 ## Silent & automated installation
 
-For scripts, dotfiles, or CI runners, `aildb-installer` supports fully non-interactive execution:
+With `--silent` the installer opens no window:
 
 ```bash
 # Inspect detected hardware and available variants without installing
@@ -84,7 +81,7 @@ For scripts, dotfiles, or CI runners, `aildb-installer` supports fully non-inter
 
 ## Where files are installed
 
-Everything stays inside your user profile and is recorded in `installed.json` so uninstallation reverses every change cleanly.
+Everything is inside your user profile. `installed.json` lists each change, and the uninstaller undoes them from it.
 
 | System | Binaries & manifest | Model directory | Commands / shortcuts |
 |---|---|---|---|

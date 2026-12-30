@@ -19,7 +19,7 @@ aildb mcp -s /ruta/a/index.aildb [-m MODELO [--query-prefix TEXTO]] [-t N] [--gp
 
 ### Estado persistente entre llamadas
 
-- El modelo GGUF se carga **una sola vez al iniciar**, eliminando la latencia de arranque entre consultas sucesivas del agente.
+- El modelo GGUF se carga **una sola vez, al iniciar**.
 - Antes de cada llamada, el servidor comprueba el archivo y lo remapea si otro proceso añadió segmentos, lo compactó o lo reconstruyó con otro modelo.
 - En modo `-d` (sin `--stale`), cada búsqueda actualiza incrementalmente los archivos cambiados. Si otro proceso mantiene `.aildb.lock`, la llamada no se bloquea y busca en la última raíz publicada.
 
@@ -121,4 +121,4 @@ Los clientes con timeout corto (como `startup_timeout_sec` en Codex) pueden desc
 ./aildb-installer --silent --accept-licences --mcp ~/src/my-project
 ```
 
-El instalador usa `claude mcp add --scope user` / `codex mcp add` (sin editar archivos internos manualmente) y elimina los registros limpiamente al ejecutar `--uninstall`.
+El instalador usa `claude mcp add --scope user` / `codex mcp add` (sin editar archivos internos manualmente) y elimina los registros al ejecutar `--uninstall`.

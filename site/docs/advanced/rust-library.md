@@ -5,7 +5,7 @@ description: "Use aildb as a Rust crate: open and search a single-file vector in
 
 # Rust Library API
 
-`aildb` is designed as a clean Rust 2024 library (minimum Rust `1.90`). Nothing in the library prints to stdout/stderr or terminates the process — every operation returns `aildb::error::Result<T>`. `aildb-desktop` itself is built entirely on top of these public modules.
+The `aildb` crate needs Rust `1.90` or later (edition 2024). It prints nothing and never ends the process: every operation returns `aildb::error::Result<T>`. `aildb-desktop` uses these same modules.
 
 ## Adding `aildb` to `Cargo.toml`
 

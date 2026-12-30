@@ -19,7 +19,7 @@ aildb mcp -s /path/to/index.aildb [-m MODEL [--query-prefix TEXT]] [-t N] [--gpu
 
 ### Live state between tool calls
 
-- The GGUF embedding model is loaded **once at startup**, eliminating cold-load latency across consecutive agent queries.
+- The GGUF model is loaded **once, at startup**.
 - Before every call, `aildb mcp` checks the index file and re-maps it if another process appended segments, compacted it, or rebuilt it with a new model.
 - In `-d` mode (without `--stale`), each search incrementally refreshes modified files before scoring. If another process holds `.aildb.lock`, the call does not block and searches the latest published root.
 
@@ -121,4 +121,4 @@ Clients with a short startup timeout (such as Codex's `startup_timeout_sec`) may
 ./aildb-installer --silent --accept-licences --mcp ~/src/my-project
 ```
 
-The installer uses `claude mcp add --scope user` / `codex mcp add` (never editing client config files directly) and removes those registrations cleanly upon `--uninstall`.
+The installer uses `claude mcp add --scope user` / `codex mcp add` (never editing client config files directly) and removes those registrations upon `--uninstall`.

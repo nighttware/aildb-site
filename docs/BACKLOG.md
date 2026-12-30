@@ -117,3 +117,9 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   wrote there at `9c5c7a3`, and the pages that tell of the window in
   the three languages, which named its status pill, its cards and its
   conversation.
+- [x] The sentences that said nothing taken out of the pages
+  (2026-12-30): the openings that repeated a heading, the captions
+  that repeated a picture and the slogans of the first page, and the
+  guide of the views written again in short items and tables, in the
+  three languages
+  ([page](../.agents/knowledge/architecture/writing.md)).

@@ -5,7 +5,7 @@ description: "Measured aildb search latency at 10,000, 100,000 and one million 7
 
 # Performance & Benchmarks
 
-aildb achieves millisecond-scale search on disk without a server by combining **zero-copy memory-mapped I/O**, **exact 8-bit integer pruning (`--int8`)**, **IVF cluster grouping (`-g`)**, and **multi-core scoring** via Rayon.
+A search maps the index from disk and scores the vectors on every core. Two options make it read less: 8-bit integers (`--int8`) and groups (`-g`).
 
 ## How optimization options work
 

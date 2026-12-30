@@ -39,6 +39,7 @@ Where things are:
 - A link to a page of the site is written from its root (`/docs/...`), and a component gives one to `withBase`.
 - A page of the documentation begins with front matter that has its `title` and its `description`, in its language: what a search engine shows of it. A title is 20 to 65 characters and a description 110 to 170, and no two pages of a language have the same.
 - A page says what the programs do, and not since which version: no `(aildb 0.4.0)` beside an option and no `Since 0.2.0`. A version is written only where it is a part of a name that is typed or fetched: the file of a release, a tag, an image.
+- A sentence of a page says a fact or a step: none repeats its heading, its picture or another sentence. The decisions are in `.agents/knowledge/architecture/writing.md`.
 - A color is one of the palette, a variable `--aildb-*` of `style.css`, and a corner has 4 px at most: no badge and no pill. The decisions are in `.agents/knowledge/architecture/identity.md`.
 - Every test is in `site/scripts/`. No test asks the network: what the site asks of GitHub is given to the test as a value.
 

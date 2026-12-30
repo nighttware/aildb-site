@@ -5,7 +5,7 @@ description: "Build a single-file vector index from your own JSON Lines records 
 
 # Custom Vector Indexes & Filters
 
-Beyond directory indexing, `aildb` works as a general-purpose single-file vector database for any structured dataset — embeddings generated externally, multimodal features, product catalogs, or document pipelines.
+`aildb build` makes an index from vectors you already have: embeddings from another program, a product catalog, or any other set of records.
 
 ## Building an index (`aildb build`)
 

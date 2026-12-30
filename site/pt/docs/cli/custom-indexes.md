@@ -5,7 +5,7 @@ description: "Crie um índice vetorial em um único arquivo a partir de registro
 
 # Índices Vetoriais Customizados e Filtros
 
-Além da indexação de diretórios, o `aildb` atua como um banco de dados vetorial de uso geral em arquivo único para qualquer conjunto de dados — embeddings externos, vetores multimodais, catálogos de produtos ou pipelines de documentos.
+O `aildb build` cria um índice a partir de vetores que você já tem: embeddings de outro programa, um catálogo de produtos ou qualquer outro conjunto de registros.
 
 ## Compilando um índice (`aildb build`)
 

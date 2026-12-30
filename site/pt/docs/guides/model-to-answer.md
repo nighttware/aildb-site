@@ -75,7 +75,12 @@ Um nome entre colchetes diz de onde uma afirmação foi tirada, não que o trech
 
 ## 5. Ou gere com um modelo seu
 
-Os mesmos trechos podem ser entregues a qualquer modelo que gera texto. O repositório do motor tem isso como exemplo: `make answer MODEL=… GENERATOR=… LLAMA=…` indexa 24 notas técnicas em português, busca nelas sete perguntas, três das quais nenhuma nota responde, entrega os quatro trechos mais próximos ao `llama-completion` do llama.cpp e confere se cada resposta cita o trecho certo ou, onde o gerador não tem evidência, é "não sei" e nada mais, como pedem as instruções.
+Qualquer modelo que gera texto pode receber os mesmos trechos. O repositório do motor tem um exemplo, `make answer MODEL=… GENERATOR=… LLAMA=…`, que:
+
+1. indexa 24 notas técnicas em português;
+2. busca nelas sete perguntas, três das quais nenhuma nota responde;
+3. entrega os quatro trechos mais próximos ao `llama-completion` do llama.cpp;
+4. confere se cada resposta cita o trecho certo ou, sem evidência, é apenas "não sei".
 
 Com o Qwen3-4B (4 bits) como gerador no processador, em um Intel Core i7-12700H com uma NVIDIA GeForce RTX 3050 Laptop GPU de 4 GB (`docs/evaluation.md` do aildb, 2026-12-15):
 
@@ -85,4 +90,6 @@ Com o Qwen3-4B (4 bits) como gerador no processador, em um Intel Core i7-12700H 
 | nomic-embed-text, 4 bits, processador, gerador instruído a não pensar antes | 2 de 4 | 6 de 7 | 14,4 ms | 12,2 s |
 | Qwen3-Embedding, 8 bits, placa de vídeo | 4 de 4 | 4 de 7 | 48,6 ms | 24,7 s |
 
-A recuperação leva milissegundos e a geração leva segundos. As duas colunas medem coisas diferentes. A primeira é a busca: se o trecho que responde estava entre os quatro dados ao gerador. A segunda é o gerador: se ele fez o que lhe foi pedido. Toda pergunta cujo trecho a busca achou foi respondida com o nome desse trecho, em todas as execuções. Onde não tinha evidência, o gerador nunca deu um fato por conta própria, a não ser uma vez; mas o que pensa antes de responder quase sempre escreveu "não sei" seguido de uma frase explicando por quê, o que as instruções não pedem e a verificação não lê, e essas respostas contam contra ele: é só isso que falta aos 3 de 7 e aos 4 de 7. O que a busca não acha, nenhum gerador responde: no melhor caso ele diz isso, e em uma execução ele respondeu a partir de um trecho sem relação e o citou.
+- **A busca**: quando o trecho certo estava entre os quatro, a resposta o citou, em todas as execuções.
+- **O gerador**: o que falta aos 3 de 7 e aos 4 de 7 são respostas que disseram "não sei" e depois explicaram por quê, o que as instruções não pedem.
+- **Sem evidência**: o gerador deu um fato por conta própria uma vez. Em uma execução ele respondeu a partir de um trecho sem relação e o citou, então confira a citação do que importa.

@@ -5,7 +5,7 @@ description: "Construye la imagen de contenedor de aildb e indexa, busca y sirve
 
 # Docker y Podman
 
-El repositorio `aildb` incluye un `Containerfile` multietapa que compila `aildb` sin requerir Rust en el host y genera una imagen ligera basada en Debian 12 con `git` y el binario `aildb`.
+El `Containerfile` del repositorio `aildb` compila el ejecutable sin exigir Rust en el host. La imagen es una Debian 12 con `git` y `aildb`.
 
 ## Construir la imagen
 

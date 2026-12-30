@@ -5,7 +5,7 @@ description: "aildb index indexa una carpeta de código, textos, PDF, Excel, Wor
 
 # Indexación de Directorios y Búsqueda Semántica
 
-`aildb index DIRECTORIO` crea y mantiene incrementalmente un índice semántico en un único archivo `DIRECTORIO/.aildb` usando el motor `llama.cpp` integrado. Toda la configuración — ruta del modelo, prefijos y manifiesto de archivos — vive en las secciones raíz de `.aildb`, igual que una copia de cada archivo indexado, por lo que copiar el archivo copia todo el índice.
+`aildb index DIRECTORIO` crea el índice en `DIRECTORIO/.aildb`. Las ejecuciones siguientes leen solo lo que cambió. El archivo guarda también la configuración y una copia de cada archivo indexado, así que copiarlo copia el índice entero.
 
 ## Crear y actualizar un índice
 

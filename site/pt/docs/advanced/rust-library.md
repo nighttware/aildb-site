@@ -5,7 +5,7 @@ description: "Use o aildb como crate Rust: abra e busque um índice vetorial de 
 
 # Biblioteca Rust (API)
 
-O `aildb` foi projetado como uma biblioteca Rust 2024 limpa (versão mínima `1.90`). Nada na biblioteca imprime em stdout/stderr ou encerra o processo — toda operação retorna `aildb::error::Result<T>`. O próprio `aildb-desktop` é construído integralmente sobre esses módulos públicos.
+A crate `aildb` exige Rust `1.90` ou mais novo (edição 2024). Ela não imprime nada e nunca encerra o processo: toda operação retorna `aildb::error::Result<T>`. O `aildb-desktop` usa esses mesmos módulos.
 
 ## Adicionando `aildb` ao `Cargo.toml`
 

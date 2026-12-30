@@ -5,7 +5,7 @@ description: "Instale o aildb com o instalador guiado: sem administrador, detec�
 
 # Instalação
 
-A forma recomendada de instalar o aildb é usando o **`aildb-installer`**, que instala tanto o cliente desktop (`aildb-desktop`) quanto o executável de linha de comando e servidor MCP (`aildb`) na pasta do seu usuário. Ele **não exige permissões de administrador** e escolhe automaticamente o melhor backend de GPU para o seu hardware.
+O **`aildb-installer`** instala o aplicativo desktop (`aildb-desktop`) e a linha de comando com o servidor MCP (`aildb`) na pasta do seu usuário. Ele não pede permissões de administrador e escolhe a variante adequada à sua placa de vídeo.
 
 ## Baixar o instalador
 
@@ -13,13 +13,12 @@ A forma recomendada de instalar o aildb é usando o **`aildb-installer`**, que i
 
 ## Instalador guiado (GUI)
 
-Execute o instalador baixado para passar por seis etapas simples:
+O instalador tem seis etapas:
 
 <ThemeImage
   dark="/images/shots/installer-welcome-dark.png"
   light="/images/shots/installer-welcome-light.png"
   alt="Tela inicial do aildb-installer"
-  caption="O instalador guiado segue exatamente os temas escuro e claro do aildb-desktop."
 />
 
 1. **Welcome**: Resume o que será instalado (ou detecta uma instalação existente para atualizar ou remover).
@@ -42,19 +41,17 @@ Execute o instalador baixado para passar por seis etapas simples:
   dark="/images/shots/installer-cuda-dark.png"
   light="/images/shots/installer-cuda-light.png"
   alt="Seleção de placa de vídeo com CUDA no aildb-installer"
-  caption="Detecção automática de hardware recomenda o melhor backend e valida o funcionamento após a instalação."
 />
 
 <ThemeImage
   dark="/images/shots/installer-models-dark.png"
   light="/images/shots/installer-models-light.png"
   alt="Etapa Models do aildb-installer"
-  caption="A etapa Models pergunta o que será indexado e baixa os modelos necessários."
 />
 
 ## Instalação silenciosa e automatizada
 
-Para scripts, dotfiles ou pipelines de CI, o `aildb-installer` opera totalmente sem interface gráfica:
+Com `--silent` o instalador não abre janela:
 
 ```bash
 # Inspecionar hardware detectado e variantes disponíveis sem instalar
@@ -84,7 +81,7 @@ Para scripts, dotfiles ou pipelines de CI, o `aildb-installer` opera totalmente 
 
 ## Onde os arquivos são instalados
 
-Tudo fica dentro do perfil do usuário e é registrado em `installed.json` para que a desinstalação reverta cada alteração de forma limpa.
+Tudo fica dentro do perfil do usuário. O `installed.json` lista cada alteração, e o desinstalador as desfaz a partir dele.
 
 | Sistema | Binários e manifesto | Pasta de modelos | Comandos / atalhos |
 |---|---|---|---|

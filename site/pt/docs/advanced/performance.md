@@ -5,7 +5,7 @@ description: "Latência medida da busca do aildb com 10.000, 100.000 e um milhã
 
 # Performance e Benchmarks
 
-O aildb alcança buscas em milissegundos direto do disco sem servidor combinando **leitura zero-copy via `mmap`**, **poda exata por inteiros de 8 bits (`--int8`)**, **agrupamento IVF (`-g`)** e **pontuação paralela em todos os núcleos** via Rayon.
+Uma busca mapeia o índice do disco e pontua os vetores em todos os núcleos. Duas opções fazem com que ela leia menos: inteiros de 8 bits (`--int8`) e grupos (`-g`).
 
 ## Como funcionam as opções de otimização
 

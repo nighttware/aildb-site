@@ -5,35 +5,38 @@ description: "aildb es una base de datos vectorial local para búsqueda semánti
 
 # ¿Qué es aildb?
 
-**aildb** es una base de datos vectorial local basada en archivo, empaquetada en un único ejecutable portátil. Calcula embeddings de texto e imágenes localmente con `llama.cpp`, y escucha grabaciones y vídeos con `whisper.cpp`, ambos compilados directamente en el binario, almacena vectores, metadatos, texto y los archivos originales dentro de un solo archivo `.aildb` resistente a fallos y devuelve los registros más cercanos en milisegundos — con **cero daemons en segundo plano** y **sin servidores externos**.
+**aildb** es una base de datos vectorial local en un único archivo. Calcula embeddings de textos e imágenes con `llama.cpp` y transcribe grabaciones y vídeos con `whisper.cpp`, ambos compilados en el ejecutable. No necesita servidor ni deja procesos en segundo plano.
 
-Es el puente hacia el RAG (generación aumentada por recuperación): encuentra los pasajes que responden a una pregunta y dice dónde está cada uno, y un cliente de IA o un modelo propio escribe la respuesta a partir de ellos. Consulta [De un archivo de modelo a una respuesta con fuente](/es/docs/guides/model-to-answer).
+En RAG (generación aumentada por recuperación), aildb hace la recuperación: encuentra los pasajes que responden a una pregunta y dice dónde está cada uno. La respuesta la escribe un cliente de IA o un modelo propio. Consulta [De un archivo de modelo a una respuesta con fuente](/es/docs/guides/model-to-answer).
 
 ## Principios fundamentales
 
-1. **Un solo archivo portátil**: Todo lo que define un índice — vectores, campos de metadatos, fragmentos de texto opcionales, los bytes de cada archivo indexado, tablas de cuantización `int8`, grupos IVF, configuración y manifiesto de archivos — vive en un único archivo `.aildb`. Cópialo a otra máquina y funcionará al instante.
-2. **Cero daemons**: No hay ningún servicio ejecutándose en segundo plano. La CLI, la app de escritorio y las sesiones MCP mapean el índice directamente desde disco y finalizan limpiamente.
-3. **Embeddings integrados**: `llama.cpp` se compila desde el código fuente y se enlaza estáticamente al ejecutable. Indica un modelo GGUF local una sola vez y aildb calcula embeddings sin conexión en CPU, Vulkan, CUDA o Apple Metal.
-4. **Más que texto**: un índice de directorio lee texto plano, PDF, libros de Excel y documentos de Word; con un modelo que calcula embeddings de imágenes también indexa imágenes PNG y JPEG y las escenas de los vídeos, y con un modelo de voz de `whisper.cpp` lo que se dice en grabaciones y vídeos. Cada resultado dice dónde está en su archivo: líneas, una página, celdas, un párrafo o un intervalo de tiempo.
+1. **Un solo archivo portátil**: El `.aildb` guarda los vectores, los metadatos, el texto, una copia de cada archivo indexado y la configuración. Para llevar un índice a otra máquina, copia el archivo.
+2. **Cero daemons**: La CLI, la app de escritorio y el servidor MCP leen el índice desde el disco y terminan al acabar.
+3. **Embeddings integrados**: Indica un archivo de modelo GGUF una vez. aildb calcula los embeddings sin conexión, en CPU, Vulkan, CUDA o Apple Metal.
+4. **Más que texto**: Cada resultado dice dónde está en su archivo: líneas, una página, celdas, un párrafo o un intervalo de tiempo. Un índice de directorio lee:
+   - texto plano, PDF, libros de Excel y documentos de Word;
+   - imágenes PNG y JPEG y las escenas de los vídeos, con un modelo que calcula embeddings de imágenes;
+   - lo que se dice en grabaciones y vídeos, con un modelo de voz de `whisper.cpp`.
 5. **Tolerante a fallos y sin bloqueos para lectores**: Los escritores añaden segmentos y publican una raíz atómica verificada por CRC-32 bajo un bloqueo consultivo. Los lectores no adquieren bloqueos y nunca observan escrituras parciales.
 
 ## Dos repositorios, un solo motor
 
-El proyecto se divide en dos repositorios de código abierto bajo la **Apache License 2.0**:
+Los dos repositorios son de código abierto, bajo la **Apache License 2.0**:
 
 | Repositorio | Qué ofrece |
 |---|---|
 | [`nighttware/aildb`](https://github.com/nighttware/aildb) | Librería Rust (`aildb`), formato binario de archivo único, motor de embeddings `llama.cpp`, motor de voz `whisper.cpp`, CLI (`aildb`), servidor MCP (`aildb mcp`) y `Containerfile`. |
 | [`nighttware/aildb-desktop`](https://github.com/nighttware/aildb-desktop) | Cliente de escritorio nativo (`aildb-desktop`, creado con `iced`) que integra la librería `aildb` directamente, además del instalador multiplataforma con detección de GPU (`aildb-installer`). |
 
-Nada del motor de almacenamiento o de embeddings se duplica en `aildb-desktop`: la aplicación invoca la librería Rust `aildb` directamente y lee/escribe exactamente los mismos archivos `.aildb` que la CLI.
+La aplicación de escritorio y la CLI leen y escriben los mismos archivos `.aildb`.
 
 ## Cuatro formas de usar aildb
 
-- **Aplicación de Escritorio (`aildb-desktop`)**: Consulta carpetas en lenguaje natural con una vista previa de cada resultado — texto, una imagen, las celdas de una hoja, un pasaje de un documento o el fotograma de una escena de vídeo —, configura y supervisa indexaciones, inspecciona archivos `.aildb`, compila índices vectoriales y copia fragmentos MCP con un clic.
-- **Línea de Comandos (`aildb`)**: Comandos con salida JSON Lines (`index`, `search`, `build`, `embed`, `devices`, `check`, `compact`, `original`) pensados para scripts Unix y automatización CI.
-- **Servidor MCP (`aildb mcp`)**: Expone cualquier carpeta indexada o snapshot vectorial como herramienta local `search` para agentes de IA como **Claude Code** y **Codex** por stdio.
-- **Librería Rust (`aildb`)**: Integra búsqueda vectorial local, indexación de directorios y embeddings GGUF directamente dentro de tus aplicaciones Rust 2024.
+- **Aplicación de Escritorio (`aildb-desktop`)**: Indexa carpetas, busca en ellas en lenguaje natural y mira la vista previa de cada resultado. También verifica archivos `.aildb`, crea índices a partir de tus vectores y genera la configuración MCP para copiar.
+- **Línea de Comandos (`aildb`)**: `index`, `search`, `build`, `embed`, `devices`, `check`, `compact` y `original`, con salida en JSON Lines para scripts y CI.
+- **Servidor MCP (`aildb mcp`)**: Da a **Claude Code**, **Codex** y otros clientes de IA una herramienta `search` sobre una carpeta indexada o un archivo `.aildb`.
+- **Librería Rust (`aildb`)**: Búsqueda vectorial, indexación de directorios y embeddings GGUF dentro de tu programa.
 
 ## Siguientes pasos
 

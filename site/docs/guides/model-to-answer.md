@@ -75,7 +75,12 @@ A name in brackets says where a statement was taken from, not that the passage s
 
 ## 5. Or generate with a model of your own
 
-The same passages can be given to any model that generates text. The engine's repository has this as an example: `make answer MODEL=… GENERATOR=… LLAMA=…` indexes 24 technical notes in Portuguese, searches them for seven questions, three of which no note answers, gives the four nearest passages to `llama-completion` of llama.cpp, and checks that each answer names the right passage or, where the generator has no evidence, is "I do not know" and nothing else, as its instructions ask.
+Any model that generates text can take the same passages. The repository of the engine has an example, `make answer MODEL=… GENERATOR=… LLAMA=…`, which:
+
+1. indexes 24 technical notes in Portuguese;
+2. searches them for seven questions, three of which no note answers;
+3. gives the four nearest passages to `llama-completion` of llama.cpp;
+4. checks that each answer cites the right passage or, without evidence, is only "I do not know".
 
 With Qwen3-4B (4-bit) as the generator on the processor, on an Intel Core i7-12700H with an NVIDIA GeForce RTX 3050 Laptop GPU of 4 GB (`docs/evaluation.md` of aildb, 2026-12-15):
 
@@ -85,4 +90,6 @@ With Qwen3-4B (4-bit) as the generator on the processor, on an Intel Core i7-127
 | nomic-embed-text, 4-bit, processor, generator told not to think first | 2 of 4 | 6 of 7 | 14.4 ms | 12.2 s |
 | Qwen3-Embedding, 8-bit, graphics card | 4 of 4 | 4 of 7 | 48.6 ms | 24.7 s |
 
-Retrieval takes milliseconds and generation takes seconds. The two columns measure different things. The first is the search: whether the passage that answers was among the four given to the generator. The second is the generator: whether it did what it was told. Every question whose passage the search found was answered with the name of that passage, in every run. Where it had no evidence, the generator never gave a fact of its own but once; yet the one that thinks first mostly wrote "I do not know" followed by a sentence on why, which its instructions do not ask for and the check does not read, so those answers count against it: that is all that the 3 of 7 and the 4 of 7 lack. What the search does not find, no generator answers: at best it says so, and in one run it answered from an unrelated passage and cited it.
+- **The search**: when the right passage was among the four, the answer cited it, in every run.
+- **The generator**: what the 3 of 7 and the 4 of 7 lack are answers that said "I do not know" and then explained why, which the instructions do not ask for.
+- **Without evidence**: the generator gave a fact of its own once. In one run it answered from an unrelated passage and cited it, so check the citation of what matters.
