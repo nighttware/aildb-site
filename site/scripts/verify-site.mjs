@@ -232,6 +232,7 @@ test('each release of the desktop names the engine it installs', () => {
   assert.equal(engineOfDesktop('v0.1.1'), '0.3.1')
   assert.equal(engineOfDesktop('0.2.0'), '0.4.0')
   assert.equal(engineOfDesktop('0.3.0'), '0.4.1')
+  assert.equal(engineOfDesktop('0.3.1'), '0.4.1')
   assert.equal(engineOfDesktop('9.9.9'), '')
 })
 

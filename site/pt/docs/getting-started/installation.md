@@ -75,14 +75,14 @@ Com `--silent` o instalador não abre janela:
 # Instalação CUDA offline usando o pacote de payload local
 ./aildb-installer --silent --accept-licences \
   --variant cuda \
-  --payload ./aildb-payload-0.3.0-x86_64-linux-cuda.tar.gz \
+  --payload ./aildb-payload-0.3.1-x86_64-linux-cuda.tar.gz \
   --no-model
 ```
 
 No Windows, desempacote o `.msi` sem janela e depois execute o instalador que ele deixa:
 
 ```powershell
-Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.0-x86_64-windows.msi /qn'
+Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.1-x86_64-windows.msi /qn'
 & "$env:LOCALAPPDATA\aildb-setup\aildb-installer.exe" --silent --accept-licences
 ```
 
