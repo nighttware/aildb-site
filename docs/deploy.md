@@ -61,16 +61,26 @@ its own. What is of this site there:
 - `/var/www/aildb.org/html`, the root of the site, which that user
   owns.
 - `/etc/nginx/sites-available/aildb.org`, with its link in
-  `sites-enabled`. `aildb.org` serves the root: an address `/NAME`
-  is the file `NAME.html` (`try_files $uri $uri.html $uri/ =404`),
-  an address that is no file is answered 404 with the page
-  `404.html` of the site, and a file of `/assets/`, whose name has
-  the hash of its bytes, is kept by a browser for a year.
+  `sites-enabled`. `aildb.org` serves the root over HTTP/2: an
+  address `/NAME` is the file `NAME.html`
+  (`try_files $uri $uri.html $uri/ =404`), an address that is no
+  file is answered 404 with the page `404.html` of the site, and
+  gzip compresses HTML, CSS, JavaScript, JSON, XML and SVG. A file
+  of `/assets/`, whose name has the hash of its bytes, is kept by a
+  browser for a year (`public, max-age=31536000, immutable`), static
+  `.svg`, `.png` and `.css` files outside `/assets/` for 30 days
+  (`public, max-age=2592000`), and everything else (HTML pages,
+  `sitemap.xml`, `robots.txt`, `hashmap.json` and 404 responses)
+  says `no-cache` so browsers revalidate. Responses carry
+  `Strict-Transport-Security`, `Content-Security-Policy`,
+  `Cross-Origin-Opener-Policy`, `X-Frame-Options`,
+  `X-Content-Type-Options` and `Referrer-Policy`.
   `/docs/`, `/pt/docs/` and `/es/docs/`, which are directories
   without a page and were answered 403, are redirected to their
   `getting-started/` since 2026-12-30.
-  `www.aildb.org` is answered with a redirection to
-  `https://aildb.org`, and so is every address of HTTP.
+  `www.aildb.org` is answered over HTTP/2 with HSTS and a
+  redirection to `https://aildb.org`, and so is every address of
+  HTTP.
 - The certificate `aildb.org` of Let's Encrypt, for the two names,
   in `/etc/letsencrypt/live/aildb.org`. It was asked on 2026-12-14
   with `certbot --nginx --cert-name aildb.org -d aildb.org -d
@@ -115,3 +125,26 @@ file of the site, from a copy of it, with `nginx -t` and a reload:
 `/docs`, `/docs/`, `/pt/docs/` and `/es/docs` are answered 301 to the
 `getting-started/` of their language, which is answered 200,
 `/docs/cli/commands` and `/pt/` 200 and `/nope` 404.
+
+On 2026-12-30, after HTTP/2, `gzip_types` for CSS, JS, JSON, XML and
+SVG, `Cache-Control` policies and security headers were added to
+`/etc/nginx/sites-available/aildb.org` (copied first to
+`/root/aildb.org.nginx.2026-12-30.bak`, tested with `nginx -t` and
+applied by `systemctl reload nginx`):
+
+- `/`, `/assets/style.*.css`, `/assets/chunks/framework.*.js`,
+  `/vp-icons.css` and `/mark-dark.svg` are served over `HTTP/2` with
+  `content-encoding: gzip` and `vary: Accept-Encoding`
+  (`style.*.css` drops from 127,104 bytes to 23,241 bytes and
+  `framework.*.js` from 118,268 bytes to 46,303 bytes).
+- `/` and `/nope` (and `/assets/nope.css`) answer
+  `cache-control: no-cache`; `/assets/*` answers
+  `public, max-age=31536000, immutable`; `/vp-icons.css` and
+  `/mark-dark.svg` answer `public, max-age=2592000`.
+- Every response carries `Strict-Transport-Security`,
+  `Content-Security-Policy`, `Cross-Origin-Opener-Policy`,
+  `X-Frame-Options`, `X-Content-Type-Options` and `Referrer-Policy`,
+  and headless Chrome reports no CSP violations on `/` or
+  `/docs/getting-started/installation`.
+- All other sites hosted on the server answer with the same HTTP
+  status codes as before the reload.

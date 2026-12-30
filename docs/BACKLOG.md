@@ -139,3 +139,12 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   `.msi` and was an `.exe`, and how it is run without a window, the
   names of the files, and the lists of the releases without the
   network, with the bytes that GitHub lists of each.
+- [x] PageSpeed Insights accessibility, image delivery and server
+  headers (2026-12-30): `<main>` landmark on the first page, `<h3>`
+  headings and distinct `SHA-256` `aria-label` attributes in the
+  download matrix, decorative `alt=""` with explicit `26x26`
+  dimensions on the navbar logo, responsive `720w`/`1040w`/`2400w`
+  `srcset` with `loading="lazy"` for the desktop showcase, and HTTP/2,
+  gzip for CSS/JS/JSON/XML/SVG, `Cache-Control` policies and security
+  headers in `/etc/nginx/sites-available/aildb.org`
+  ([deploy.md](deploy.md)).
