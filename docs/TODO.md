@@ -14,13 +14,6 @@ What is left to do. What is done is in [BACKLOG.md](BACKLOG.md).
 - [ ] The workflow `deploy` run on a machine of GitHub: it runs when
   its branch is merged, and its rsync was run from another machine
   ([deploy.md](deploy.md)).
-- [ ] The server says nothing of how long a page is kept: a file of
-  HTML, the icon, `sitemap.xml` and `images/social.png` are answered
-  with their time and no `Cache-Control`, so a browser keeps one for
-  a time it works out itself and may show a page of before a
-  publication. The file of nginx is to say `no-cache` of what is not
-  in `/assets/`, by which a browser asks whether its copy is the one
-  that is served.
 - [ ] The site given to Google Search Console and to Bing Webmaster
   Tools, with `https://aildb.org/sitemap.xml`: each asks for an
   account and for a proof of the domain, and until then nothing says

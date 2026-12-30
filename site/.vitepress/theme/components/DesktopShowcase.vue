@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useData } from 'vitepress'
-import { shot } from '../composables/shots'
+import { shot, shotSrcset } from '../composables/shots'
 import { UI_STRINGS, getLocaleKey } from '../i18n/ui'
 
 const { lang, isDark } = useData()
@@ -37,11 +37,13 @@ const currentMeta = computed(
   () => t.value.showcaseTabs.find((x) => x.id === activeTab.value) || t.value.showcaseTabs[0],
 )
 
-const currentImage = computed(() => {
+const currentPath = computed(() => {
   const asset = TAB_ASSETS[activeTab.value]
-  const path = !isDark.value && asset.light ? asset.light : asset.dark
-  return shot(path)
+  return !isDark.value && asset.light ? asset.light : asset.dark
 })
+
+const currentImage = computed(() => shot(currentPath.value))
+const currentSrcset = computed(() => shotSrcset(currentPath.value))
 </script>
 
 <template>
@@ -69,9 +71,13 @@ const currentImage = computed(() => {
 
       <img
         :src="currentImage"
+        :srcset="currentSrcset"
+        sizes="(max-width: 860px) calc(100vw - 48px), min(1038px, calc((100vw - 136px) * 0.75))"
         :alt="`aildb-desktop — ${currentMeta.label}`"
         width="2400"
         height="1560"
+        loading="lazy"
+        decoding="async"
         class="showcase-img"
       />
     </div>

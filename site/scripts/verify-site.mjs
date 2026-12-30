@@ -522,7 +522,9 @@ test('a picture of the window has an address of its bytes', () => {
   // shows the old one after it is drawn again: the pictures are files of the
   // theme, which the build names with the hash of their bytes
   const shots = path.join(siteRoot, '.vitepress/theme/shots')
-  const there = new Set(fs.readdirSync(shots))
+  const there = new Set(
+    fs.readdirSync(shots, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name),
+  )
   assert.ok(there.size >= 10, `${there.size} pictures`)
   assert.ok(!fs.existsSync(path.join(siteRoot, 'public/images/shots')), 'pictures in public/')
   for (const name of ['ThemeImage.vue', 'DesktopShowcase.vue']) {
@@ -550,7 +552,9 @@ test('every picture of the window is shown in the palette of the page', () => {
   // a page in the light palette with a dark window on it: each picture has
   // the two files, and whoever draws one names both
   const shots = path.join(siteRoot, '.vitepress/theme/shots')
-  const there = new Set(fs.readdirSync(shots))
+  const there = new Set(
+    fs.readdirSync(shots, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name),
+  )
   for (const name of there) {
     const pair = name.replace(/-(dark|light)\.webp$/, (_, which) => `-${which === 'dark' ? 'light' : 'dark'}.webp`)
     assert.notEqual(pair, name, `${name} says no palette`)
@@ -575,6 +579,17 @@ test('every picture of the window is shown in the palette of the page', () => {
   const lights = [...showcase.matchAll(/light: '\/images\/shots\/([\w-]+)-light\.webp'/g)].map((m) => m[1])
   assert.equal(darks.length, 5)
   assert.deepEqual(lights, darks)
+  // every showcase picture has its smaller responsive widths in both palettes
+  for (const width of [720, 1040]) {
+    for (const base of darks) {
+      for (const theme of ['dark', 'light']) {
+        const file = path.join(shots, String(width), `${base}-${theme}.webp`)
+        assert.ok(fs.existsSync(file), `missing responsive shot ${width}/${base}-${theme}.webp`)
+      }
+    }
+  }
+  assert.ok(showcase.includes('shotSrcset('), 'DesktopShowcase.vue does not build a srcset')
+  assert.ok(showcase.includes('loading="lazy"'), 'DesktopShowcase.vue does not defer image loading')
 })
 
 test('the releases a page has without the network are those the pages name', () => {
@@ -638,5 +653,29 @@ test('no component has a color of its own or the shape of a pill', () => {
     for (const [, radius] of style.matchAll(/border-radius:\s*(\d+)px/g)) {
       assert.ok(Number(radius) <= 4, `${name}: a corner of ${radius}px`)
     }
+  }
+})
+
+test('the first page has a main landmark, ordered headings, distinct checksum links and a sized logo', async () => {
+  const home = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/HomePage.vue'), 'utf8')
+  assert.match(home, /<main class="aildb-home">/)
+  assert.match(home, /<\/main>/)
+
+  const dl = fs.readFileSync(path.join(siteRoot, '.vitepress/theme/components/DownloadMatrix.vue'), 'utf8')
+  const dlTemplate = dl.slice(dl.indexOf('<template>'), dl.lastIndexOf('</template>'))
+  assert.doesNotMatch(dlTemplate, /<h4\b/, 'DownloadMatrix skips h3 under an h2 section')
+  assert.match(dlTemplate, /<h3>\{\{ t\.cliOnlyHeading \}\}<\/h3>/)
+  const shaLinks = [...dlTemplate.matchAll(/<a\b[^>]*>\{\{\s*t\.sha256Label\s*\}\}<\/a>/g)]
+  assert.equal(shaLinks.length, 3)
+  for (const [link] of shaLinks) {
+    assert.match(link, /:aria-label=/, 'SHA-256 link has no distinct aria-label')
+  }
+
+  const { default: config } = await import('../.vitepress/config.mts')
+  assert.equal(config.themeConfig.logo.alt, '')
+  for (const variant of ['light', 'dark']) {
+    const img = config.themeConfig.logo[variant]
+    assert.equal(typeof img.width, 'number')
+    assert.equal(typeof img.height, 'number')
   }
 })

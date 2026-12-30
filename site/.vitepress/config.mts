@@ -277,7 +277,13 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: { light: '/mark-light.svg', dark: '/mark-dark.svg', alt: 'aildb' },
+    // Decorative beside siteTitle inside the same link: empty alt avoids
+    // reading the name twice, and explicit dimensions avoid layout shifts.
+    logo: {
+      light: { src: '/mark-light.svg', width: 26, height: 26 },
+      dark: { src: '/mark-dark.svg', width: 26, height: 26 },
+      alt: '',
+    } as any,
     siteTitle: 'aildb',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/nighttware/aildb-desktop' },
