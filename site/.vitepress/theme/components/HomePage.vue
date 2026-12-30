@@ -187,8 +187,9 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
   grid-template-columns: minmax(0, 1fr) minmax(0, clamp(320px, 28vw, 420px));
   align-items: center;
   gap: 56px 80px;
-  padding-top: 72px;
-  padding-bottom: 80px;
+  /* more air in a tall window; in a short one the buttons stay in view */
+  padding-top: clamp(72px, 12vh, 128px);
+  padding-bottom: clamp(80px, 12vh, 128px);
 }
 
 .hero-title {
