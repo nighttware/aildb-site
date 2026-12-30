@@ -75,14 +75,14 @@ With `--silent` the installer opens no window:
 # Air-gapped CUDA installation using the offline payload archive
 ./aildb-installer --silent --accept-licences \
   --variant cuda \
-  --payload ./aildb-payload-0.3.0-x86_64-linux-cuda.tar.gz \
+  --payload ./aildb-payload-0.3.1-x86_64-linux-cuda.tar.gz \
   --no-model
 ```
 
 On Windows, unpack the `.msi` without a window and then run the installer it leaves:
 
 ```powershell
-Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.0-x86_64-windows.msi /qn'
+Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.1-x86_64-windows.msi /qn'
 & "$env:LOCALAPPDATA\aildb-setup\aildb-installer.exe" --silent --accept-licences
 ```
 
