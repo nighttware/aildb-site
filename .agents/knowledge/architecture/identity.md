@@ -29,8 +29,9 @@ since then, and aildb-desktop is to have the same.
   aildb-desktop. A test holds that a text has 4.5 to 1 on what is
   under it; `text-muted` has not on `surface-hover`, where a text is
   `text-secondary`.
-- 2026-12-30 — Fira Sans and Fira Mono, the first of which is the
-  font of the window, from the packages `@fontsource`. They are
+- 2026-12-30 — Fira Sans and Fira Mono, from the packages
+  `@fontsource`. The pictures of the window are drawn in the first,
+  though the window itself takes the font of the system. They are
   served from the site, so that a page asks no other one for them,
   in the weights 400 and 500.
 - 2026-12-30 — What is set apart is set apart by a line, not by a
