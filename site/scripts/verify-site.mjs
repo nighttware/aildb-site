@@ -350,6 +350,18 @@ test('the figures of a run are the same in the three languages', () => {
   assert.ok(rows >= 3, `${rows} rows with figures`)
 })
 
+test('no page says the date of a measurement', () => {
+  const ui = '.vitepress/theme/i18n/ui.ts'
+  const pages = ['index.md', 'docs', 'pt', 'es'].flatMap((name) =>
+    name.endsWith('.md') ? [name] : walkMarkdown(path.join(siteRoot, name)).map((f) => `${name}/${f}`),
+  )
+  for (const file of [...pages, ui]) {
+    // A version of the MCP protocol is named by a date, alone in its code span.
+    const text = fs.readFileSync(path.join(siteRoot, file), 'utf8').replace(/`\d{4}-\d{2}-\d{2}`/g, '')
+    assert.doesNotMatch(text, /\b20\d{2}-\d{2}-\d{2}\b/, `${file}: a date`)
+  }
+})
+
 test('a table wider than the page is scrolled and not cut', () => {
   // the default theme draws a table as a block that scrolls sideways; a rule
   // of this theme that hides its overflow cuts the last columns of a wide

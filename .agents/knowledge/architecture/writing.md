@@ -27,5 +27,10 @@ could be taken away without losing a fact or a step is taken away.
   same" or "in under a minute": a fact, or a figure with its source.
 - (2026-12-30) **The first page names its sections by what is in
   them**: "Search times", "Source code". Slogans were rejected.
+- (2026-12-30) **No date of a measurement.** The day a figure was
+  taken is of no use to who reads it: the page says the command, the
+  revision and the machine, or the document that has the figure. A
+  version of the MCP protocol is a date and stays, as it is a name.
 
-No test reads the prose: these are held by who writes and who reviews.
+A test holds the last one. No test reads the rest of the prose: it is
+held by who writes and who reviews.

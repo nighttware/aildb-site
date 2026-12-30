@@ -82,7 +82,7 @@ Any model that generates text can take the same passages. The repository of the 
 3. gives the four nearest passages to `llama-completion` of llama.cpp;
 4. checks that each answer cites the right passage or, without evidence, is only "I do not know".
 
-With Qwen3-4B (4-bit) as the generator on the processor, on an Intel Core i7-12700H with an NVIDIA GeForce RTX 3050 Laptop GPU of 4 GB (`docs/evaluation.md` of aildb, 2026-12-15):
+With Qwen3-4B (4-bit) as the generator on the processor, on an Intel Core i7-12700H with an NVIDIA GeForce RTX 3050 Laptop GPU of 4 GB (`docs/evaluation.md` of aildb):
 
 | Embedding model | The search found the passage of | Answers that followed the instructions | A search | A generation |
 |---|---|---|---|---|

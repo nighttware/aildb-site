@@ -18,7 +18,7 @@ Any GGUF embedding model supported by `llama.cpp` works. `aildb-installer` offer
 
 Both are Apache-2.0. Their SHA-256, in the order of the table: `d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac` and `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`.
 
-Qwen3-Embedding finds more and takes longer, so it is offered where a graphics card computes. In the evaluation of the engine, 24 questions in Portuguese worded differently from the text (`docs/evaluation.md` of aildb, 2026-12-15):
+Qwen3-Embedding finds more and takes longer, so it is offered where a graphics card computes. In the evaluation of the engine, 24 questions in Portuguese worded differently from the text (`docs/evaluation.md` of aildb):
 
 | Model | Found at the first place | Found within ten | A query on the processor |
 |---|---|---|---|
@@ -117,7 +117,7 @@ aildb index ~/src/project
 
 ## Measured GPU vs CPU timings
 
-Measured on **2026-12-06** (`time`, Intel Core i7-12700H with 20 threads + NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, Linux, indexing a copy of `docs/` and `src/` at revision `a0d3c3b`, 55 files / 381 chunks, `nomic-embed-text v1.5`):
+Measured with `time` (Intel Core i7-12700H with 20 threads + NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, Linux, indexing a copy of `docs/` and `src/` at revision `a0d3c3b`, 55 files / 381 chunks, `nomic-embed-text v1.5`):
 
 | Build & Device | Time (381 chunks) | Notes |
 |---|---|---|

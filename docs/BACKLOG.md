@@ -151,3 +151,6 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
 - [x] The pages for aildb-desktop 0.3.1 (2026-12-30): the names of the
   files, the engine it installs, which is aildb 0.4.1, and its release
   in the list without the network, with the bytes that GitHub lists.
+- [x] No date of a measurement in the pages (2026-12-30): the figures
+  keep their command, revision, machine and document
+  ([page](../.agents/knowledge/architecture/writing.md)).

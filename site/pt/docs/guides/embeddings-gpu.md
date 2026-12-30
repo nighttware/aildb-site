@@ -18,7 +18,7 @@ Qualquer modelo GGUF de embeddings suportado pelo `llama.cpp` funciona. O `aildb
 
 Os dois são Apache-2.0. O SHA-256 de cada um, na ordem da tabela: `d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac` e `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`.
 
-O Qwen3-Embedding acha mais e demora mais, por isso é oferecido onde uma placa de vídeo calcula. Na avaliação do motor, 24 perguntas em português escritas com outras palavras que as do texto (`docs/evaluation.md` do aildb, 2026-12-15):
+O Qwen3-Embedding acha mais e demora mais, por isso é oferecido onde uma placa de vídeo calcula. Na avaliação do motor, 24 perguntas em português escritas com outras palavras que as do texto (`docs/evaluation.md` do aildb):
 
 | Modelo | Achou na primeira posição | Achou entre as dez primeiras | Uma consulta no processador |
 |---|---|---|---|
@@ -117,7 +117,7 @@ O `aildb-installer` escolhe automaticamente a melhor variante pré-compilada. Ao
 
 ## Tempos medidos: GPU vs CPU
 
-Medido em **2026-12-06** (`time`, Intel Core i7-12700H com 20 threads + NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, Linux, indexando cópia de `docs/` e `src/` na revisão `a0d3c3b`, 55 arquivos / 381 chunks, `nomic-embed-text v1.5`):
+Medido com `time` (Intel Core i7-12700H com 20 threads + NVIDIA GeForce RTX 3050 Laptop GPU 4 GB, Linux, indexando cópia de `docs/` e `src/` na revisão `a0d3c3b`, 55 arquivos / 381 chunks, `nomic-embed-text v1.5`):
 
 | Build e Dispositivo | Tempo (381 chunks) | Observações |
 |---|---|---|

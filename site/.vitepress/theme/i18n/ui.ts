@@ -221,7 +221,7 @@ let hits = search::search(&index, &Query {
       { vectors: '10k', result: '100% exact', value: '0.54 ms' },
     ],
     perfFootnote:
-      '768-dim, int8 + groups. Measured via make bench on 2026-12-06 (revision f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
+      '768-dim, int8 + groups. Measured via make bench (revision f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
     perfLink: 'All the benchmarks',
     downloadsHeading: 'Download aildb',
     downloadsSubtitle:
@@ -405,7 +405,7 @@ let hits = search::search(&index, &Query {
       { vectors: '10k', result: '100% exato', value: '0,54 ms' },
     ],
     perfFootnote:
-      '768 dimensões, int8 + grupos. Medido via make bench em 2026-12-06 (revisão f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+      '768 dimensões, int8 + grupos. Medido via make bench (revisão f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
     perfLink: 'Todos os benchmarks',
     downloadsHeading: 'Baixar o aildb',
     downloadsSubtitle:
@@ -589,7 +589,7 @@ let hits = search::search(&index, &Query {
       { vectors: '10k', result: '100% exacto', value: '0.54 ms' },
     ],
     perfFootnote:
-      '768 dimensiones, int8 + grupos. Medido mediante make bench el 2026-12-06 (revisión f68a310, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+      '768 dimensiones, int8 + grupos. Medido mediante make bench (revisión f68a310, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
     perfLink: 'Todos los benchmarks',
     downloadsHeading: 'Descargar aildb',
     downloadsSubtitle:
