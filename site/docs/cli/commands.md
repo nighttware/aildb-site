@@ -17,8 +17,9 @@ aildb index DIRECTORY [-m MODEL [--projector FILE]] [--image-tokens N]
                       [--document-prefix TEXT] [--query-prefix TEXT]
                       [--lines N] [--bytes N] [--store on|off] [--groups on|off]
                       [--int8 on|off] [-t N] [--gpu-layers N] [--device NAME]
-aildb search DIRECTORY --text WORDS [--stale] [-k N] [-f FILTER]... [-p N | -r SHARE]
-                       [-t N] [--no-int8] [--data] [--gpu-layers N] [--device NAME]
+aildb search DIRECTORY (--text WORDS | --image FILE) [--stale] [-k N] [-f FILTER]...
+                       [-p N | -r SHARE] [--min-score SCORE] [-t N] [--no-int8] [--data]
+                       [--gpu-layers N] [--device NAME]
 aildb mcp (-d DIRECTORY [--stale] | -s FILE [-m MODEL [--query-prefix TEXT]])
           [-t N] [--gpu-layers N] [--device NAME]
 aildb embed -m MODEL [-p PREFIX] [--query] [-t N] [--gpu-layers N] [--device NAME]
@@ -41,7 +42,7 @@ aildb --help
 | `4` | OS / I/O error: missing file, permission denied, disk full, or broken pipe. |
 | `5` | Lock contention: another process is currently writing the same index (`<index>.lock`). |
 | `6` | Unconfirmed durability: the index was written, but the OS did not confirm sync to disk. |
-| `7` | Embedding engine error: missing/invalid GGUF file, unknown `--device`, or `llama.cpp` failure. |
+| `7` | Embedding engine error: missing/invalid GGUF file, unknown `--device`, a `--image` search of an index without a projector, or `llama.cpp` failure. |
 
 ## Output schemas
 

@@ -13,7 +13,7 @@ Referencia el repositorio `aildb` mediante su etiqueta de release:
 
 ```toml
 [dependencies]
-aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
+aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.1" }
 ```
 
 ### Feature flags
@@ -33,19 +33,14 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.0" }
 - `aildb::store` — Lector `Index` vía `mmap`, `verify()`, `Writer` atómico y `compact()`.
 - `aildb::search` — `search()` exacto o con recall, `Query`, `Hit` y `filter::Filter`.
 - `aildb::build` — Constructor streaming (`build()`, `Input`, `Built`) desde JSONL y vectores binary32 opcionales.
-- `aildb::index` — Indexador de directorios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` da el archivo, el formato y el lugar de un registro, e `index::original()` los bytes que el índice guarda de un archivo.
+- `aildb::index` — Indexador de directorios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` da el archivo, el formato y el lugar de un registro, e `index::original()` los bytes que el índice guarda de un archivo; `index::Texts` calcula el embedding de una pregunta, de palabras o una imagen, con el modelo de un índice.
 - `aildb::transcribe` — Trait `Transcriber` y `open()` para un modelo de voz de `whisper.cpp`.
 - `aildb::embed` — Trait `Embedder`, `open()`, `devices()`, `Options` y `Kind`.
 - `aildb::format` — Tipos del formato binario v1 (`Header`, `Measure`, `Record`, `Value`).
 
 ## Actualizar desde la versión anterior
 
-Lo que es público puede cambiar de una versión a la siguiente; `docs/install.md` de aildb tiene la tabla completa. Un programa escrito para la versión anterior cambia en estos puntos:
-
-- `index::Options` tiene también `projector`, `speech_model` y `scene_window_ms`, y `embed::Options` tiene `projector` e `image_tokens`: `None` para cada uno, o `..Default::default()`.
-- `index::Progress` tiene `transcribed_ms`, e `index::Summary` tiene `skipped`, `incomplete`, `originals`, `images_skipped`, `speech_skipped` y `transcribed_ms`; `store::Report` tiene `attachments`, `attached` y `detached`.
-- No todos los registros de un índice de directorio tienen `start` y `end`: una imagen tiene `width` y `height`, y una grabación o un vídeo un intervalo. `index::source::of()` dice el lugar de cualquier registro, e `index::source::Place` tiene la variante `Interval`.
-- `error::Error` tiene el tipo `Image`, una imagen que el motor no pudo leer como tal (código `3`).
+Un programa escrito para la versión anterior no necesita cambios. Para una más antigua, `docs/install.md` de aildb tiene la tabla de lo que cambió.
 
 ## Ejemplo 1: Abrir, validar y buscar en un índice
 

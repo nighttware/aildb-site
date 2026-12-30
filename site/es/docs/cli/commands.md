@@ -17,8 +17,9 @@ aildb index DIRECTORY [-m MODEL [--projector FILE]] [--image-tokens N]
                       [--document-prefix TEXT] [--query-prefix TEXT]
                       [--lines N] [--bytes N] [--store on|off] [--groups on|off]
                       [--int8 on|off] [-t N] [--gpu-layers N] [--device NAME]
-aildb search DIRECTORY --text WORDS [--stale] [-k N] [-f FILTER]... [-p N | -r SHARE]
-                       [-t N] [--no-int8] [--data] [--gpu-layers N] [--device NAME]
+aildb search DIRECTORY (--text WORDS | --image FILE) [--stale] [-k N] [-f FILTER]...
+                       [-p N | -r SHARE] [--min-score SCORE] [-t N] [--no-int8] [--data]
+                       [--gpu-layers N] [--device NAME]
 aildb mcp (-d DIRECTORY [--stale] | -s FILE [-m MODEL [--query-prefix TEXT]])
           [-t N] [--gpu-layers N] [--device NAME]
 aildb embed -m MODEL [-p PREFIX] [--query] [-t N] [--gpu-layers N] [--device NAME]
@@ -41,7 +42,7 @@ aildb --help
 | `4` | Error del sistema/I/O: archivo inexistente, permiso denegado, disco lleno o pipe cerrado. |
 | `5` | Contención de bloqueo: otro proceso está escribiendo el mismo índice (`<index>.lock`). |
 | `6` | Durabilidad sin confirmar: el índice se escribió, pero el SO no confirmó la sincronización en disco. |
-| `7` | Error del motor de embeddings: archivo GGUF inválido/ausente, `--device` desconocido o fallo de `llama.cpp`. |
+| `7` | Error del motor de embeddings: archivo GGUF inválido/ausente, `--device` desconocido, búsqueda con `--image` en un índice sin proyector o fallo de `llama.cpp`. |
 
 ## Esquemas de salida
 

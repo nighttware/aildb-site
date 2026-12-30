@@ -129,3 +129,11 @@ aildb search DIRECTORIO --text "where is the file lock acquired?" -k 5 --data
 - Usa `--stale` para omitir la actualización y consultar el `.aildb` publicado tal cual.
 - Combina con [filtros de metadatos](/es/docs/cli/custom-indexes#filtros-de-metadatos--f), `-r / --recall`, `-p / --probes`, `--device` o `--threads`.
 - `--min-score PUNTUACIÓN` imprime solo los registros con al menos esa puntuación, para índices de coseno o producto interno. Es opcional y no tiene valor por defecto: la puntuación es una similitud que compara resultados de un mismo modelo y una misma colección, no una probabilidad, y la evaluación del motor no encontró un umbral que separe una pregunta sin respuesta de una con respuesta.
+
+## Buscar en un directorio con una imagen
+
+```bash
+aildb search DIRECTORIO --image photo.jpg -k 5
+```
+
+La imagen es un archivo PNG o JPEG de hasta 64 MiB. El índice necesita un proyector (`--projector`), y los resultados son las imágenes, las escenas de vídeo y los textos más cercanos a ella. Las demás opciones son las de `--text`, y una búsqueda admite solo una de las dos.

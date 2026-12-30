@@ -8,11 +8,6 @@ What is left to do. What is done is in [BACKLOG.md](BACKLOG.md).
   aildb-desktop, which they were written from: no test compares a
   command, an option or a figure of a page with its source.
 - [ ] The pages in Portuguese and in Spanish read by a person.
-- [ ] The version of the release: the pictures and the pages of the
-  window are those of aildb-desktop 0.3.0, which is not released, and
-  the names of the files, the lists without the network and
-  `release-fixture.json` those of 0.2.0. They change with the release,
-  before which this is not to be merged.
 
 ## Publication
 

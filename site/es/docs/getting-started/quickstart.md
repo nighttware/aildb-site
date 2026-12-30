@@ -81,6 +81,7 @@ aildb index ~/media \
   --speech-model ~/models/ggml-small.bin
 
 aildb search ~/media --text "a boat at sunset" -k 5
+aildb search ~/media --image photo.jpg -k 5
 ```
 
 Una imagen se encuentra por lo que muestra, una escena por uno de sus fotogramas y una grabación por lo que se dijo. El `source` de una imagen tiene `width` y `height` y ningún intervalo; el de una escena y el de lo que se dijo tienen el intervalo en milisegundos, `start_ms` y `end_ms`, y una escena tiene también `frame_ms`.

@@ -152,6 +152,17 @@ test('parseRelease extracts all 5 installers, checksums, and 2 CUDA payloads', (
   assert.equal(formatBytes(2 * 1024 * 1024 * 1024), '2.00 GB')
 })
 
+test('the installer for Windows is read as an .msi and as the .exe of before', () => {
+  for (const ext of ['msi', 'exe']) {
+    const name = `aildb-installer-0.3.0-x86_64-windows.${ext}`
+    const { installers } = parseRelease({ tag_name: 'v0.3.0', assets: [{ name, size: 1, browser_download_url: `https://example/${name}` }] })
+    assert.equal(installers['windows-x86_64']?.name, name)
+  }
+  const names = Object.fromEntries(FALLBACK_RELEASES.map((r) => [r.version, r.installers['windows-x86_64'].name]))
+  assert.ok(names['0.3.0'].endsWith('.msi'))
+  assert.ok(names['0.2.0'].endsWith('.exe'))
+})
+
 test('fallback releases contain every platform', () => {
   assert.ok(FALLBACK_RELEASES.length >= 2)
   for (const rel of FALLBACK_RELEASES) {
@@ -167,15 +178,15 @@ test('the releases of the engine are read apart from those of the desktop', () =
     { name: `${name}.sha256`, size: 99, browser_download_url: `https://example/${name}.sha256` },
   ]
   const whole = {
-    tag_name: 'v0.4.0',
-    published_at: '2026-12-20T02:35:31Z',
-    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.0',
+    tag_name: 'v0.4.1',
+    published_at: '2026-12-30T05:19:09Z',
+    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.1',
     assets: [
-      ...asset('aildb-0.4.0-x86_64-linux.tar.gz', 7689905),
-      ...asset('aildb-0.4.0-aarch64-linux.tar.gz', 6833596),
-      ...asset('aildb-0.4.0-x86_64-windows.tar.gz', 6382215),
-      ...asset('aildb-0.4.0-aarch64-macos.tar.gz', 7135181),
-      ...asset('aildb-0.4.0-x86_64-macos.tar.gz', 7631919),
+      ...asset('aildb-0.4.1-x86_64-linux.tar.gz', 7691326),
+      ...asset('aildb-0.4.1-aarch64-linux.tar.gz', 6843289),
+      ...asset('aildb-0.4.1-x86_64-windows.tar.gz', 6372569),
+      ...asset('aildb-0.4.1-aarch64-macos.tar.gz', 7148194),
+      ...asset('aildb-0.4.1-x86_64-macos.tar.gz', 7631737),
     ],
   }
   // a version before 0.3.0, which had no archive for three of the platforms
@@ -184,23 +195,23 @@ test('the releases of the engine are read apart from those of the desktop', () =
     assets: [...asset('aildb-0.2.3-x86_64-linux.tar.gz', 221007), ...asset('aildb-0.2.3-x86_64-windows.tar.gz', 256295)],
   }
   const parsed = parseEngineRelease(whole)
-  assert.equal(parsed.version, '0.4.0')
+  assert.equal(parsed.version, '0.4.1')
   for (const pid of PLATFORM_ORDER) {
     assert.ok(parsed.archives[pid], `missing archive for ${pid}`)
     assert.ok(parsed.archives[pid].sha256Url.endsWith('.sha256'))
   }
-  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.0-aarch64-macos.tar.gz')
-  assert.equal(parsed.archives['linux-x86_64'].size, 7689905)
+  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.1-aarch64-macos.tar.gz')
+  assert.equal(parsed.archives['linux-x86_64'].size, 7691326)
 
   const draft = { ...whole, tag_name: 'v9.9.9', draft: true }
   assert.deepEqual(
     engineReleases([draft, whole, older]).map((r) => r.tag),
-    ['v0.4.0'],
+    ['v0.4.1'],
   )
   assert.deepEqual(engineReleases(null), [])
 
   // what the page shows when GitHub does not answer is what it would have said
-  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.0'
+  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.1'
   for (const pid of PLATFORM_ORDER) {
     const { name, size } = parsed.archives[pid]
     assert.deepEqual(FALLBACK_ENGINE_RELEASES[0].archives[pid], {
@@ -220,6 +231,7 @@ test('each release of the desktop names the engine it installs', () => {
   }
   assert.equal(engineOfDesktop('v0.1.1'), '0.3.1')
   assert.equal(engineOfDesktop('0.2.0'), '0.4.0')
+  assert.equal(engineOfDesktop('0.3.0'), '0.4.1')
   assert.equal(engineOfDesktop('9.9.9'), '')
 })
 

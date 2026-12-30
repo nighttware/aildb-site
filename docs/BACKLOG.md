@@ -134,3 +134,8 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   the pictures of the window in WebP without loss, 0.9 MB where they
   were 3.1
   ([page](../.agents/knowledge/architecture/search-engines.md)).
+- [x] The pages for aildb 0.4.1 and aildb-desktop 0.3.0 (2026-12-30):
+  the search by a picture, the installer for Windows, which is an
+  `.msi` and was an `.exe`, and how it is run without a window, the
+  names of the files, and the lists of the releases without the
+  network, with the bytes that GitHub lists of each.

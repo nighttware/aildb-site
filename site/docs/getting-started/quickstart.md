@@ -81,6 +81,7 @@ aildb index ~/media \
   --speech-model ~/models/ggml-small.bin
 
 aildb search ~/media --text "a boat at sunset" -k 5
+aildb search ~/media --image photo.jpg -k 5
 ```
 
 A picture is found by what it shows, a scene by one frame of it, and a recording by what was said. The `source` of a picture has its `width` and `height` and no interval; that of a scene and of what is said has the interval in milliseconds, `start_ms` and `end_ms`, and a scene has `frame_ms` too.
