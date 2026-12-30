@@ -41,7 +41,7 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
 </script>
 
 <template>
-  <div class="aildb-home">
+  <main class="aildb-home">
     <section class="aildb-container hero">
       <div class="hero-text">
         <h1 class="hero-title">
@@ -178,7 +178,7 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
         </div>
       </div>
     </section>
-  </div>
+  </main>
 </template>
 
 <style scoped>

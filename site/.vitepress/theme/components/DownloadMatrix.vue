@@ -132,6 +132,7 @@ async function copyVerify(platformId: string, filename: string) {
               <a
                 :href="selectedRelease.installers[pid].sha256Url"
                 class="aildb-link"
+                :aria-label="`${t.sha256Label} — ${selectedRelease.installers[pid].name}`"
                 target="_blank"
                 rel="noopener noreferrer"
               >{{ t.sha256Label }}</a>
@@ -154,7 +155,7 @@ async function copyVerify(platformId: string, filename: string) {
 
     <div class="dl-cli" data-test="cli">
       <div>
-        <h4>{{ t.cliOnlyHeading }}</h4>
+        <h3>{{ t.cliOnlyHeading }}</h3>
         <p>{{ t.cliOnlyDesc }}</p>
       </div>
       <div class="dl-cli-links">
@@ -165,9 +166,13 @@ async function copyVerify(platformId: string, filename: string) {
         <span>
           <span class="aildb-mono">{{ formatBytes(cliArchive.size) }}</span>
           ·
-          <a :href="cliArchive.sha256Url" class="aildb-link" target="_blank" rel="noopener noreferrer">{{
-            t.sha256Label
-          }}</a>
+          <a
+            :href="cliArchive.sha256Url"
+            class="aildb-link"
+            :aria-label="`${t.sha256Label} — ${cliArchive.name}`"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ t.sha256Label }}</a>
           ·
           <a
             :href="latestEngine.htmlUrl || ENGINE_RELEASES_PAGE"
@@ -191,14 +196,18 @@ async function copyVerify(platformId: string, filename: string) {
       </button>
 
       <div v-if="showOffline">
-        <h4>{{ t.cudaHeading }} ({{ selectedRelease.tag }})</h4>
+        <h3>{{ t.cudaHeading }} ({{ selectedRelease.tag }})</h3>
         <p>{{ t.cudaDesc }}</p>
         <div v-for="p in selectedRelease.cudaPayloads" :key="p.name" class="dl-cuda-row">
           <a :href="p.url" class="aildb-link aildb-mono dl-file">{{ p.name }}</a>
           <span class="aildb-mono">{{ formatBytes(p.size) }}</span>
-          <a :href="p.sha256Url" class="aildb-link" target="_blank" rel="noopener noreferrer">{{
-            t.sha256Label
-          }}</a>
+          <a
+            :href="p.sha256Url"
+            class="aildb-link"
+            :aria-label="`${t.sha256Label} — ${p.name}`"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ t.sha256Label }}</a>
         </div>
       </div>
     </div>
@@ -345,14 +354,15 @@ async function copyVerify(platformId: string, filename: string) {
   border-top: 1px solid var(--aildb-border-strong);
 }
 
-.dl-root h4 {
+.dl-root h3 {
   margin: 0;
   font-size: 17px;
   line-height: 24px;
+  letter-spacing: normal;
   color: var(--aildb-text);
 }
 
-.dl-root h4 + p {
+.dl-root h3 + p {
   margin: 8px 0 0;
   font-size: 15px;
   line-height: 23px;
@@ -383,7 +393,7 @@ async function copyVerify(platformId: string, filename: string) {
   transform: rotate(180deg);
 }
 
-.dl-extra h4 {
+.dl-extra h3 {
   margin-top: 10px;
 }
 
