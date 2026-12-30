@@ -80,8 +80,10 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
       <FileVolume class="hero-volume" :label="t.volumeLabel" :layers="t.volumeLayers" />
     </section>
 
-    <section class="aildb-container showcase">
-      <DesktopShowcase />
+    <section class="aildb-section">
+      <div class="aildb-container">
+        <DesktopShowcase />
+      </div>
     </section>
 
     <section class="aildb-section">
@@ -223,10 +225,6 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
   color: var(--aildb-text-muted);
 }
 
-.showcase {
-  padding-bottom: 88px;
-}
-
 .feat {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -325,10 +323,6 @@ const heroLines = computed(() => t.value.heroTitle.match(/[^.]+\./g) ?? [t.value
 
   .hero-volume {
     max-width: 340px;
-  }
-
-  .showcase {
-    padding-bottom: 52px;
   }
 
   .feat {

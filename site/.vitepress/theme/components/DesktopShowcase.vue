@@ -45,31 +45,36 @@ const currentImage = computed(() => {
 </script>
 
 <template>
-  <div>
-    <div class="aildb-tabs showcase-tabs" role="tablist" :aria-label="t.showcaseLabel">
-      <button
-        v-for="tab in t.showcaseTabs"
-        :key="tab.id"
-        type="button"
-        role="tab"
-        :aria-selected="activeTab === tab.id"
-        class="aildb-tab"
-        :class="{ active: activeTab === tab.id }"
-        @click="activeTab = tab.id"
-      >
-        {{ tab.label }}
-      </button>
+  <div class="aildb-split">
+    <div class="aildb-section-header">
+      <h2>{{ t.showcaseLabel }}</h2>
+      <p>{{ currentMeta.caption }}</p>
     </div>
 
-    <img
-      :src="currentImage"
-      :alt="`aildb-desktop — ${currentMeta.label}`"
-      width="2400"
-      height="1560"
-      class="showcase-img"
-    />
+    <div>
+      <div class="aildb-tabs showcase-tabs" role="tablist" :aria-label="t.showcaseLabel">
+        <button
+          v-for="tab in t.showcaseTabs"
+          :key="tab.id"
+          type="button"
+          role="tab"
+          :aria-selected="activeTab === tab.id"
+          class="aildb-tab"
+          :class="{ active: activeTab === tab.id }"
+          @click="activeTab = tab.id"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
 
-    <p class="showcase-caption">{{ currentMeta.caption }}</p>
+      <img
+        :src="currentImage"
+        :alt="`aildb-desktop — ${currentMeta.label}`"
+        width="2400"
+        height="1560"
+        class="showcase-img"
+      />
+    </div>
   </div>
 </template>
 
@@ -85,13 +90,5 @@ const currentImage = computed(() => {
   height: auto;
   border: 1px solid var(--aildb-border-strong);
   border-radius: 4px;
-}
-
-.showcase-caption {
-  margin: 16px 0 0;
-  max-width: 760px;
-  font-size: 15px;
-  line-height: 23px;
-  color: var(--aildb-text-secondary);
 }
 </style>

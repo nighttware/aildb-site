@@ -47,8 +47,11 @@ since then, and aildb-desktop is to have the same.
   32 px inside each, `--vp-layout-max-width`. The first page had 1200 px
   of content under a bar of 1376, and a page of the documentation the
   688 of VitePress; at a window of 1920 they have 1456 and 856. Wider
-  was rejected: a line of text is then too long to be read, and the
-  picture of the window taller than the screen.
+  was rejected: a line of text is then too long to be read.
+- **The picture of the window is beside its text** (2026-12-30), in
+  the two columns of the other sections. As wide as the page it was
+  946 px high in a window of 1920, more than is seen of a page at
+  once; it is 1038 by 675 there.
 
 ## Rejected
 
