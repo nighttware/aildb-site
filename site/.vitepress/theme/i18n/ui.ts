@@ -215,13 +215,13 @@ let hits = search::search(&index, &Query {
       'The median time to find the ten nearest vectors, with 8-bit integers and groups.',
     perfColumns: ['Vectors', 'Result', 'Median (p50)'],
     perfStats: [
-      { vectors: '1M', result: 'recall 0.95', value: '1.16 ms' },
-      { vectors: '1M', result: '100% exact', value: '29.81 ms' },
-      { vectors: '100k', result: '100% exact', value: '3.45 ms' },
-      { vectors: '10k', result: '100% exact', value: '0.54 ms' },
+      { vectors: '1M', result: 'recall 0.95', value: '1.72 ms' },
+      { vectors: '1M', result: '100% exact', value: '29.82 ms' },
+      { vectors: '100k', result: '100% exact', value: '3.39 ms' },
+      { vectors: '10k', result: '100% exact', value: '0.52 ms' },
     ],
     perfFootnote:
-      '768-dim, int8 + groups. Measured via make bench (revision f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
+      '768-dim, int8 + groups. Measured via make bench (revision a272ac3, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
     perfLink: 'All the benchmarks',
     downloadsHeading: 'Download aildb',
     downloadsSubtitle:
@@ -399,13 +399,13 @@ let hits = search::search(&index, &Query {
       'O tempo mediano para achar os dez vetores mais próximos, com inteiros de 8 bits e grupos.',
     perfColumns: ['Vetores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
-      { vectors: '1M', result: 'recall 0.95', value: '1,16 ms' },
-      { vectors: '1M', result: '100% exato', value: '29,81 ms' },
-      { vectors: '100k', result: '100% exato', value: '3,45 ms' },
-      { vectors: '10k', result: '100% exato', value: '0,54 ms' },
+      { vectors: '1M', result: 'recall 0.95', value: '1,72 ms' },
+      { vectors: '1M', result: '100% exato', value: '29,82 ms' },
+      { vectors: '100k', result: '100% exato', value: '3,39 ms' },
+      { vectors: '10k', result: '100% exato', value: '0,52 ms' },
     ],
     perfFootnote:
-      '768 dimensões, int8 + grupos. Medido via make bench (revisão f68a310, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+      '768 dimensões, int8 + grupos. Medido via make bench (revisão a272ac3, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
     perfLink: 'Todos os benchmarks',
     downloadsHeading: 'Baixar o aildb',
     downloadsSubtitle:
@@ -583,13 +583,13 @@ let hits = search::search(&index, &Query {
       'El tiempo mediano para encontrar los diez vectores más cercanos, con enteros de 8 bits y grupos.',
     perfColumns: ['Vectores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
-      { vectors: '1M', result: 'recall 0.95', value: '1.16 ms' },
-      { vectors: '1M', result: '100% exacto', value: '29.81 ms' },
-      { vectors: '100k', result: '100% exacto', value: '3.45 ms' },
-      { vectors: '10k', result: '100% exacto', value: '0.54 ms' },
+      { vectors: '1M', result: 'recall 0.95', value: '1.72 ms' },
+      { vectors: '1M', result: '100% exacto', value: '29.82 ms' },
+      { vectors: '100k', result: '100% exacto', value: '3.39 ms' },
+      { vectors: '10k', result: '100% exacto', value: '0.52 ms' },
     ],
     perfFootnote:
-      '768 dimensiones, int8 + grupos. Medido mediante make bench (revisión f68a310, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+      '768 dimensiones, int8 + grupos. Medido mediante make bench (revisión a272ac3, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
     perfLink: 'Todos los benchmarks',
     downloadsHeading: 'Descargar aildb',
     downloadsSubtitle:

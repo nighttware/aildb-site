@@ -154,3 +154,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
 - [x] No date of a measurement in the pages (2026-12-30): the figures
   keep their command, revision, machine and document
   ([page](../.agents/knowledge/architecture/writing.md)).
+- [x] The figures of `make bench` at aildb 0.4.1 (2026-12-30), at the
+  revision `a272ac3`, on the first page and on that of performance,
+  with a table of 10,000,000 records; they are those of
+  `.agents/knowledge/testing/bench-0.4.1.md` of aildb.
