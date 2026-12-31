@@ -229,6 +229,12 @@ h1, h2, h3, h4, h5, h6, strong, b, th {
   overflow-x: auto;
 }
 
+/* A number stays on one line with its unit: the columns of figures are
+   those aligned to the right. */
+.vp-doc td[style*='right'] {
+  white-space: nowrap;
+}
+
 .vp-doc tr,
 .vp-doc tr:nth-child(2n) {
   background: transparent;
