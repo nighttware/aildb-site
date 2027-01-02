@@ -169,3 +169,9 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
 - [x] The releases 0.5.0 of aildb and 0.3.2 of aildb-desktop in the
   lists without the network of `releases-core.mjs`, with the bytes that
   GitHub lists of each (2027-01-02).
+- [x] The times of search on the first page and every table of the page
+  of performance are of the engine of 0.5.0 (2027-01-01), at the
+  revision `b68dc99`: `make bench` from 10,000 to 10,000,000 records
+  and `make originals` as `docs/performance.md` of aildb has them, and
+  the queries near a centre and the others apart as `bench-0.5.0.md` of
+  its knowledge base has them.

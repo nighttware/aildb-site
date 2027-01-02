@@ -139,7 +139,7 @@ export const UI_STRINGS: Record<LocaleKey, UiStrings> = {
       },
       {
         title: 'Exact & tunable vector search',
-        body: 'Memory-mapped scans with int8 pruning and IVF groups deliver exact results in milliseconds or sub-2ms recall-tuned search.',
+        body: 'Memory-mapped scans with int8 pruning and IVF groups deliver exact results in milliseconds or recall-tuned search in about 2 ms at 1M vectors.',
       },
       {
         title: 'Desktop, CLI & Rust crate',
@@ -215,13 +215,15 @@ let hits = search::search(&index, &Query {
       'The median time to find the ten nearest vectors, with 8-bit integers and groups.',
     perfColumns: ['Vectors', 'Result', 'Median (p50)'],
     perfStats: [
-      { vectors: '1M', result: 'recall 0.95', value: '1.72 ms' },
-      { vectors: '1M', result: '100% exact', value: '29.82 ms' },
-      { vectors: '100k', result: '100% exact', value: '3.39 ms' },
-      { vectors: '10k', result: '100% exact', value: '0.52 ms' },
+      { vectors: '10M', result: 'recall 0.95', value: '2.70 ms' },
+      { vectors: '10M', result: '100% exact', value: '179.09 ms' },
+      { vectors: '1M', result: 'recall 0.95', value: '0.98 ms' },
+      { vectors: '1M', result: '100% exact', value: '22.65 ms' },
+      { vectors: '100k', result: '100% exact', value: '1.96 ms' },
+      { vectors: '10k', result: '100% exact', value: '0.22 ms' },
     ],
     perfFootnote:
-      '768-dim, int8 + groups. Measured via make bench (revision a272ac3, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
+      '768-dim, int8 + groups. Measured via make bench (revision b68dc99, rustc 1.101.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 warm queries).',
     perfLink: 'All the benchmarks',
     downloadsHeading: 'Download aildb',
     downloadsSubtitle:
@@ -323,7 +325,7 @@ let hits = search::search(&index, &Query {
       },
       {
         title: 'Busca exata e ajustável',
-        body: 'Leitura via mmap com poda int8 e grupos IVF entrega resultados exatos em milissegundos ou busca com recall abaixo de 2 ms.',
+        body: 'Leitura via mmap com poda int8 e grupos IVF entrega resultados exatos em milissegundos ou busca com recall em cerca de 2 ms em 1M de vetores.',
       },
       {
         title: 'Desktop, CLI e crate Rust',
@@ -399,13 +401,15 @@ let hits = search::search(&index, &Query {
       'O tempo mediano para achar os dez vetores mais próximos, com inteiros de 8 bits e grupos.',
     perfColumns: ['Vetores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
-      { vectors: '1M', result: 'recall 0.95', value: '1,72 ms' },
-      { vectors: '1M', result: '100% exato', value: '29,82 ms' },
-      { vectors: '100k', result: '100% exato', value: '3,39 ms' },
-      { vectors: '10k', result: '100% exato', value: '0,52 ms' },
+      { vectors: '10M', result: 'recall 0.95', value: '2,70 ms' },
+      { vectors: '10M', result: '100% exato', value: '179,09 ms' },
+      { vectors: '1M', result: 'recall 0.95', value: '0,98 ms' },
+      { vectors: '1M', result: '100% exato', value: '22,65 ms' },
+      { vectors: '100k', result: '100% exato', value: '1,96 ms' },
+      { vectors: '10k', result: '100% exato', value: '0,22 ms' },
     ],
     perfFootnote:
-      '768 dimensões, int8 + grupos. Medido via make bench (revisão a272ac3, rustc 1.99.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+      '768 dimensões, int8 + grupos. Medido via make bench (revisão b68dc99, rustc 1.101.0, Intel Core i7-12700H 20 threads, 61 GB RAM, Linux, cosine, 200 consultas warm).',
     perfLink: 'Todos os benchmarks',
     downloadsHeading: 'Baixar o aildb',
     downloadsSubtitle:
@@ -507,7 +511,7 @@ let hits = search::search(&index, &Query {
       },
       {
         title: 'Búsqueda exacta y ajustable',
-        body: 'Lecturas mmap con poda int8 y grupos IVF ofrecen resultados exactos en milisegundos o búsqueda con recall en menos de 2 ms.',
+        body: 'Lecturas mmap con poda int8 y grupos IVF ofrecen resultados exactos en milisegundos o búsqueda con recall en unos 2 ms con 1M de vectores.',
       },
       {
         title: 'Escritorio, CLI y crate Rust',
@@ -583,13 +587,15 @@ let hits = search::search(&index, &Query {
       'El tiempo mediano para encontrar los diez vectores más cercanos, con enteros de 8 bits y grupos.',
     perfColumns: ['Vectores', 'Resultado', 'Mediana (p50)'],
     perfStats: [
-      { vectors: '1M', result: 'recall 0.95', value: '1.72 ms' },
-      { vectors: '1M', result: '100% exacto', value: '29.82 ms' },
-      { vectors: '100k', result: '100% exacto', value: '3.39 ms' },
-      { vectors: '10k', result: '100% exacto', value: '0.52 ms' },
+      { vectors: '10M', result: 'recall 0.95', value: '2.70 ms' },
+      { vectors: '10M', result: '100% exacto', value: '179.09 ms' },
+      { vectors: '1M', result: 'recall 0.95', value: '0.98 ms' },
+      { vectors: '1M', result: '100% exacto', value: '22.65 ms' },
+      { vectors: '100k', result: '100% exacto', value: '1.96 ms' },
+      { vectors: '10k', result: '100% exacto', value: '0.22 ms' },
     ],
     perfFootnote:
-      '768 dimensiones, int8 + grupos. Medido mediante make bench (revisión a272ac3, rustc 1.99.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
+      '768 dimensiones, int8 + grupos. Medido mediante make bench (revisión b68dc99, rustc 1.101.0, Intel Core i7-12700H 20 hilos, 61 GB RAM, Linux, cosine, 200 consultas warm).',
     perfLink: 'Todos los benchmarks',
     downloadsHeading: 'Descargar aildb',
     downloadsSubtitle:
