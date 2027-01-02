@@ -49,7 +49,7 @@ aildb build index.aildb \
   -g
 ```
 
-El uso de memoria durante `build` es constante sin importar el tamaño del dataset: los registros pasan por archivos temporales contiguos (`*.tmp.*`) eliminados automáticamente al terminar.
+El uso de memoria durante `build` es constante sin importar el tamaño del dataset: los registros pasan por archivos temporales contiguos eliminados automáticamente al terminar.
 
 ## Métricas de distancia (`-m`)
 

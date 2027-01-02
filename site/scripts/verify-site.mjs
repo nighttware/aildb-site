@@ -180,15 +180,15 @@ test('the releases of the engine are read apart from those of the desktop', () =
     { name: `${name}.sha256`, size: 99, browser_download_url: `https://example/${name}.sha256` },
   ]
   const whole = {
-    tag_name: 'v0.4.1',
-    published_at: '2026-12-30T05:19:09Z',
-    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.1',
+    tag_name: 'v0.5.0',
+    published_at: '2027-01-02T01:20:11Z',
+    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.5.0',
     assets: [
-      ...asset('aildb-0.4.1-x86_64-linux.tar.gz', 7691326),
-      ...asset('aildb-0.4.1-aarch64-linux.tar.gz', 6843289),
-      ...asset('aildb-0.4.1-x86_64-windows.tar.gz', 6372569),
-      ...asset('aildb-0.4.1-aarch64-macos.tar.gz', 7148194),
-      ...asset('aildb-0.4.1-x86_64-macos.tar.gz', 7631737),
+      ...asset('aildb-0.5.0-x86_64-linux.tar.gz', 8095712),
+      ...asset('aildb-0.5.0-aarch64-linux.tar.gz', 7217279),
+      ...asset('aildb-0.5.0-x86_64-windows.tar.gz', 6650692),
+      ...asset('aildb-0.5.0-aarch64-macos.tar.gz', 7436309),
+      ...asset('aildb-0.5.0-x86_64-macos.tar.gz', 7991161),
     ],
   }
   // a version before 0.3.0, which had no archive for three of the platforms
@@ -197,23 +197,23 @@ test('the releases of the engine are read apart from those of the desktop', () =
     assets: [...asset('aildb-0.2.3-x86_64-linux.tar.gz', 221007), ...asset('aildb-0.2.3-x86_64-windows.tar.gz', 256295)],
   }
   const parsed = parseEngineRelease(whole)
-  assert.equal(parsed.version, '0.4.1')
+  assert.equal(parsed.version, '0.5.0')
   for (const pid of PLATFORM_ORDER) {
     assert.ok(parsed.archives[pid], `missing archive for ${pid}`)
     assert.ok(parsed.archives[pid].sha256Url.endsWith('.sha256'))
   }
-  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.1-aarch64-macos.tar.gz')
-  assert.equal(parsed.archives['linux-x86_64'].size, 7691326)
+  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.5.0-aarch64-macos.tar.gz')
+  assert.equal(parsed.archives['linux-x86_64'].size, 8095712)
 
   const draft = { ...whole, tag_name: 'v9.9.9', draft: true }
   assert.deepEqual(
     engineReleases([draft, whole, older]).map((r) => r.tag),
-    ['v0.4.1'],
+    ['v0.5.0'],
   )
   assert.deepEqual(engineReleases(null), [])
 
   // what the page shows when GitHub does not answer is what it would have said
-  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.1'
+  const base = 'https://github.com/nighttware/aildb/releases/download/v0.5.0'
   for (const pid of PLATFORM_ORDER) {
     const { name, size } = parsed.archives[pid]
     assert.deepEqual(FALLBACK_ENGINE_RELEASES[0].archives[pid], {
@@ -235,6 +235,7 @@ test('each release of the desktop names the engine it installs', () => {
   assert.equal(engineOfDesktop('0.2.0'), '0.4.0')
   assert.equal(engineOfDesktop('0.3.0'), '0.4.1')
   assert.equal(engineOfDesktop('0.3.1'), '0.4.1')
+  assert.equal(engineOfDesktop('0.3.2'), '0.5.0')
   assert.equal(engineOfDesktop('9.9.9'), '')
 })
 

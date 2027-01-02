@@ -109,6 +109,14 @@ El índice guarda los bytes de cada archivo que tiene un registro en él, tal co
 aildb original DIRECTORIO books/2026.xlsx -o /tmp/2026.xlsx
 ```
 
+`aildb restore` los escribe todos en un directorio nuevo o vacío:
+
+```bash
+aildb restore DIRECTORIO/.aildb -o /tmp/project
+```
+
+En un índice nuevo los originales se comprimen sin pérdida, y los archivos de los mismos bytes se guardan una sola vez.
+
 Con `--store off` el índice no guarda ni el texto de un fragmento ni el original de un archivo. Los originales que el índice ya no nombra permanecen en el archivo hasta que se compacta.
 
 ## Actualización incremental, lotes y compactación automática
@@ -117,7 +125,7 @@ Con `--store off` el índice no guarda ni el texto de un fragmento ni el origina
 - **Publicación por lotes tolerante a fallos**: Ejecuciones largas publican un segmento cada ~**1,024 fragmentos**. Si interrumpes (`Ctrl+C` o **Stop**), lo publicado queda válido y la siguiente ejecución continúa con lo pendiente.
 - **Compactación automática**: Si el índice supera **16 segmentos**, tiene **más registros eliminados que vivos** o más de la mitad de él son originales que ya no nombra, `aildb index` lo compacta automáticamente a un único segmento optimizado.
 - **Cambios de configuración**: Cambiar los bytes del modelo (SHA-256) o los de su proyector, `--document-prefix`, `--lines`, `--bytes`, `--store`, o `--image-tokens` con un modelo que calcula embeddings de imágenes, reconstruye el índice (`"rebuilt":true`). Cambiar `--query-prefix`, `--groups`, `--int8` o mover el mismo modelo de ruta no requiere re-embedar. El modelo de voz es solo de las grabaciones: indicar otro vuelve a escuchar todas las grabaciones y no lee ningún otro archivo.
-- **Un índice hecho por una versión anterior** se lee tal cual (el formato de archivo sigue siendo la versión 1); la primera ejecución vuelve a leer, una sola vez, los archivos cuyo lector cambió.
+- **Un índice hecho por una versión anterior** se lee tal cual y conserva su versión del formato, en la que los archivos guardados no están comprimidos; `aildb compact FILE --compress` los comprime. La primera ejecución vuelve a leer, una sola vez, los archivos cuyo lector cambió.
 
 ## Buscar en un directorio con palabras
 
@@ -128,6 +136,7 @@ aildb search DIRECTORIO --text "where is the file lock acquired?" -k 5 --data
 - Actualiza automáticamente el índice antes de buscar para incluir cambios aún sin commit.
 - Usa `--stale` para omitir la actualización y consultar el `.aildb` publicado tal cual.
 - Combina con [filtros de metadatos](/es/docs/cli/custom-indexes#filtros-de-metadatos--f), `-r / --recall`, `-p / --probes`, `--device` o `--threads`.
+- Un archivo `.aildb` también se busca con palabras, tal cual y sin actualización: `aildb search ARCHIVO --text "..."`. El archivo del modelo debe estar donde dice el índice.
 - `--min-score PUNTUACIÓN` imprime solo los registros con al menos esa puntuación, para índices de coseno o producto interno. Es opcional y no tiene valor por defecto: la puntuación es una similitud que compara resultados de un mismo modelo y una misma colección, no una probabilidad, y la evaluación del motor no encontró un umbral que separe una pregunta sin respuesta de una con respuesta.
 
 ## Buscar en un directorio con una imagen

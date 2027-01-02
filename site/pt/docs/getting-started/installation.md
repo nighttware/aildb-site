@@ -22,7 +22,7 @@ O instalador tem seis etapas:
 />
 
 1. **Welcome**: Resume o que será instalado (ou detecta uma instalação existente para atualizar ou remover).
-2. **Licences**: Mostra as licenças do `aildb` / `aildb-desktop` (Apache-2.0), do que o `NOTICE` nomeia — `llama.cpp` e `whisper.cpp` (MIT), Symphonia (MPL-2.0), OpenH264 (BSD 2-Clause), libvpx (BSD 3-Clause) e as fontes Fira (SIL OFL 1.1) — e de todas as crates Rust compiladas (`THIRD-PARTY`). Nada é gravado antes do aceite.
+2. **Licences**: Mostra as licenças do `aildb` / `aildb-desktop` (Apache-2.0), do que o `NOTICE` nomeia — `llama.cpp` e `whisper.cpp` (MIT), Symphonia (MPL-2.0), OpenH264 (BSD 2-Clause), libvpx, Zstandard (BSD 3-Clause) e as fontes Fira (SIL OFL 1.1) — e de todas as crates Rust compiladas (`THIRD-PARTY`). Nada é gravado antes do aceite.
 3. **Graphics card**: Analisa o hardware em segundo plano (`nvidia-smi -L` para NVIDIA CUDA e `aildb devices` para Vulkan/Metal) e pré-seleciona a melhor variante funcional:
    - `metal` no macOS com Apple Silicon
    - `cuda` no Linux/Windows com GPU NVIDIA (baixado sob demanda com verificação SHA-256 e aceite da licença NVIDIA CUDA, ou carregado offline via arquivo local)
@@ -75,14 +75,14 @@ Com `--silent` o instalador não abre janela:
 # Instalação CUDA offline usando o pacote de payload local
 ./aildb-installer --silent --accept-licences \
   --variant cuda \
-  --payload ./aildb-payload-0.3.1-x86_64-linux-cuda.tar.gz \
+  --payload ./aildb-payload-0.3.2-x86_64-linux-cuda.tar.gz \
   --no-model
 ```
 
 No Windows, desempacote o `.msi` sem janela e depois execute o instalador que ele deixa:
 
 ```powershell
-Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.1-x86_64-windows.msi /qn'
+Start-Process msiexec -Wait -ArgumentList '/i aildb-installer-0.3.2-x86_64-windows.msi /qn'
 & "$env:LOCALAPPDATA\aildb-setup\aildb-installer.exe" --silent --accept-licences
 ```
 
@@ -117,9 +117,9 @@ Apenas arquivos e registros criados em `installed.json` são removidos; seus arq
 Se você precisa apenas do executável `aildb` (CLI e servidor MCP) em servidores headless, baixe o pacote standalone em [`nighttware/aildb/releases`](https://github.com/nighttware/aildb/releases):
 
 ```bash
-sha256sum -c aildb-0.4.1-x86_64-linux.tar.gz.sha256
-tar -xzf aildb-0.4.1-x86_64-linux.tar.gz
-./aildb-0.4.1-x86_64-linux/aildb --version
+sha256sum -c aildb-0.5.0-x86_64-linux.tar.gz.sha256
+tar -xzf aildb-0.5.0-x86_64-linux.tar.gz
+./aildb-0.5.0-x86_64-linux/aildb --version
 ```
 
 Os pacotes são compilados para o processador, com o motor de fala e os decodificadores de vídeo; uma placa de vídeo exige o instalador ou uma compilação a partir do código-fonte com a feature correspondente.

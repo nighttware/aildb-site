@@ -34,7 +34,7 @@ La aplicación de escritorio y la CLI leen y escriben los mismos archivos `.aild
 ## Cuatro formas de usar aildb
 
 - **Aplicación de Escritorio (`aildb-desktop`)**: Indexa carpetas, busca en ellas en lenguaje natural y mira la vista previa de cada resultado. También verifica archivos `.aildb`, crea índices a partir de tus vectores y genera la configuración MCP para copiar.
-- **Línea de Comandos (`aildb`)**: `index`, `search`, `build`, `embed`, `devices`, `check`, `compact` y `original`, con salida en JSON Lines para scripts y CI.
+- **Línea de Comandos (`aildb`)**: `index`, `search`, `build`, `embed`, `devices`, `check`, `compact`, `original` y `restore`, con salida en JSON Lines para scripts y CI.
 - **Servidor MCP (`aildb mcp`)**: Da a **Claude Code**, **Codex** y otros clientes de IA una herramienta `search` sobre una carpeta indexada o un archivo `.aildb`.
 - **Librería Rust (`aildb`)**: Búsqueda vectorial, indexación de directorios y embeddings GGUF dentro de tu programa.
 

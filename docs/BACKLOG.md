@@ -162,3 +162,10 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   (2027-01-01), with the components, the blocks of a file and a search
   that is computed in the page by the rules of the engine
   ([page](../.agents/knowledge/architecture/architecture-page.md)).
+- [x] The pages for aildb 0.5.0 and aildb-desktop 0.3.2 (2027-01-01):
+  the index of a Git repository, `restore`, `compact --compress`, the
+  two versions of the format, a file searched in words, and the new
+  parts of Index and Browser.
+- [x] The releases 0.5.0 of aildb and 0.3.2 of aildb-desktop in the
+  lists without the network of `releases-core.mjs`, with the bytes that
+  GitHub lists of each (2027-01-02).

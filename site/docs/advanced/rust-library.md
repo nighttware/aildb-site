@@ -13,7 +13,7 @@ Reference the `aildb` repository by release tag:
 
 ```toml
 [dependencies]
-aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.1" }
+aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.5.0" }
 ```
 
 ### Feature flags
@@ -30,17 +30,20 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.1" }
 
 ## Core modules
 
-- `aildb::store` — Memory-mapped `Index` reader, `verify()`, atomic `Writer`, and `compact()`.
+- `aildb::store` — Memory-mapped `Index` reader, `verify()`, atomic `Writer`, `compact()` and `compress()`; `Payload` gives the bytes of a kept file, whole or a piece at a time, and `AttachmentReader` reads and seeks in one.
 - `aildb::search` — Exact and recall-tuned `search()`, `Query`, `Hit`, and `filter::Filter`.
 - `aildb::build` — Streaming index builder (`build()`, `Input`, `Built`) from JSONL and optional binary32 vectors.
-- `aildb::index` — Directory indexer (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` gives the file, the format and the place of a record, and `index::original()` the bytes the index keeps of a file; `index::Texts` embeds a question, of words or a picture, with the model of an index.
+- `aildb::index` — Directory indexer (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` gives the file, the format and the place of a record, and `index::original()` the bytes the index keeps of a file; `index::Texts` embeds a question, of words or a picture, with the model of an index; `index::repository::run_repository()` indexes a Git repository and `index::restore::restore()` writes the kept files to a directory.
 - `aildb::transcribe` — `Transcriber` trait and `open()` for a `whisper.cpp` speech model.
 - `aildb::embed` — `Embedder` trait, `open()`, `devices()`, `Options`, and `Kind`.
-- `aildb::format` — Binary format v1 types (`Header`, `Measure`, `Record`, `Value`).
+- `aildb::format` — Binary format types (`Header`, `Measure`, `Record`, `Value`).
 
 ## Upgrading from the previous version
 
-A program written for the previous version needs no change. For an older one, `docs/install.md` of aildb has the table of what changed.
+- `index::Original::Kept` and `store::Index::attachment` give a `store::Payload` and not a slice: call `bytes()` for all the bytes.
+- `index::run` makes a new index of version 2 of the format, which an older aildb refuses, unless it keeps no file.
+
+`docs/install.md` of aildb has the table of every change, for older versions too.
 
 ## Example 1: Open, verify & search an index
 

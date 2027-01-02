@@ -16,8 +16,8 @@ description: "Las cinco vistas de aildb-desktop: búsqueda semántica con vista 
 ### Preguntar
 
 - **Un directorio** se busca en lenguaje natural. Los archivos nuevos y modificados se leen antes de la búsqueda.
-- **Un archivo `.aildb`** abierto por separado se busca con un vector: `0.25, -1.0, 0.5`.
-- **Una imagen** puede ser la pregunta cuando el directorio se indexó con un proyector: elige un archivo PNG o JPEG en **Picture**, o suéltalo en la ventana.
+- **Un archivo `.aildb`** de un directorio o repositorio también se busca en lenguaje natural, tal cual y sin actualización. Uno construido a partir de vectores se busca con un vector: `0.25, -1.0, 0.5`.
+- **Una imagen** puede ser la pregunta cuando el índice se hizo con un proyector: elige un archivo PNG o JPEG en **Picture**, o suéltalo en la ventana.
 - **New search** borra las preguntas de la fuente. Solo se guardan mientras la ventana está abierta.
 
 ### Resultados
@@ -80,6 +80,28 @@ Un directorio sin índice se abre aquí, ya rellenado con el modelo del instalad
 
 Al final, **Last run** dice qué se indexó y lista los archivos que no se pudieron leer, con el motivo.
 
+### Un repositorio Git
+
+El icono de rama sobre las fuentes abre un formulario que crea el índice de un repositorio que no está en el disco:
+
+1. Escribe la dirección o la ruta del repositorio.
+2. Revisa el **File of the index** y el modelo, que ya vienen rellenados. Otro modelo tiene campos para sus propios prefijos.
+3. Pulsa **Index repository**.
+
+Si no indicas otro lugar, el archivo va a la carpeta `repositories`:
+
+| Sistema | Carpeta |
+|---|---|
+| Linux | `~/.local/share/aildb/repositories` |
+| macOS | `~/Library/Application Support/aildb/repositories` |
+| Windows | `%LOCALAPPDATA%\Programs\aildb\repositories` |
+
+Git debe estar instalado. Descarga el último commit, y la copia se elimina al terminar la ejecución. **Stop** tiene efecto cuando la copia ha llegado. El índice pasa a ser la fuente activa, e **Index repository**, en esta vista, lo actualiza.
+
+El nombre y la contraseña de la dirección no se guardan. Para actualizar un índice que los necesita, escribe la dirección de nuevo en el formulario con el mismo archivo: conserva la configuración con la que se creó.
+
+Un resultado de un repositorio no tiene **Open file**, porque sus archivos no están en el disco.
+
 ## 3. Browser
 
 <ThemeImage
@@ -91,6 +113,10 @@ Al final, **Last run** dice qué se indexó y lista los archivos que no se pudie
 Abrir un índice aquí verifica el archivo entero, como `aildb check`, y muestra sus números. **Check file** lo verifica de nuevo.
 
 Los registros aparecen en páginas de 200. Haz clic en uno para ver su vista previa.
+
+- **Restore files** escribe en una carpeta nueva o vacía los archivos que guarda el índice, y lista aquellos de los que no tiene los bytes.
+- **Compact** escribe el índice de nuevo sin lo que se eliminó de él.
+- **Compress files** aparece para un índice de la versión 1 del formato que guarda archivos. Pregunta antes: un aildb más antiguo no lee el índice después, y no se puede deshacer.
 
 ## 4. Build
 
@@ -122,5 +148,7 @@ Copia la configuración de tu cliente:
 - **Claude Code**: el comando `claude mcp add`, para el shell de Linux y macOS, o para PowerShell en Windows.
 - **Codex**: el bloque para `~/.codex/config.toml`.
 - **JSON (`mcpServers`)**: para otros clientes MCP.
+
+Para un archivo `.aildb` que nombra su modelo, el comando lleva también el modelo, y el agente pregunta con palabras.
 
 El comando usa el `aildb` instalado junto a la ventana o, si no está, el de `PATH`.
