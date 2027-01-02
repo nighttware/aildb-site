@@ -52,6 +52,7 @@ function sidebarEn() {
       text: 'CLI & Workflows',
       items: [
         { text: 'Directory Indexing', link: '/docs/cli/directory-indexing' },
+        { text: 'Git Repositories', link: '/docs/cli/git-repositories' },
         { text: 'Custom Indexes & Filters', link: '/docs/cli/custom-indexes' },
         { text: 'CLI Reference', link: '/docs/cli/commands' },
       ],
@@ -98,6 +99,7 @@ function sidebarPt() {
       text: 'CLI e Fluxos',
       items: [
         { text: 'Indexação de Diretórios', link: '/pt/docs/cli/directory-indexing' },
+        { text: 'Repositórios Git', link: '/pt/docs/cli/git-repositories' },
         { text: 'Índices Customizados e Filtros', link: '/pt/docs/cli/custom-indexes' },
         { text: 'Referência da CLI', link: '/pt/docs/cli/commands' },
       ],
@@ -144,6 +146,7 @@ function sidebarEs() {
       text: 'CLI y Flujos',
       items: [
         { text: 'Indexación de Directorios', link: '/es/docs/cli/directory-indexing' },
+        { text: 'Repositorios Git', link: '/es/docs/cli/git-repositories' },
         { text: 'Índices Personalizados y Filtros', link: '/es/docs/cli/custom-indexes' },
         { text: 'Referencia de CLI', link: '/es/docs/cli/commands' },
       ],

@@ -7,6 +7,8 @@ description: "O aildb index indexa uma pasta de código, textos, PDF, Excel, Wor
 
 O `aildb index DIRETORIO` cria o índice em `DIRETORIO/.aildb`. As execuções seguintes leem só o que mudou. O arquivo guarda também a configuração e uma cópia de cada arquivo indexado, então copiá-lo copia o índice inteiro.
 
+Para indexar um repositório a partir do endereço, sem clonar antes, veja [Repositórios Git](/pt/docs/cli/git-repositories).
+
 ## Criando e atualizando um índice
 
 ```bash

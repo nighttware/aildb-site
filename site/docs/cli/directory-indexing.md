@@ -7,6 +7,8 @@ description: "aildb index indexes a folder of code, text, PDF, Excel, Word, pict
 
 `aildb index DIRECTORY` creates the index at `DIRECTORY/.aildb`. The next runs read only what changed. The file also keeps the configuration and a copy of each indexed file, so copying it copies the whole index.
 
+To index a repository from its address, without cloning it first, see [Git Repositories](/docs/cli/git-repositories).
+
 ## Creating and refreshing an index
 
 ```bash

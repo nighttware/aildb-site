@@ -175,3 +175,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   and `make originals` as `docs/performance.md` of aildb has them, and
   the queries near a centre and the others apart as `bench-0.5.0.md` of
   its knowledge base has them.
+- [x] A page on the index of a Git repository in the three languages
+  (2027-01-01), in the menu of the command line: what it needs, the
+  address, the file, the refresh and the files written back. It was a
+  section of the page on directories, which the menu did not name.

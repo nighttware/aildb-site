@@ -261,7 +261,7 @@ test('documentation has 100% file parity across EN, PT-BR, and ES', () => {
   const pt = walkMarkdown(path.join(siteRoot, 'pt', 'docs'))
   const es = walkMarkdown(path.join(siteRoot, 'es', 'docs'))
 
-  assert.equal(en.length, 16)
+  assert.equal(en.length, 17)
   assert.deepEqual(pt, en)
   assert.deepEqual(es, en)
 })
