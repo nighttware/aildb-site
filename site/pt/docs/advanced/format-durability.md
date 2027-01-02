@@ -5,21 +5,21 @@ description: "Como é o formato .aildb, de um único arquivo append-only, como c
 
 # Formato de Arquivo e Durabilidade
 
-Um índice aildb é um único **arquivo binário append-only alinhado a 8 bytes** (formato versão `1`). Nenhum bloco publicado é sobrescrito no lugar; atualizações anexam novos segmentos e uma nova raiz validada por CRC-32, enquanto `aildb compact` reescreve uma cópia limpa atomicamente.
+Um índice aildb é um único **arquivo binário append-only alinhado a 8 bytes** (formato versão `1` ou `2`). Nenhum bloco publicado é sobrescrito no lugar; atualizações anexam novos segmentos e uma nova raiz validada por CRC-32, enquanto `aildb compact` reescreve uma cópia limpa atomicamente.
 
 ## Layout binário em arquivo único
 
 ```text
 +------------------------------------------------------------------+
 | File Header (32 bytes)                                           |
-|  magic: 89 "AILDB" \r\n | version: 1 | dimension | measure | CRC |
+|  magic: 89 "AILDB" \r\n | version: 2 | dimension | measure | CRC |
 +------------------------------------------------------------------+
 | Block 1 — Segment (cabeçalho ABLK 32 B + corpo alinhado a 8 B)   |
 |  head: contagem + tabela de partes (kind, CRC-32, offset, len)   |
 |  parts: [1: vectors] [2: records] [3: data] [4: int8] [5: groups]|
 +------------------------------------------------------------------+
 | Block 2 — Root (cabeçalho ABLK 32 B + corpo com CRC-32)          |
-|  segmentos ativos + bitmaps de removidos + seções nomeadas       |
+|  segmentos ativos + intervalos removidos + seções nomeadas       |
 +------------------------------------------------------------------+
 | Block 3 — Segmento anexado (execução futura de `aildb index`)    |
 +------------------------------------------------------------------+
@@ -27,11 +27,13 @@ Um índice aildb é um único **arquivo binário append-only alinhado a 8 bytes*
 +------------------------------------------------------------------+
 ```
 
-Um arquivo também pode ter blocos de **anexo**: os bytes de cada arquivo que um índice de diretório guarda como original, cada um com seu CRC-32, nomeados por uma seção da raiz. O formato continua na versão `1`: um índice gravado por uma versão anterior é lido como está.
+Um arquivo também pode ter blocos de **anexo**: os bytes de cada arquivo que um índice de diretório guarda como original, cada um com seu CRC-32, nomeados por uma seção da raiz.
+
+As duas versões diferem apenas nos anexos. Na versão `2` eles podem estar comprimidos, em quadros de Zstandard de 256 KiB cada, e arquivos iguais compartilham um bloco. Um índice de diretório novo que guarda seus arquivos é da versão `2`, e o `aildb build` grava a versão `1`. Um arquivo mantém sua versão até que `aildb compact --compress` o grave na versão `2`; um aildb mais antigo, que só lê a versão `1`, o recusa.
 
 ### Cabeçalho e blocos
 
-- **File Header (32 bytes)**: Magic `89 41 49 4C 44 42 0D 0A` (`0x89`, `AILDB`, `\r\n`), versão (`1`), dimensão (`1..=65536`), métrica (`0` = `cosine`, `1` = `l2`, `2` = `dot`) e CRC-32 sobre bytes `0..24`.
+- **File Header (32 bytes)**: Magic `89 41 49 4C 44 42 0D 0A` (`0x89`, `AILDB`, `\r\n`), versão (`1` ou `2`), dimensão (`1..=65536`), métrica (`0` = `cosine`, `1` = `l2`, `2` = `dot`) e CRC-32 sobre bytes `0..24`.
 - **Block Header (32 bytes)**: Magic `ABLK`, tipo (`1` = segmento, `2` = raiz), tamanho do corpo (múltiplo de 8), tamanho do head, CRC-32 do head e CRC-32 dos bytes `0..28`.
 - **Partes de um Segmento** (em ordem crescente de tipo, alinhadas a 8 bytes, cada uma com CRC-32 próprio):
   1. `vectors` *(sempre)*: IEEE-754 `binary32` little-endian contíguo (`4 * dimensão * registros` bytes; normalizado para norma 1 em `cosine`).
@@ -53,9 +55,9 @@ Um arquivo também pode ter blocos de **anexo**: os bytes de cada arquivo que um
 
 ### Criação ou compactação (`build`, `compact`, primeiro `index`)
 
-1. Grava cabeçalho, segmentos e raiz completos em `<index>.tmp`.
-2. Executa `fsync` em `<index>.tmp`.
-3. Executa `rename` atômico de `<index>.tmp` sobre `<index>`.
+1. Grava cabeçalho, segmentos e raiz completos em um arquivo novo ao lado do índice, `.aildb-new.<processo>.<número>`.
+2. Executa `fsync` nesse arquivo.
+3. Executa `rename` atômico dele sobre `<index>`. O primeiro `index` só lhe dá o nome se ninguém o tiver até então.
 4. Executa `fsync` no diretório pai.
 
 Até o passo 3, leitores continuam vendo o índice anterior (ou nenhum). Em Linux, macOS e Windows NTFS, leitores já mapeados continuam lendo o arquivo antigo em segurança até soltarem o mapeamento.

@@ -7,6 +7,8 @@ description: "O aildb index indexa uma pasta de código, textos, PDF, Excel, Wor
 
 O `aildb index DIRETORIO` cria o índice em `DIRETORIO/.aildb`. As execuções seguintes leem só o que mudou. O arquivo guarda também a configuração e uma cópia de cada arquivo indexado, então copiá-lo copia o índice inteiro.
 
+Para indexar um repositório a partir do endereço, sem clonar antes, veja [Repositórios Git](/pt/docs/cli/git-repositories).
+
 ## Criando e atualizando um índice
 
 ```bash
@@ -109,6 +111,14 @@ O índice guarda os bytes de cada arquivo que tem um registro nele, como estavam
 aildb original DIRETORIO books/2026.xlsx -o /tmp/2026.xlsx
 ```
 
+O `aildb restore` grava todos eles em um diretório novo ou vazio:
+
+```bash
+aildb restore DIRETORIO/.aildb -o /tmp/project
+```
+
+Em um índice novo os originais são comprimidos sem perda, e arquivos de mesmos bytes são guardados uma só vez.
+
 Com `--store off` o índice não guarda nem o texto de um chunk nem o original de um arquivo. Os originais que o índice não nomeia mais ficam no arquivo até ele ser compactado.
 
 ## Atualização incremental, lotes e compactação automática
@@ -117,7 +127,7 @@ Com `--store off` o índice não guarda nem o texto de um chunk nem o original d
 - **Publicação em lotes resistente a quedas**: Execuções grandes publicam um segmento a cada ~**1.024 chunks**. Ao interromper (`Ctrl+C` ou **Stop** no app), tudo o que foi publicado permanece válido e a próxima execução processa apenas o restante.
 - **Compactação automática**: Quando o índice passa de **16 segmentos**, acumula **mais registros removidos do que ativos** ou tem mais da metade ocupada por originais que não nomeia mais, o `aildb index` compacta automaticamente para um único segmento otimizado.
 - **Mudança de configuração**: Alterar os bytes do modelo (SHA-256) ou os do seu projetor, `--document-prefix`, `--lines`, `--bytes`, `--store` ou `--image-tokens` com um modelo que calcula embeddings de imagens reconstrói o índice (`"rebuilt":true`). Mudar `--query-prefix`, `--groups`, `--int8` ou mover o mesmo modelo de pasta não exige reprocessar registros existentes. O modelo de fala diz respeito só às gravações: informar outro faz ouvir de novo todas as gravações e não lê nenhum outro arquivo.
-- **Um índice feito por uma versão anterior** é lido como está (o formato do arquivo continua na versão 1); a primeira execução lê de novo, uma única vez, os arquivos cujo leitor mudou.
+- **Um índice feito por uma versão anterior** é lido como está e mantém a sua versão do formato, na qual os arquivos guardados não são comprimidos; `aildb compact FILE --compress` os comprime. A primeira execução lê de novo, uma única vez, os arquivos cujo leitor mudou.
 
 ## Pesquisando um diretório em palavras
 
@@ -128,6 +138,7 @@ aildb search DIRETORIO --text "where is the file lock acquired?" -k 5 --data
 - Atualiza automaticamente o índice antes da busca para incluir alterações ainda não commitadas.
 - Use `--stale` para pular a atualização e consultar o `.aildb` atual imediatamente (útil se outro processo detiver `.aildb.lock` ou em volumes somente leitura).
 - Combine livremente com [filtros de metadados](/pt/docs/cli/custom-indexes#filtros-de-metadados--f), `-r / --recall`, `-p / --probes`, `--device` ou `--threads`.
+- Um arquivo `.aildb` também é pesquisado em palavras, como está e sem atualização: `aildb search ARQUIVO --text "..."`. O arquivo do modelo precisa estar onde o índice diz.
 - `--min-score PONTUAÇÃO` imprime apenas os registros com pelo menos essa pontuação, para índices de cosseno ou produto interno. É opcional e não tem valor padrão: a pontuação é uma similaridade que compara resultados de um mesmo modelo e de uma mesma coleção, não uma probabilidade, e a avaliação do motor não encontrou um limiar que separe uma pergunta sem resposta de uma com resposta.
 
 ## Pesquisando um diretório por imagem

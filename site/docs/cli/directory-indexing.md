@@ -7,6 +7,8 @@ description: "aildb index indexes a folder of code, text, PDF, Excel, Word, pict
 
 `aildb index DIRECTORY` creates the index at `DIRECTORY/.aildb`. The next runs read only what changed. The file also keeps the configuration and a copy of each indexed file, so copying it copies the whole index.
 
+To index a repository from its address, without cloning it first, see [Git Repositories](/docs/cli/git-repositories).
+
 ## Creating and refreshing an index
 
 ```bash
@@ -109,6 +111,14 @@ The index keeps the bytes of each file that has a record in it, as they were whe
 aildb original DIRECTORY books/2026.xlsx -o /tmp/2026.xlsx
 ```
 
+`aildb restore` writes all of them to a new or empty directory:
+
+```bash
+aildb restore DIRECTORY/.aildb -o /tmp/project
+```
+
+The originals are compressed without loss in a new index, and files with the same bytes are stored once.
+
 With `--store off` the index keeps neither the text of a chunk nor the original of a file. Originals the index no longer names stay in the file until it is compacted.
 
 ## Incremental updates, batching & auto-compaction
@@ -117,7 +127,7 @@ With `--store off` the index keeps neither the text of a chunk nor the original 
 - **Crash-safe batched publishing**: Large runs append and publish a new segment every ~**1,024 chunks**. If you interrupt a long indexing run (`Ctrl+C` or desktop **Stop**), everything published so far stays valid and the next run embeds only the remaining files.
 - **Automatic compaction**: Whenever an index exceeds **16 segments**, accumulates **more removed records than live records**, or is more than half originals it no longer names, `aildb index` automatically compacts it into a single optimized segment (building IVF groups if `--groups on` and records `>= 1024`).
 - **Configuration changes**: Changing the model bytes (by SHA-256) or those of its projector, `--document-prefix`, `--lines`, `--bytes`, `--store`, or `--image-tokens` with a model that embeds images, triggers an automatic full rebuild (`"rebuilt":true`). Changing `--query-prefix`, `--groups`, `--int8`, or moving the same model file to another path does not require re-embedding existing records. The speech model is of the recordings alone: naming another one hears every recording again and reads no other file.
-- **An index made by an earlier version** is read as it is (the file format is still version 1); the first run reads again, once, the files whose reader changed.
+- **An index made by an earlier version** is read as it is and keeps its version of the format, in which the kept files are not compressed; `aildb compact FILE --compress` compresses them. The first run reads again, once, the files whose reader changed.
 
 ## Searching a directory in words
 
@@ -128,6 +138,7 @@ aildb search DIRECTORY --text "where is the file lock acquired?" -k 5 --data
 - Automatically refreshes the directory index before searching so newly edited, uncommitted files appear immediately.
 - Pass `--stale` to skip the refresh and query the currently published `.aildb` as-is (useful when another writer holds `.aildb.lock` or for read-only mounts).
 - Combine with any [metadata filter](/docs/cli/custom-indexes#metadata-filters), `-r / --recall`, `-p / --probes`, `--device`, or `--threads`.
+- An `.aildb` file is searched in words too, as it is and without a refresh: `aildb search FILE --text "..."`. The model file must be where the index says.
 - `--min-score SCORE` prints only the records of at least this score, for a cosine or dot-product index. It is opt-in and has no default: a score is a similarity that compares the results of one model and one collection, not a probability, and the engine's evaluation found no threshold that tells an unanswerable question from an answerable one.
 
 ## Searching a directory by picture

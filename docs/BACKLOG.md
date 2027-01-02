@@ -158,3 +158,28 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   revision `a272ac3`, on the first page and on that of performance,
   with a table of 10,000,000 records; they are those of
   `.agents/knowledge/testing/bench-0.4.1.md` of aildb.
+- [x] A page on the architecture of aildb in the three languages
+  (2027-01-01), with the components, the blocks of a file and a search
+  that is computed in the page by the rules of the engine
+  ([page](../.agents/knowledge/architecture/architecture-page.md)).
+- [x] The pages for aildb 0.5.0 and aildb-desktop 0.3.2 (2027-01-01):
+  the index of a Git repository, `restore`, `compact --compress`, the
+  two versions of the format, a file searched in words, and the new
+  parts of Index and Browser.
+- [x] The releases 0.5.0 of aildb and 0.3.2 of aildb-desktop in the
+  lists without the network of `releases-core.mjs`, with the bytes that
+  GitHub lists of each (2027-01-02).
+- [x] The times of search on the first page and every table of the page
+  of performance are of the engine of 0.5.0 (2027-01-01), at the
+  revision `b68dc99`: `make bench` from 10,000 to 10,000,000 records
+  and `make originals` as `docs/performance.md` of aildb has them, and
+  the queries near a centre and the others apart as `bench-0.5.0.md` of
+  its knowledge base has them.
+- [x] A page on the index of a Git repository in the three languages
+  (2027-01-01), in the menu of the command line: what it needs, the
+  address, the file, the refresh and the files written back. It was a
+  section of the page on directories, which the menu did not name.
+- [x] The pictures of the window at aildb-desktop 0.3.2 (2027-01-01):
+  the twelve that changed of the sixteen that `make shots` wrote there
+  at `035ec56`, the merge that is released, each pixel that of its PNG,
+  and the two smaller widths of the ten of the views.

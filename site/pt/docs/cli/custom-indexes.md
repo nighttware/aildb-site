@@ -49,7 +49,7 @@ aildb build index.aildb \
   -g
 ```
 
-O consumo de memória do `build` permanece constante independentemente do tamanho da base: os dados são processados via arquivos temporários vizinhos (`*.tmp.*`) removidos ao final.
+O consumo de memória do `build` permanece constante independentemente do tamanho da base: os dados são processados via arquivos temporários vizinhos removidos ao final.
 
 ## Métricas de distância (`-m`)
 

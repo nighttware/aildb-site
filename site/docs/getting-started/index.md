@@ -34,7 +34,7 @@ The desktop app and the CLI read and write the same `.aildb` files.
 ## Four ways to use aildb
 
 - **Desktop App (`aildb-desktop`)**: Index folders, search them in plain words, and preview each result. It also checks `.aildb` files, builds indexes from your own vectors, and writes the MCP configuration for you to copy.
-- **Command Line (`aildb`)**: `index`, `search`, `build`, `embed`, `devices`, `check`, `compact` and `original`, with output in JSON Lines for scripts and CI.
+- **Command Line (`aildb`)**: `index`, `search`, `build`, `embed`, `devices`, `check`, `compact`, `original` and `restore`, with output in JSON Lines for scripts and CI.
 - **MCP Server (`aildb mcp`)**: Gives **Claude Code**, **Codex** and other AI clients a `search` tool over an indexed folder or an `.aildb` file.
 - **Rust Library (`aildb`)**: Vector search, directory indexing and GGUF embeddings inside your own program.
 

@@ -16,6 +16,9 @@ import DownloadMatrix from './components/DownloadMatrix.vue'
 import DesktopShowcase from './components/DesktopShowcase.vue'
 import QuickstartTabs from './components/QuickstartTabs.vue'
 import HomePage from './components/HomePage.vue'
+import ArchitectureMap from './components/ArchitectureMap.vue'
+import FileBlocks from './components/FileBlocks.vue'
+import SearchSteps from './components/SearchSteps.vue'
 
 function detectRouteLocale(path: string): 'en' | 'pt' | 'es' {
   if (/\/pt(\/|$)/.test(path)) return 'pt'
@@ -32,6 +35,9 @@ export default {
     app.component('DesktopShowcase', DesktopShowcase)
     app.component('QuickstartTabs', QuickstartTabs)
     app.component('HomePage', HomePage)
+    app.component('ArchitectureMap', ArchitectureMap)
+    app.component('FileBlocks', FileBlocks)
+    app.component('SearchSteps', SearchSteps)
 
     // Persist manual language selection when user navigates to another locale
     if (typeof window !== 'undefined') {

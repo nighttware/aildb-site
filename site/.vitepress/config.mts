@@ -52,6 +52,7 @@ function sidebarEn() {
       text: 'CLI & Workflows',
       items: [
         { text: 'Directory Indexing', link: '/docs/cli/directory-indexing' },
+        { text: 'Git Repositories', link: '/docs/cli/git-repositories' },
         { text: 'Custom Indexes & Filters', link: '/docs/cli/custom-indexes' },
         { text: 'CLI Reference', link: '/docs/cli/commands' },
       ],
@@ -68,6 +69,7 @@ function sidebarEn() {
     {
       text: 'Advanced & Internals',
       items: [
+        { text: 'Architecture', link: '/docs/advanced/architecture' },
         { text: 'Rust Library API', link: '/docs/advanced/rust-library' },
         { text: 'File Format & Durability', link: '/docs/advanced/format-durability' },
         { text: 'Performance & Benchmarks', link: '/docs/advanced/performance' },
@@ -97,6 +99,7 @@ function sidebarPt() {
       text: 'CLI e Fluxos',
       items: [
         { text: 'Indexação de Diretórios', link: '/pt/docs/cli/directory-indexing' },
+        { text: 'Repositórios Git', link: '/pt/docs/cli/git-repositories' },
         { text: 'Índices Customizados e Filtros', link: '/pt/docs/cli/custom-indexes' },
         { text: 'Referência da CLI', link: '/pt/docs/cli/commands' },
       ],
@@ -113,6 +116,7 @@ function sidebarPt() {
     {
       text: 'Avançado e Arquitetura',
       items: [
+        { text: 'Arquitetura', link: '/pt/docs/advanced/architecture' },
         { text: 'Biblioteca Rust (API)', link: '/pt/docs/advanced/rust-library' },
         { text: 'Formato de Arquivo e Durabilidade', link: '/pt/docs/advanced/format-durability' },
         { text: 'Performance e Benchmarks', link: '/pt/docs/advanced/performance' },
@@ -142,6 +146,7 @@ function sidebarEs() {
       text: 'CLI y Flujos',
       items: [
         { text: 'Indexación de Directorios', link: '/es/docs/cli/directory-indexing' },
+        { text: 'Repositorios Git', link: '/es/docs/cli/git-repositories' },
         { text: 'Índices Personalizados y Filtros', link: '/es/docs/cli/custom-indexes' },
         { text: 'Referencia de CLI', link: '/es/docs/cli/commands' },
       ],
@@ -158,6 +163,7 @@ function sidebarEs() {
     {
       text: 'Avanzado e Internos',
       items: [
+        { text: 'Arquitectura', link: '/es/docs/advanced/architecture' },
         { text: 'API de Librería Rust', link: '/es/docs/advanced/rust-library' },
         { text: 'Formato de Archivo y Durabilidad', link: '/es/docs/advanced/format-durability' },
         { text: 'Rendimiento y Benchmarks', link: '/es/docs/advanced/performance' },

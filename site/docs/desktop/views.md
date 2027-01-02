@@ -16,8 +16,8 @@ description: "A tour of the five views of aildb-desktop: semantic search with pr
 ### Ask
 
 - **A directory** is searched in plain words. New and changed files are read before the search.
-- **An `.aildb` file** opened on its own is searched by a vector: `0.25, -1.0, 0.5`.
-- **A picture** can be the question when the directory was indexed with a projector: choose a PNG or JPEG file with **Picture**, or drop it on the window.
+- **An `.aildb` file** of a directory or a repository is searched in plain words too, as it is and without a refresh. One that was built from vectors is searched by a vector: `0.25, -1.0, 0.5`.
+- **A picture** can be the question when the index was made with a projector: choose a PNG or JPEG file with **Picture**, or drop it on the window.
 - **New search** clears the questions of the source. They are kept only while the window is open.
 
 ### Results
@@ -80,6 +80,28 @@ A directory without an index opens here, with the model of the installer or the 
 
 At the end, **Last run** says what was indexed and lists the files that could not be read, with the reason.
 
+### A Git repository
+
+The branch icon over the sources opens a form that makes the index of a repository that is not on the disk:
+
+1. Type the address or the path of the repository.
+2. Check the **File of the index** and the model, which are already filled in. Another model has fields for its own prefixes.
+3. Press **Index repository**.
+
+Unless you name another, the file goes to the `repositories` folder:
+
+| System | Folder |
+|---|---|
+| Linux | `~/.local/share/aildb/repositories` |
+| macOS | `~/Library/Application Support/aildb/repositories` |
+| Windows | `%LOCALAPPDATA%\Programs\aildb\repositories` |
+
+Git must be installed. It fetches the last commit, and the copy is removed when the run ends. **Stop** takes effect once the copy is there. The index becomes the active source, and **Index repository** in this view refreshes it.
+
+A name and a password in the address are not kept. To refresh an index that needs them, type the address again in the form with the same file: it keeps the settings it was made with.
+
+For a result of a repository there is no **Open file**, since its files are not on the disk.
+
 ## 3. Browser
 
 <ThemeImage
@@ -91,6 +113,10 @@ At the end, **Last run** says what was indexed and lists the files that could no
 Opening an index here checks the whole file, as `aildb check` does, and shows its numbers. **Check file** checks it again.
 
 The records are listed 200 to a page. Click one to see its preview.
+
+- **Restore files** writes the files that the index keeps to a new or empty folder, and lists those it has no bytes of.
+- **Compact** writes the index again without what was removed from it.
+- **Compress files** appears for an index of version 1 of the format that keeps files. It asks first: an older aildb does not read the index afterwards, and it cannot be undone.
 
 ## 4. Build
 
@@ -122,5 +148,7 @@ Copy the configuration of your client:
 - **Claude Code**: the `claude mcp add` command, for the shell of Linux and macOS, or for PowerShell on Windows.
 - **Codex**: the block for `~/.codex/config.toml`.
 - **JSON (`mcpServers`)**: for other MCP clients.
+
+For an `.aildb` file that names its model, the command has the model too, and the agent asks in words.
 
 The command uses the `aildb` installed beside the window or, without it, the one on `PATH`.

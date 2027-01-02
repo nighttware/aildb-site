@@ -17,6 +17,8 @@ import {
   engineReleases,
   engineOfDesktop,
 } from '../.vitepress/theme/composables/releases-core.mjs'
+import * as model from '../.vitepress/theme/composables/search-model.mjs'
+import { ARCHITECTURE, BLOCKS, FLOWS, LAYERS, MODES, SOURCES, STEPS } from '../.vitepress/theme/i18n/architecture.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const siteRoot = path.resolve(__dirname, '..')
@@ -178,15 +180,15 @@ test('the releases of the engine are read apart from those of the desktop', () =
     { name: `${name}.sha256`, size: 99, browser_download_url: `https://example/${name}.sha256` },
   ]
   const whole = {
-    tag_name: 'v0.4.1',
-    published_at: '2026-12-30T05:19:09Z',
-    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.4.1',
+    tag_name: 'v0.5.0',
+    published_at: '2027-01-02T01:20:11Z',
+    html_url: 'https://github.com/nighttware/aildb/releases/tag/v0.5.0',
     assets: [
-      ...asset('aildb-0.4.1-x86_64-linux.tar.gz', 7691326),
-      ...asset('aildb-0.4.1-aarch64-linux.tar.gz', 6843289),
-      ...asset('aildb-0.4.1-x86_64-windows.tar.gz', 6372569),
-      ...asset('aildb-0.4.1-aarch64-macos.tar.gz', 7148194),
-      ...asset('aildb-0.4.1-x86_64-macos.tar.gz', 7631737),
+      ...asset('aildb-0.5.0-x86_64-linux.tar.gz', 8095712),
+      ...asset('aildb-0.5.0-aarch64-linux.tar.gz', 7217279),
+      ...asset('aildb-0.5.0-x86_64-windows.tar.gz', 6650692),
+      ...asset('aildb-0.5.0-aarch64-macos.tar.gz', 7436309),
+      ...asset('aildb-0.5.0-x86_64-macos.tar.gz', 7991161),
     ],
   }
   // a version before 0.3.0, which had no archive for three of the platforms
@@ -195,23 +197,23 @@ test('the releases of the engine are read apart from those of the desktop', () =
     assets: [...asset('aildb-0.2.3-x86_64-linux.tar.gz', 221007), ...asset('aildb-0.2.3-x86_64-windows.tar.gz', 256295)],
   }
   const parsed = parseEngineRelease(whole)
-  assert.equal(parsed.version, '0.4.1')
+  assert.equal(parsed.version, '0.5.0')
   for (const pid of PLATFORM_ORDER) {
     assert.ok(parsed.archives[pid], `missing archive for ${pid}`)
     assert.ok(parsed.archives[pid].sha256Url.endsWith('.sha256'))
   }
-  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.4.1-aarch64-macos.tar.gz')
-  assert.equal(parsed.archives['linux-x86_64'].size, 7691326)
+  assert.equal(parsed.archives['macos-aarch64'].name, 'aildb-0.5.0-aarch64-macos.tar.gz')
+  assert.equal(parsed.archives['linux-x86_64'].size, 8095712)
 
   const draft = { ...whole, tag_name: 'v9.9.9', draft: true }
   assert.deepEqual(
     engineReleases([draft, whole, older]).map((r) => r.tag),
-    ['v0.4.1'],
+    ['v0.5.0'],
   )
   assert.deepEqual(engineReleases(null), [])
 
   // what the page shows when GitHub does not answer is what it would have said
-  const base = 'https://github.com/nighttware/aildb/releases/download/v0.4.1'
+  const base = 'https://github.com/nighttware/aildb/releases/download/v0.5.0'
   for (const pid of PLATFORM_ORDER) {
     const { name, size } = parsed.archives[pid]
     assert.deepEqual(FALLBACK_ENGINE_RELEASES[0].archives[pid], {
@@ -233,6 +235,7 @@ test('each release of the desktop names the engine it installs', () => {
   assert.equal(engineOfDesktop('0.2.0'), '0.4.0')
   assert.equal(engineOfDesktop('0.3.0'), '0.4.1')
   assert.equal(engineOfDesktop('0.3.1'), '0.4.1')
+  assert.equal(engineOfDesktop('0.3.2'), '0.5.0')
   assert.equal(engineOfDesktop('9.9.9'), '')
 })
 
@@ -258,9 +261,68 @@ test('documentation has 100% file parity across EN, PT-BR, and ES', () => {
   const pt = walkMarkdown(path.join(siteRoot, 'pt', 'docs'))
   const es = walkMarkdown(path.join(siteRoot, 'es', 'docs'))
 
-  assert.equal(en.length, 15)
+  assert.equal(en.length, 17)
   assert.deepEqual(pt, en)
   assert.deepEqual(es, en)
+})
+
+test('the diagrams of the architecture have every text in the three languages', () => {
+  // the same keys and the same kinds of value, whatever the language
+  const shape = (value) => {
+    if (Array.isArray(value)) return value.map(shape)
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
+    if (typeof value === 'string') assert.ok(value.trim(), 'an empty text')
+    return typeof value
+  }
+  assert.deepEqual(shape(ARCHITECTURE.pt), shape(ARCHITECTURE.en))
+  assert.deepEqual(shape(ARCHITECTURE.es), shape(ARCHITECTURE.en))
+
+  const nodes = LAYERS.flatMap(([, ids]) => ids)
+  assert.deepEqual(Object.keys(SOURCES).sort(), [...nodes].sort())
+  for (const t of Object.values(ARCHITECTURE)) {
+    assert.deepEqual(Object.keys(t.nodes).sort(), [...nodes].sort())
+    assert.deepEqual(Object.keys(t.layers), LAYERS.map(([layer]) => layer))
+    assert.deepEqual(Object.keys(t.blocks), BLOCKS)
+    assert.deepEqual(Object.keys(t.search.steps), STEPS)
+    assert.deepEqual(Object.keys(t.search.modes), MODES)
+  }
+  for (const way of Object.values(FLOWS)) for (const id of way) assert.ok(nodes.includes(id), id)
+})
+
+test('the search that the architecture page draws follows the rules of the engine', () => {
+  const { records, groups, slack } = model.INDEX
+  for (const r of records) {
+    const g = groups[r.group]
+    assert.ok(Math.hypot(r.x - g.x, r.y - g.y) <= g.radius + 1e-9, `${r.id} is outside its group`)
+    assert.ok(Math.hypot(r.x - r.ix, r.y - r.iy) <= slack, `${r.id} is farther from its integers than allowed`)
+  }
+  const shares = model.TABLE.map(([, share]) => share)
+  assert.deepEqual(shares, [...shares].sort((a, b) => a - b))
+  assert.equal(shares.at(-1), 1)
+
+  let missed = 0
+  let leftOut = 0
+  for (let x = 10; x < model.WIDTH; x += 30) {
+    for (let y = 10; y < model.HEIGHT; y += 30) {
+      for (const kind of ['', 'md']) {
+        const all = model.every({ x, y }, kind)
+        // an exact search gives what reading every record gives
+        const exact = model.search({ x, y }, 'exact', kind)
+        assert.deepEqual(exact.nearest.map((r) => r.id), all.map((r) => r.id), `${x},${y} ${kind}`)
+        assert.ok(exact.all.vectors <= exact.all.integers && exact.all.groups <= groups.length)
+        leftOut += Number(exact.all.groups < groups.length)
+        assert.equal(model.search({ x, y }, 'probes', kind).all.groups, model.PROBES)
+        for (const mode of ['recall', 'probes']) {
+          const found = model.search({ x, y }, mode, kind).nearest
+          // the others give records that are there, and never a nearer one
+          found.forEach((r, i) => assert.ok(r.far >= all[i].far))
+          missed += Number(found.some((r, i) => r.id !== all[i].id))
+        }
+      }
+    }
+  }
+  assert.ok(leftOut > 0, 'the page says that an exact search leaves groups out')
+  assert.ok(missed > 0, 'the page says that they may miss records')
 })
 
 test('every versioned command of a page names the release of the fixture', () => {

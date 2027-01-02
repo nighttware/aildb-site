@@ -1,6 +1,6 @@
 ---
 title: "aildb CLI reference: commands, JSON output, exit codes"
-description: "Every aildb command — index, search, build, embed, mcp, devices, check, compact, original — with its options, its JSON Lines output and its exit statuses."
+description: "Every aildb command — index, search, build, embed, mcp, devices, check, compact, restore — with its options, its JSON Lines output and its exit statuses."
 ---
 
 # CLI Reference
@@ -17,17 +17,19 @@ aildb index DIRECTORY [-m MODEL [--projector FILE]] [--image-tokens N]
                       [--document-prefix TEXT] [--query-prefix TEXT]
                       [--lines N] [--bytes N] [--store on|off] [--groups on|off]
                       [--int8 on|off] [-t N] [--gpu-layers N] [--device NAME]
-aildb search DIRECTORY (--text WORDS | --image FILE) [--stale] [-k N] [-f FILTER]...
+aildb index -r REPOSITORY [-o FILE] [-m MODEL] [...]
+aildb search (DIRECTORY | FILE) (--text WORDS | --image FILE) [--stale] [-k N] [-f FILTER]...
                        [-p N | -r SHARE] [--min-score SCORE] [-t N] [--no-int8] [--data]
                        [--gpu-layers N] [--device NAME]
-aildb mcp (-d DIRECTORY [--stale] | -s FILE [-m MODEL [--query-prefix TEXT]])
+aildb mcp (-d DIRECTORY [--stale] | -s FILE [-m MODEL [--projector FILE] [--query-prefix TEXT]])
           [-t N] [--gpu-layers N] [--device NAME]
 aildb embed -m MODEL [-p PREFIX] [--query] [-t N] [--gpu-layers N] [--device NAME]
             [--projector FILE] [--image-tokens N] [--image FILE]... [TEXT]...
 aildb devices
 aildb check FILE
-aildb compact FILE
+aildb compact FILE [--compress]
 aildb original FILE PATH -o OUTPUT
+aildb restore FILE -o DIRECTORY
 aildb --version
 aildb --help
 ```
@@ -82,17 +84,20 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 ### `aildb check`
 
 ```json
-{"version":1,"dimension":768,"measure":"cosine","records":1200,"removed":40,"segments":2,"groups":35,"int8":0,"sequence":3,"bytes":3904512,"tail":0,"sections":{"config":212,"manifest":4810},"attachments":0,"attached":0,"detached":0}
+{"version":1,"dimension":768,"measure":"cosine","records":1200,"removed":40,"segments":2,"groups":35,"int8":0,"sequence":3,"bytes":3904512,"tail":0,"sections":{"config":212,"manifest":4810},"attachments":0,"attached":0,"stored":0,"detached":0}
 ```
 
 - `tail` reports trailing bytes left after the last valid root by an interrupted writer. Non-zero `tail` is not an error; the next writer truncates it automatically.
-- `attachments` counts the files whose bytes a directory index keeps, `attached` their bytes, and `detached` the bytes of attachments the index names no longer, which `compact` frees.
+- `version` is the version of the format of the file, `1` or `2`.
+- `attachments` counts the files whose bytes a directory index keeps, `attached` their bytes, `stored` the bytes the index has of them, which are fewer where they are compressed, and `detached` the bytes of attachments the index names no longer, which `compact` frees.
 
 ### `aildb compact`
 
 ```json
 {"records":1200,"bytes_before":3904512,"bytes_after":3781120}
 ```
+
+With `--compress` the files that the index keeps are compressed without loss, and those with the same bytes are stored once. The new file is of version 2 of the format: an older aildb, which reads version 1 alone, refuses it, and no command makes it version 1 again. A new directory index is of version 2 already.
 
 ### `aildb original`
 
@@ -101,6 +106,14 @@ One line per hit, ordered nearest-first (`rank` starts at `1`):
 ```
 
 `aildb original FILE PATH -o OUTPUT` writes to `OUTPUT` the bytes that a directory index keeps of the file `PATH`, as the file was when its records were made. `FILE` is the `.aildb` file or the indexed directory, and `PATH` is the path as the records have it. The directory need not be there: the bytes come from the index. An index made with `--store off` keeps none, and the command ends with status `3`.
+
+### `aildb restore`
+
+```json
+{"files":2,"bytes":48961,"missing":[{"path":"tools/run.bin","reason":"the file gave no record, and the bytes of such a file are not kept"}]}
+```
+
+`aildb restore FILE -o DIRECTORY` writes every file whose bytes the index keeps to `DIRECTORY`, under its path. `FILE` is the `.aildb` file or the indexed directory, and `DIRECTORY` is new or empty: no file is written over. `missing` lists the files of the index that it has no bytes of, each with the `reason`. The mode and the time of a file are not kept, so a script is not executable.
 
 ### `aildb embed`
 

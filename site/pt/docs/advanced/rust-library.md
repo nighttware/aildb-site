@@ -13,7 +13,7 @@ Referencie o repositório `aildb` pela tag de release:
 
 ```toml
 [dependencies]
-aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.1" }
+aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.5.0" }
 ```
 
 ### Feature flags
@@ -30,17 +30,20 @@ aildb = { git = "https://github.com/nighttware/aildb", tag = "v0.4.1" }
 
 ## Módulos principais
 
-- `aildb::store` — Leitor `Index` via `mmap`, `verify()`, `Writer` atômico e `compact()`.
+- `aildb::store` — Leitor `Index` via `mmap`, `verify()`, `Writer` atômico, `compact()` e `compress()`; `Payload` dá os bytes de um arquivo guardado, inteiros ou um pedaço por vez, e `AttachmentReader` lê e busca posições em um.
 - `aildb::search` — `search()` exato ou com recall, `Query`, `Hit` e `filter::Filter`.
 - `aildb::build` — Construtor streaming (`build()`, `Input`, `Built`) a partir de JSONL e vetores binary32 opcionais.
-- `aildb::index` — Indexador de diretórios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` dá o arquivo, o formato e o lugar de um registro, e `index::original()` os bytes que o índice guarda de um arquivo; `index::Texts` calcula o embedding de uma pergunta, de palavras ou uma imagem, com o modelo de um índice.
+- `aildb::index` — Indexador de diretórios (`run()`, `run_with()`, `Options`, `Progress`, `Summary`); `index::source::of()` dá o arquivo, o formato e o lugar de um registro, e `index::original()` os bytes que o índice guarda de um arquivo; `index::Texts` calcula o embedding de uma pergunta, de palavras ou uma imagem, com o modelo de um índice; `index::repository::run_repository()` indexa um repositório Git e `index::restore::restore()` grava os arquivos guardados em um diretório.
 - `aildb::transcribe` — Trait `Transcriber` e `open()` para um modelo de fala do `whisper.cpp`.
 - `aildb::embed` — Trait `Embedder`, `open()`, `devices()`, `Options` e `Kind`.
-- `aildb::format` — Tipos do formato binário v1 (`Header`, `Measure`, `Record`, `Value`).
+- `aildb::format` — Tipos do formato binário (`Header`, `Measure`, `Record`, `Value`).
 
 ## Atualizando da versão anterior
 
-Um programa escrito para a versão anterior não precisa de mudanças. Para uma mais antiga, o `docs/install.md` do aildb tem a tabela do que mudou.
+- `index::Original::Kept` e `store::Index::attachment` dão um `store::Payload`, e não um slice: chame `bytes()` para ter todos os bytes.
+- `index::run` cria um índice novo na versão 2 do formato, que um aildb mais antigo recusa, a menos que ele não guarde nenhum arquivo.
+
+O `docs/install.md` do aildb tem a tabela de todas as mudanças, também para versões mais antigas.
 
 ## Exemplo 1: Abrir, validar e pesquisar um índice
 

@@ -14,7 +14,7 @@ description: "Use o aildb mcp para dar ao Claude Code, ao Codex ou a qualquer cl
 aildb mcp -d /caminho/para/repositorio [--stale] [-t N] [--gpu-layers N] [--device NAME]
 
 # Servir um snapshot .aildb avulso (consultas por vetor, ou por texto com -m)
-aildb mcp -s /caminho/para/index.aildb [-m MODELO [--query-prefix TEXTO]] [-t N] [--gpu-layers N] [--device NAME]
+aildb mcp -s /caminho/para/index.aildb [-m MODELO [--projector FILE] [--query-prefix TEXTO]] [-t N] [--gpu-layers N] [--device NAME]
 ```
 
 ### Estado mantido entre chamadas

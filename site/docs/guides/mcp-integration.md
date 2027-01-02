@@ -14,7 +14,7 @@ description: "Run aildb mcp to give Claude Code, Codex or any MCP client a local
 aildb mcp -d /path/to/repository [--stale] [-t N] [--gpu-layers N] [--device NAME]
 
 # Serve a standalone .aildb snapshot (vector queries, or text queries with -m)
-aildb mcp -s /path/to/index.aildb [-m MODEL [--query-prefix TEXT]] [-t N] [--gpu-layers N] [--device NAME]
+aildb mcp -s /path/to/index.aildb [-m MODEL [--projector FILE] [--query-prefix TEXT]] [-t N] [--gpu-layers N] [--device NAME]
 ```
 
 ### Live state between tool calls

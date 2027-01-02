@@ -49,7 +49,7 @@ aildb build index.aildb \
   -g
 ```
 
-Memory usage during `build` stays constant regardless of dataset size: records are streamed through temporary sibling scratch files (`*.tmp.*`) and cleaned up automatically.
+Memory usage during `build` stays constant regardless of dataset size: records are streamed through temporary sibling scratch files and cleaned up automatically.
 
 ## Distance measures (`-m`)
 
