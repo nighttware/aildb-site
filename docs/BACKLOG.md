@@ -179,3 +179,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   (2027-01-01), in the menu of the command line: what it needs, the
   address, the file, the refresh and the files written back. It was a
   section of the page on directories, which the menu did not name.
+- [x] The pictures of the window at aildb-desktop 0.3.2 (2027-01-01):
+  the twelve that changed of the sixteen that `make shots` wrote there
+  at `035ec56`, the merge that is released, each pixel that of its PNG,
+  and the two smaller widths of the ten of the views.
