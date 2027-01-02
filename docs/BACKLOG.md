@@ -158,3 +158,7 @@ What is done, newest last. What is left is in [TODO.md](TODO.md).
   revision `a272ac3`, on the first page and on that of performance,
   with a table of 10,000,000 records; they are those of
   `.agents/knowledge/testing/bench-0.4.1.md` of aildb.
+- [x] A page on the architecture of aildb in the three languages
+  (2027-01-01), with the components, the blocks of a file and a search
+  that is computed in the page by the rules of the engine
+  ([page](../.agents/knowledge/architecture/architecture-page.md)).

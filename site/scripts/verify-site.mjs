@@ -17,6 +17,8 @@ import {
   engineReleases,
   engineOfDesktop,
 } from '../.vitepress/theme/composables/releases-core.mjs'
+import * as model from '../.vitepress/theme/composables/search-model.mjs'
+import { ARCHITECTURE, BLOCKS, FLOWS, LAYERS, MODES, SOURCES, STEPS } from '../.vitepress/theme/i18n/architecture.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const siteRoot = path.resolve(__dirname, '..')
@@ -258,9 +260,68 @@ test('documentation has 100% file parity across EN, PT-BR, and ES', () => {
   const pt = walkMarkdown(path.join(siteRoot, 'pt', 'docs'))
   const es = walkMarkdown(path.join(siteRoot, 'es', 'docs'))
 
-  assert.equal(en.length, 15)
+  assert.equal(en.length, 16)
   assert.deepEqual(pt, en)
   assert.deepEqual(es, en)
+})
+
+test('the diagrams of the architecture have every text in the three languages', () => {
+  // the same keys and the same kinds of value, whatever the language
+  const shape = (value) => {
+    if (Array.isArray(value)) return value.map(shape)
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]))
+    if (typeof value === 'string') assert.ok(value.trim(), 'an empty text')
+    return typeof value
+  }
+  assert.deepEqual(shape(ARCHITECTURE.pt), shape(ARCHITECTURE.en))
+  assert.deepEqual(shape(ARCHITECTURE.es), shape(ARCHITECTURE.en))
+
+  const nodes = LAYERS.flatMap(([, ids]) => ids)
+  assert.deepEqual(Object.keys(SOURCES).sort(), [...nodes].sort())
+  for (const t of Object.values(ARCHITECTURE)) {
+    assert.deepEqual(Object.keys(t.nodes).sort(), [...nodes].sort())
+    assert.deepEqual(Object.keys(t.layers), LAYERS.map(([layer]) => layer))
+    assert.deepEqual(Object.keys(t.blocks), BLOCKS)
+    assert.deepEqual(Object.keys(t.search.steps), STEPS)
+    assert.deepEqual(Object.keys(t.search.modes), MODES)
+  }
+  for (const way of Object.values(FLOWS)) for (const id of way) assert.ok(nodes.includes(id), id)
+})
+
+test('the search that the architecture page draws follows the rules of the engine', () => {
+  const { records, groups, slack } = model.INDEX
+  for (const r of records) {
+    const g = groups[r.group]
+    assert.ok(Math.hypot(r.x - g.x, r.y - g.y) <= g.radius + 1e-9, `${r.id} is outside its group`)
+    assert.ok(Math.hypot(r.x - r.ix, r.y - r.iy) <= slack, `${r.id} is farther from its integers than allowed`)
+  }
+  const shares = model.TABLE.map(([, share]) => share)
+  assert.deepEqual(shares, [...shares].sort((a, b) => a - b))
+  assert.equal(shares.at(-1), 1)
+
+  let missed = 0
+  let leftOut = 0
+  for (let x = 10; x < model.WIDTH; x += 30) {
+    for (let y = 10; y < model.HEIGHT; y += 30) {
+      for (const kind of ['', 'md']) {
+        const all = model.every({ x, y }, kind)
+        // an exact search gives what reading every record gives
+        const exact = model.search({ x, y }, 'exact', kind)
+        assert.deepEqual(exact.nearest.map((r) => r.id), all.map((r) => r.id), `${x},${y} ${kind}`)
+        assert.ok(exact.all.vectors <= exact.all.integers && exact.all.groups <= groups.length)
+        leftOut += Number(exact.all.groups < groups.length)
+        assert.equal(model.search({ x, y }, 'probes', kind).all.groups, model.PROBES)
+        for (const mode of ['recall', 'probes']) {
+          const found = model.search({ x, y }, mode, kind).nearest
+          // the others give records that are there, and never a nearer one
+          found.forEach((r, i) => assert.ok(r.far >= all[i].far))
+          missed += Number(found.some((r, i) => r.id !== all[i].id))
+        }
+      }
+    }
+  }
+  assert.ok(leftOut > 0, 'the page says that an exact search leaves groups out')
+  assert.ok(missed > 0, 'the page says that they may miss records')
 })
 
 test('every versioned command of a page names the release of the fixture', () => {

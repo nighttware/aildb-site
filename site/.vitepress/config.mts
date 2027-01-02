@@ -68,6 +68,7 @@ function sidebarEn() {
     {
       text: 'Advanced & Internals',
       items: [
+        { text: 'Architecture', link: '/docs/advanced/architecture' },
         { text: 'Rust Library API', link: '/docs/advanced/rust-library' },
         { text: 'File Format & Durability', link: '/docs/advanced/format-durability' },
         { text: 'Performance & Benchmarks', link: '/docs/advanced/performance' },
@@ -113,6 +114,7 @@ function sidebarPt() {
     {
       text: 'Avançado e Arquitetura',
       items: [
+        { text: 'Arquitetura', link: '/pt/docs/advanced/architecture' },
         { text: 'Biblioteca Rust (API)', link: '/pt/docs/advanced/rust-library' },
         { text: 'Formato de Arquivo e Durabilidade', link: '/pt/docs/advanced/format-durability' },
         { text: 'Performance e Benchmarks', link: '/pt/docs/advanced/performance' },
@@ -158,6 +160,7 @@ function sidebarEs() {
     {
       text: 'Avanzado e Internos',
       items: [
+        { text: 'Arquitectura', link: '/es/docs/advanced/architecture' },
         { text: 'API de Librería Rust', link: '/es/docs/advanced/rust-library' },
         { text: 'Formato de Archivo y Durabilidad', link: '/es/docs/advanced/format-durability' },
         { text: 'Rendimiento y Benchmarks', link: '/es/docs/advanced/performance' },
